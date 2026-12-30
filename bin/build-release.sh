@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# Build the distributable AAuth plugin archive from a clean Git checkout.
+#
+# Usage: bin/build-release.sh [expected-version]
+#
+# Produces:
+#   dist/aauth-<version>.zip
+#   dist/aauth-<version>.zip.sha256
+#
+# Runtime files are copied from an explicit allowlist; Composer dependencies
+# are installed from composer.lock with --no-dev into the staging directory.
+set -euo pipefail
+
+BIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=release-lib.sh
+source "$BIN_DIR/release-lib.sh"
+
+if [ "$#" -gt 1 ]; then
+  printf 'Usage: %s [expected-version]\n' "$0" >&2
+  exit 2
+fi
+
+ROOT="$(release_root)"
+cd "$ROOT"
+
+command -v git >/dev/null 2>&1 || release_die "git is required"
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || release_die "$ROOT is not a Git checkout"
+
+if [ -n "$(git status --porcelain)" ]; then
+  printf 'release: working tree is not clean:\n' >&2
+  git status --short >&2 || true
+  release_die "commit or stash changes before building a release"
+fi
+
+release_read_versions "$ROOT/aauth.php"
+if ! release_is_valid_version "$RELEASE_VERSION_HEADER"; then
+  release_die "invalid version in aauth.php: '$RELEASE_VERSION_HEADER'"
+fi
+if [ "$RELEASE_VERSION_HEADER" != "$RELEASE_VERSION_CONSTANT" ]; then
+  release_die "version mismatch in aauth.php: Version: header is '$RELEASE_VERSION_HEADER', AAUTH_VERSION is '$RELEASE_VERSION_CONSTANT'"
+fi
+
+VERSION="$RELEASE_VERSION_HEADER"
+
+EXPECTED="${1:-}"
+if [ -n "$EXPECTED" ]; then
+  release_require_version "$ROOT/aauth.php" "$EXPECTED"
+  VERSION="$EXPECTED"
+fi
+
+command -v composer >/dev/null 2>&1 || release_die "composer is required"
+command -v zip >/dev/null 2>&1 || release_die "zip is required"
+
+STAGING_ROOT="$ROOT/tmp/release"
+STAGING="$STAGING_ROOT/aauth"
+DIST="$ROOT/dist"
+
+rm -rf "$STAGING_ROOT"
+mkdir -p "$STAGING" "$DIST"
+
+# Runtime allowlist. New runtime paths must be added here explicitly.
+for item in aauth.php src assets languages README.md LICENSE; do
+  if [ -e "$ROOT/$item" ]; then
+    cp -R "$ROOT/$item" "$STAGING/$item"
+  fi
+done
+
+for required in aauth.php src assets languages; do
+  [ -e "$STAGING/$required" ] || release_die "required runtime path missing: $required"
+done
+
+# Never carry local junk into the package.
+find "$STAGING" -name '.DS_Store' -delete 2>/dev/null || true
+
+cp "$ROOT/composer.json" "$ROOT/composer.lock" "$STAGING/"
+
+COMPOSER_ALLOW_SUPERUSER=1 composer install \
+  --working-dir="$STAGING" \
+  --no-dev \
+  --prefer-dist \
+  --no-interaction \
+  --no-progress \
+  --optimize-autoloader
+
+# composer.json and composer.lock are build inputs, not runtime files.
+rm -f "$STAGING/composer.json" "$STAGING/composer.lock"
+
+# Normalize permissions and timestamps for a reproducible archive.
+find "$STAGING" -type d -exec chmod 755 {} +
+find "$STAGING" -type f -exec chmod 644 {} +
+TZ=UTC find "$STAGING" -exec touch -t 202001010000 {} +
+
+(
+  cd "$STAGING_ROOT"
+  find aauth -print | LC_ALL=C sort > "$STAGING_ROOT/filelist.txt"
+  rm -f "$STAGING_ROOT/aauth-$VERSION.zip"
+  zip -X -q "$STAGING_ROOT/aauth-$VERSION.zip" -@ < "$STAGING_ROOT/filelist.txt"
+)
+
+mv -f "$STAGING_ROOT/aauth-$VERSION.zip" "$DIST/aauth-$VERSION.zip"
+release_write_sha256_file "$DIST/aauth-$VERSION.zip"
+
+printf 'Built dist/aauth-%s.zip\n' "$VERSION"
+printf 'Wrote dist/aauth-%s.zip.sha256\n' "$VERSION"

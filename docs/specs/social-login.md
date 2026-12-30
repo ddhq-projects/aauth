@@ -32,12 +32,15 @@ core; GitHub is a separate addon.
   concurrent insert re-reads the existing row and reports `exists_same` or
   `conflict`.
 - `AccountResolver`: `/login` returns the user of an existing identity
-  regardless of provider email; email collision with a WordPress user
-  returns `needs_login` (never auto-merges); registration requires
-  `users_can_register`, a verified provider email and explicit consent;
-  new users get WordPress `default_role` (filterable via
-  `aauth/social/register_role`), never a provider-supplied role. A new
-  user is marked `aauth_social_only=1`.
+  regardless of provider email; a verified provider email matching an existing
+  WordPress user links the identity to that user and logs in; an unverified
+  email collision returns `needs_login` (never auto-merges); new-user
+  registration requires a verified provider email, explicit consent and
+  registration enabled either by WordPress `users_can_register` or the plugin
+  `AAUTH_SOCIAL_REGISTER_ALLOW` bypass; new users get the role from
+  `AAUTH_SOCIAL_REGISTER_ROLE`, falling back to WordPress `default_role`
+  (both filterable via `aauth/social/register_role`), never a provider-supplied
+  role. A new user is marked `aauth_social_only=1`.
 - `FlowStore`: table `{$prefix}aauth_social_flows` (schema version 3).
   Flow TTL 600 s, one-time atomic consume, browser-binding hash for
   `wp_cookie` delivery, one-time handoff TTL 60 s bound to the client's
@@ -56,7 +59,8 @@ core; GitHub is a separate addon.
   `phpseclib/phpseclib`) and `yandex` (Saloon 4.5.3 requests, core).
   Apple settings are Services ID, Team ID, Key ID and `.p8` private key
   content; OpenID uses a single OpenID identifier URL; WeChat uses App ID and
-  App secret. Yandex email is not treated as verified for account creation.
+  App secret. Yandex `default_email` is treated as verified for social login
+  and account creation.
 - Settings → AAuth → Overview tab is the main page: a hero summarizes the
   current state (Auth Client mode, configured providers, magic link, JWT
   keys), a hero grid links to Connections, Magic link, IdP, AAuth JWT and
@@ -91,7 +95,10 @@ core; GitHub is a separate addon.
   enable/client ID/client secret/scope and copyable callback URI.
   provider keys use `AAUTH_{PROVIDER}_*` without
   `SOCIAL_`; legacy `AAUTH_SOCIAL_*` keys in `aauth_settings` are migrated
-  on boot. `redirect_to` is accepted only when it stays on the current
+  on boot. The **Additional** tab holds `AAUTH_RATE_LIMIT`, the social login
+  rate limit (`attempts/window-seconds`, default `30/60`) applied to the
+  `start`, `callback` and `exchange` REST steps per IP address, and explains
+  the format, scope and HTTP 429 blocking in the field description. `redirect_to` is accepted only when it stays on the current
   site's origin and path prefix, so multisite subsites generate and validate
   their own URLs without a manual allow-list. Addon providers extend sections via `Schema::register()` +
   `aauth/settings/providers`. Each section posts its own form so saving

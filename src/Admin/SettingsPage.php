@@ -26,6 +26,10 @@ final class SettingsPage
             'AAUTH_AUTO_WP_LOGIN',
             'AAUTH_AUTO_WC_LOGIN',
             'AAUTH_AUTO_WC_ACCOUNT',
+            'AAUTH_SOCIAL_REGISTER_ALLOW',
+            'AAUTH_SOCIAL_REGISTER_ROLE',
+        ],
+        'additional' => [
             'AAUTH_RATE_LIMIT',
         ],
     ];
@@ -165,6 +169,7 @@ final class SettingsPage
 
         $tabs['connections'] = __('Connections', 'aauth');
         $tabs['magic'] = __('Magic link', 'aauth');
+        $tabs['additional'] = __('Additional', 'aauth');
 
         if (! array_key_exists($tab, $tabs)) {
             $tab = 'overview';
@@ -185,8 +190,10 @@ final class SettingsPage
                 <?php $this->idp(); ?>
             <?php elseif ($tab === 'connections') : ?>
                 <?php $this->connections(); ?>
-            <?php else : ?>
+            <?php elseif ($tab === 'magic') : ?>
                 <?php $this->magic(); ?>
+            <?php else : ?>
+                <?php $this->additional(); ?>
             <?php endif; ?>
         </div>
         <?php
@@ -491,7 +498,38 @@ final class SettingsPage
                     <?php $this->checkboxField('AAUTH_AUTO_WP_LOGIN', __('Auto-add buttons to the WordPress login form', 'aauth'), $settings); ?>
                     <?php $this->checkboxField('AAUTH_AUTO_WC_LOGIN', __('Auto-add buttons to the WooCommerce login form', 'aauth'), $settings); ?>
                     <?php $this->checkboxField('AAUTH_AUTO_WC_ACCOUNT', __('Auto-add provider connections to the WooCommerce account', 'aauth'), $settings); ?>
-                    <?php $this->textField('AAUTH_RATE_LIMIT', __('Social start/callback/exchange rate limit', 'aauth'), $settings); ?>
+                    <?php $this->checkboxField('AAUTH_SOCIAL_REGISTER_ALLOW', __('Allow social registration even when WordPress registration is disabled', 'aauth'), $settings); ?>
+                    <tr>
+                        <th scope="row"><label for="AAUTH_SOCIAL_REGISTER_ROLE"><?php esc_html_e('Role for new social accounts', 'aauth'); ?></label></th>
+                        <td>
+                            <?php $roleValue = (string) $this->config->get('AAUTH_SOCIAL_REGISTER_ROLE'); ?>
+                            <select id="AAUTH_SOCIAL_REGISTER_ROLE" name="aauth_settings[AAUTH_SOCIAL_REGISTER_ROLE]" <?php disabled($this->locked('AAUTH_SOCIAL_REGISTER_ROLE')); ?>>
+                                <?php foreach ($this->roleChoices() as $roleKey => $roleLabel) : ?>
+                                    <option value="<?php echo esc_attr($roleKey); ?>" <?php selected($roleValue, $roleKey); ?>><?php echo esc_html($roleLabel); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <p class="description"><?php esc_html_e('Applied to users created by social login. Leave on the WordPress default role unless you need a separate role.', 'aauth'); ?></p>
+                            <?php $this->source('AAUTH_SOCIAL_REGISTER_ROLE'); ?>
+                        </td>
+                    </tr>
+                    <?php if (! (bool) get_option('users_can_register') && ! (bool) $this->config->get('AAUTH_SOCIAL_REGISTER_ALLOW')) : ?>
+                        <tr>
+                            <th scope="row"></th>
+                            <td>
+                                <div class="notice notice-warning inline">
+                                    <p>
+                                        <?php
+                                        printf(
+                                            /* translators: %s: link to WordPress General settings. */
+                                            esc_html__('WordPress registration is disabled, so social login cannot create new accounts. %s or enable the plugin override above.', 'aauth'),
+                                            '<a href="' . esc_url(admin_url('options-general.php')) . '">' . esc_html__('Open WordPress General settings', 'aauth') . '</a>'
+                                        );
+                                        ?>
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endif; ?>
                 </tbody>
             </table>
             <?php submit_button(); ?>
@@ -650,6 +688,25 @@ final class SettingsPage
                     <?php $this->textField('AAUTH_MAGIC_LINK_REDIRECT_URL', __('Frontend callback URL', 'aauth'), $settings); ?>
                     <?php $this->listField('AAUTH_MAGIC_LINK_ALLOWED_REDIRECTS', __('Allowed redirect_to values', 'aauth'), $settings); ?>
                     <?php $this->checkboxField('AAUTH_MAGIC_LINK_REGISTER', __('Auto-create users from unknown emails', 'aauth'), $settings); ?>
+                </tbody>
+            </table>
+            <?php submit_button(); ?>
+        </form>
+        <?php
+    }
+
+    private function additional(): void
+    {
+        $settings = get_option('aauth_settings', []);
+        $settings = is_array($settings) ? $settings : [];
+        ?>
+        <h2><?php esc_html_e('Additional', 'aauth'); ?></h2>
+        <form action="options.php" method="post">
+            <?php settings_fields('aauth_settings'); ?>
+            <input type="hidden" name="aauth_settings_form" value="additional">
+            <table class="form-table" role="presentation">
+                <tbody>
+                    <?php $this->textField('AAUTH_RATE_LIMIT', __('Social login rate limit', 'aauth'), $settings, __('Format: attempts/window-seconds, for example 30/60 = 30 requests per 60 seconds. Limits social login REST requests (start, callback, exchange) per IP address; each step is counted separately. When the limit is exceeded, further requests are temporarily blocked with HTTP 429 until retry_after.', 'aauth')); ?>
                 </tbody>
             </table>
             <?php submit_button(); ?>
@@ -976,6 +1033,26 @@ final class SettingsPage
     }
 
     /**
+     * @return array<string, string>
+     */
+    private function roleChoices(): array
+    {
+        $choices = ['' => __('WordPress default role', 'aauth')];
+
+        if (function_exists('wp_roles')) {
+            $roles = wp_roles();
+
+            if (is_object($roles) && method_exists($roles, 'get_names')) {
+                foreach ((array) $roles->get_names() as $role => $label) {
+                    $choices[(string) $role] = (string) $label;
+                }
+            }
+        }
+
+        return $choices;
+    }
+
+    /**
      * @param array<string, mixed> $settings
      * @param array<string, string> $choices
      */
@@ -1091,7 +1168,7 @@ final class SettingsPage
     private function textField(string $key, string $label, array $settings, ?string $description = null): void
     {
         if ($description === null && (Schema::definition($key)['type'] ?? '') === 'rate') {
-            $description = __('Attempts/window, for example 5/60.', 'aauth');
+            $description = __('Format: attempts/window-seconds, for example 5/60 = 5 requests per 60 seconds.', 'aauth');
         }
         ?>
         <tr>

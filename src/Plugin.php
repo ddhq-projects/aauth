@@ -43,7 +43,7 @@ final class Plugin
         $this->identities = new IdentityStore();
         $this->flows = new FlowStore();
         $this->providers = new ProviderRegistry();
-        $users = new WordPressUserGateway();
+        $users = new WordPressUserGateway($this->config);
         $this->social = new SocialModule(
             $this->config,
             $this->providers,

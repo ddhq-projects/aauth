@@ -381,6 +381,7 @@ final class SocialUi
             'intent' => 'login',
             'delivery' => $delivery === 'token' ? 'token' : 'wp_cookie',
             'mode' => 'redirect',
+            'consent' => '1',
             '_wpnonce' => wp_create_nonce('wp_rest'),
         ];
 

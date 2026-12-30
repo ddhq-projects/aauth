@@ -98,7 +98,7 @@ final class YandexProviderTest extends TestCase
         self::assertSame('yandex', $profile->provider);
         self::assertSame('123456', $profile->subject);
         self::assertSame('alice@example.test', $profile->email);
-        self::assertFalse($profile->emailVerified);
+        self::assertTrue($profile->emailVerified);
         self::assertStringStartsWith('yandex:', $profile->issuer);
         self::assertSame('yandex:' . substr(hash('sha256', 'yandex-client'), 0, 16), $profile->issuer);
     }

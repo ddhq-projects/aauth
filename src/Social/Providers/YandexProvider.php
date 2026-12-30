@@ -144,9 +144,10 @@ final class YandexProvider implements ProviderInterface
             subject: $subject,
             displayName: (string) ($data['display_name'] ?? $data['real_name'] ?? $data['login'] ?? ''),
             email: $email,
-            // Conservative policy: the token response does not prove the
-            // default email is verified for account creation.
-            emailVerified: false,
+            // Yandex ID returns the account's confirmed default_email; unlike
+            // Google's explicit email_verified flag, the info response has no
+            // separate confirmation field.
+            emailVerified: true,
             avatarUrl: ($avatarId !== '' && ! ($data['is_avatar_empty'] ?? false))
                 ? 'https://avatars.yandex.net/get-yapic/' . rawurlencode($avatarId) . '/islands-200'
                 : null

@@ -236,24 +236,36 @@ final class SocialController
                 default => 'aauth_social_failed',
             };
             $status = $resolved['status'] === 'unauthorized' ? 401 : ($resolved['status'] === 'invalid' ? 400 : 409);
+            $reason = (string) ($resolved['reason'] ?? $resolved['status']);
+            $data = ['reason' => $reason];
+            $message = __('Continue by signing in to your existing WordPress account or register first, then link this provider.', 'aauth');
+
+            if ($resolved['status'] === 'registration_disabled') {
+                $message = __('Registration is disabled. Enable "Anyone can register" in WordPress General settings or allow social registration in AAuth settings.', 'aauth');
+                $data['registration_settings_url'] = current_user_can('manage_options') ? admin_url('options-general.php') : '';
+                $data['plugin_settings_url'] = current_user_can('manage_options') ? admin_url('options-general.php?page=aauth&tab=connections') : '';
+            } elseif ($resolved['status'] === 'conflict') {
+                $message = __('This provider account is already linked to another WordPress user.', 'aauth');
+            }
 
             $this->audit->record('social_failed', isset($resolved['user_id']) ? (int) $resolved['user_id'] : null, [
                 'provider' => $provider->id(),
                 'stage' => 'resolve',
                 'reason' => $resolved['status'],
+                'detail' => $reason,
             ]);
 
-            return $this->error(
-                $code,
-                __('Continue by signing in to your existing WordPress account or register first, then link this provider.', 'aauth'),
-                $status
-            );
+            return $this->error($code, $message, $status, $data);
         }
 
         $user = $this->users->findById((int) $resolved['user_id']);
 
         if (! $user instanceof \WP_User) {
             return $this->failFlow((int) $resolved['user_id'], $provider->id(), 'complete', 'aauth_social_failed', 500);
+        }
+
+        if (($resolved['linked'] ?? false) === true) {
+            $this->audit->record('social_linked', (int) $user->ID, ['provider' => $provider->id(), 'source' => 'email']);
         }
 
         $redirectTo = (string) ($flow['redirect_to'] ?? '');
@@ -470,9 +482,12 @@ final class SocialController
         return $this->error($code, __('Social sign-in failed. Please try again.', 'aauth'), $status);
     }
 
-    private function error(string $code, string $message, int $status): WP_Error
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function error(string $code, string $message, int $status, array $data = []): WP_Error
     {
-        return new WP_Error($code, $message, ['status' => $status]);
+        return new WP_Error($code, $message, ['status' => $status] + $data);
     }
 
     private function redirect(string $location): WP_REST_Response

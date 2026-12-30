@@ -4,6 +4,7 @@ Changelog by day. Format and rules are in [AGENTS.md](AGENTS.md#log).
 
 ## 2026-12-30
 
+- Social login now links a verified provider email to an existing WordPress user and logs in; unverified email collisions still require an explicit signed-in link. Added `AAUTH_SOCIAL_REGISTER_ALLOW` (create social users even when WordPress registration is disabled) and `AAUTH_SOCIAL_REGISTER_ROLE` (role for new social users, defaulting to WordPress `default_role`), with a Connections settings notice linking to WordPress General settings when registration is disabled. Built-in social buttons now send consent and Yandex `default_email` is treated as verified.
 - Simplified the Basic settings copy for `AAUTH_MODE_IDP` to state only what the switch turns on; the IdP tab now presents ready-made server-auth plugins to install and marks AAuth JWT as in development.
 - Auth Client mode (`AAUTH_ENABLED`) is now enabled by default; the "Disabled" inverse checkbox on Basic settings is unchecked out of the box, and checking it still turns social login off temporarily.
 - Added a Settings action link on the Plugins list row for AAuth, pointing to Settings → AAuth (`options-general.php?page=aauth`), with Russian/Chinese catalog entries for the link label.
@@ -187,6 +188,12 @@ Changelog by day. Format and rules are in [AGENTS.md](AGENTS.md#log).
   addon's `aauth`-domain Site Health/REST strings in the catalog), added
   catalog-integrity/locale unit tests, a real-WordPress integration matrix and
   a horizontal scroll wrapper for the Overview addons table on narrow screens.
+
+- Restored an Additional settings tab in core and moved `AAUTH_RATE_LIMIT`
+  there from Connections, with explanation of the `attempts/window-seconds`
+  format, the `start`/`callback`/`exchange` per-IP scope and HTTP 429
+  blocking; the generic rate-limit description on Magic link now states the
+  same format.
 
 ## 2026-08-30
 

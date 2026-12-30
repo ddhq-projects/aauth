@@ -37,10 +37,23 @@ final class AccountResolverTest extends TestCase
         self::assertSame(['status' => 'login', 'user_id' => 7], $result);
     }
 
-    public function testEmailCollisionRequiresSignInToExistingAccountAndNeverMerges(): void
+    public function testVerifiedEmailCollisionLogsInAndLinksExistingUser(): void
     {
         $this->users->users[5] = new \WP_User(['ID' => 5, 'user_email' => 'same@example.test']);
         $profile = $this->profile('sub-new', 'same@example.test', true);
+
+        $result = $this->resolver->resolve($profile, 'login', null, true);
+
+        self::assertSame('login', $result['status']);
+        self::assertSame(5, $result['user_id']);
+        self::assertTrue($result['linked'] ?? false);
+        self::assertSame(5, $this->identities->find('google', 'google:app', 'sub-new')['user_id'] ?? null);
+    }
+
+    public function testUnverifiedEmailCollisionRequiresSignInAndNeverMerges(): void
+    {
+        $this->users->users[5] = new \WP_User(['ID' => 5, 'user_email' => 'same@example.test']);
+        $profile = $this->profile('sub-new', 'same@example.test', false);
 
         $result = $this->resolver->resolve($profile, 'login', null, true);
 

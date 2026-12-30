@@ -139,6 +139,14 @@ final class Schema
                 'default' => true,
                 'type' => 'bool',
             ],
+            'AAUTH_SOCIAL_REGISTER_ALLOW' => [
+                'default' => false,
+                'type' => 'bool',
+            ],
+            'AAUTH_SOCIAL_REGISTER_ROLE' => [
+                'default' => '',
+                'type' => 'string',
+            ],
             'AAUTH_RATE_LIMIT' => [
                 'default' => '30/60',
                 'type' => 'rate',

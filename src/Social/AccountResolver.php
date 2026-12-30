@@ -8,8 +8,10 @@ namespace AAuth\Social;
  * Applies the shared account policy:
  * - existing identity -> its user;
  * - link -> only from an authenticated user, never auto-merges on email;
- * - email collision -> user signs in to the existing account;
- * - new user -> only with registration allowed, verified provider email and consent.
+ * - verified email collision -> link identity to the existing user and log in;
+ * - unverified email collision -> user signs in to the existing account;
+ * - new user -> only with registration allowed (WordPress or plugin bypass),
+ *   verified provider email and consent.
  */
 final class AccountResolver
 {
@@ -60,13 +62,32 @@ final class AccountResolver
 
         $email = $profile->email !== null ? trim($profile->email) : '';
 
-        if ($email !== '' && $this->users->findByEmail($email) !== null) {
-            // Never merge on a matching email: the owner must sign in to that
-            // WordPress account and link the provider explicitly.
-            return ['status' => 'needs_login', 'reason' => 'email_belongs_to_existing_user'];
+        if ($email === '' || ! is_email($email)) {
+            return ['status' => 'needs_login', 'reason' => 'email_unavailable_or_unverified'];
         }
 
-        if ($email === '' || ! is_email($email) || ! $profile->emailVerified) {
+        $existingUser = $this->users->findByEmail($email);
+
+        if ($existingUser !== null) {
+            if (! $profile->emailVerified) {
+                return ['status' => 'needs_login', 'reason' => 'email_belongs_to_existing_user'];
+            }
+
+            $linked = $this->identities->link((int) $existingUser->ID, $profile);
+
+            if ($linked['status'] === 'conflict') {
+                return ['status' => 'conflict', 'reason' => 'identity_bound_to_other_user'];
+            }
+
+            return [
+                'status' => 'login',
+                'user_id' => (int) $existingUser->ID,
+                'reason' => 'email_linked',
+                'linked' => true,
+            ];
+        }
+
+        if (! $profile->emailVerified) {
             return ['status' => 'needs_login', 'reason' => 'email_unavailable_or_unverified'];
         }
 

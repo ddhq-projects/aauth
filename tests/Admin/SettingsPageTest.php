@@ -248,7 +248,10 @@ final class SettingsPageTest extends TestCase
         self::assertStringNotContainsString('rest-api/using-the-rest-api/authentication/#authentication-plugins', $html);
         self::assertStringNotContainsString('https://wpcraft.ru/aauth/server-auth/', $html);
         self::assertStringContainsString('name="aauth_settings[AAUTH_AUTO_WP_LOGIN]"', $html);
-        self::assertStringContainsString('name="aauth_settings[AAUTH_RATE_LIMIT]"', $html);
+        self::assertStringContainsString('name="aauth_settings[AAUTH_SOCIAL_REGISTER_ALLOW]"', $html);
+        self::assertStringContainsString('name="aauth_settings[AAUTH_SOCIAL_REGISTER_ROLE]"', $html);
+        self::assertStringContainsString('http://example.test/wp-admin/options-general.php', $html);
+        self::assertStringNotContainsString('name="aauth_settings[AAUTH_RATE_LIMIT]"', $html);
         self::assertStringContainsString('name="aauth_settings[AAUTH_AUTO_WC_LOGIN]"', $html);
         self::assertStringContainsString('name="aauth_settings[AAUTH_AUTO_WC_ACCOUNT]"', $html);
         self::assertStringNotContainsString('name="aauth_settings[AAUTH_ALLOWED_REDIRECTS]"', $html);
@@ -326,15 +329,48 @@ final class SettingsPageTest extends TestCase
         self::assertTrue($modes['AAUTH_MODE_IDP']);
     }
 
-    public function testAdditionalTabIsRemovedAndLegacyTabFallsBackToOverview(): void
+    public function testAdditionalTabRendersSocialRateLimitWithExplanation(): void
     {
         $_GET = ['tab' => 'additional'];
 
         $html = $this->renderPage();
 
-        self::assertStringNotContainsString('tab=additional', $html);
+        self::assertStringContainsString('tab=additional', $html);
+        self::assertStringContainsString('name="aauth_settings[AAUTH_RATE_LIMIT]"', $html);
+        self::assertStringContainsString('value="additional"', $html);
+        self::assertStringContainsString('Social login rate limit', $html);
+        self::assertStringContainsString('Format: attempts/window-seconds, for example 30/60 = 30 requests per 60 seconds.', $html);
+        self::assertStringContainsString('Limits social login REST requests (start, callback, exchange) per IP address', $html);
+        self::assertStringContainsString('temporarily blocked with HTTP 429 until retry_after', $html);
         self::assertStringNotContainsString('name="aauth_settings[AAUTH_JWT_ALGORITHM]"', $html);
+    }
+
+    public function testSavingAdditionalSectionUpdatesRateLimitAndPreservesOtherSettings(): void
+    {
+        update_option('aauth_settings', [
+            'AAUTH_ENABLED' => true,
+            'AAUTH_GOOGLE_ENABLED' => true,
+            'AAUTH_RATE_LIMIT' => '30/60',
+        ]);
+        $_POST = ['aauth_settings_form' => 'additional'];
+
+        $result = $this->page()->sanitizeSettings([
+            'AAUTH_RATE_LIMIT' => '10/30',
+        ]);
+
+        self::assertSame('10/30', $result['AAUTH_RATE_LIMIT']);
+        self::assertTrue($result['AAUTH_ENABLED']);
+        self::assertTrue($result['AAUTH_GOOGLE_ENABLED']);
+    }
+
+    public function testLegacyTokensTabFallsBackToOverview(): void
+    {
+        $_GET = ['tab' => 'tokens'];
+
+        $html = $this->renderPage();
+
         self::assertStringContainsString('Basic settings', $html);
+        self::assertStringContainsString('nav-tab nav-tab-active" href="http://example.test/wp-admin/options-general.php?page=aauth&amp;tab=overview"', $html);
     }
 
     public function testMagicLinkTabContainsMagicLinkSettings(): void

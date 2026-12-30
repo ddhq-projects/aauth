@@ -92,7 +92,7 @@ test.describe('Settings → AAuth', () => {
 		).toHaveCount(0);
 		await expect(
 			page.locator('[name="aauth_settings[AAUTH_RATE_LIMIT]"]')
-		).toHaveCount(1);
+		).toHaveCount(0);
 
 		for (const provider of ['google', 'yandex']) {
 			const section = page.locator(
@@ -120,6 +120,29 @@ test.describe('Settings → AAuth', () => {
 		}
 	});
 
+	test('Additional tab shows the social login rate limit with explanation', async ({
+		admin,
+		page,
+	}) => {
+		await admin.visitAdminPage(
+			'options-general.php',
+			'page=aauth&tab=additional'
+		);
+
+		await expect(
+			page.locator('.nav-tab-wrapper .nav-tab-active')
+		).toHaveText('Additional');
+		await expect(
+			page.locator('[name="aauth_settings[AAUTH_RATE_LIMIT]"]')
+		).toHaveCount(1);
+		await expect(
+			page.locator('text=Format: attempts/window-seconds')
+		).toBeVisible();
+		await expect(
+			page.locator('text=Limits social login REST requests')
+		).toBeVisible();
+	});
+
 	test('the legacy tab=tokens link falls back to Overview', async ({
 		admin,
 		page,
@@ -132,7 +155,7 @@ test.describe('Settings → AAuth', () => {
 		await expect(
 			page.locator('.nav-tab-wrapper .nav-tab-active')
 		).toHaveText('Overview');
-		await expect(page.locator('.nav-tab-wrapper .nav-tab')).not.toContainText(
+		await expect(page.locator('.nav-tab-wrapper .nav-tab')).toContainText(
 			'Additional'
 		);
 	});
