@@ -85,6 +85,23 @@ COMPOSER_ALLOW_SUPERUSER=1 composer install \
 # composer.json and composer.lock are build inputs, not runtime files.
 rm -f "$STAGING/composer.json" "$STAGING/composer.lock"
 
+# Drop package files that are never loaded at runtime: tests, docs, examples,
+# CI config, changelogs and Composer metadata. License files are kept.
+find "$STAGING/vendor" -type d \( -iname tests -o -iname docs -o -iname examples -o -iname benchmarks -o -iname .github \) \
+  -prune -exec rm -rf {} +
+find "$STAGING/vendor" -type f \( \
+  -iname '*.md' -o -iname '*.markdown' -o -iname '*.rst' -o \
+  -iname 'CHANGELOG*' -o -iname 'README*' -o -iname 'UPGRADING*' -o \
+  -iname 'CONTRIBUTING*' -o -iname 'CODE_OF_CONDUCT*' -o \
+  -iname 'ISSUE_TEMPLATE*' -o -iname 'PULL_REQUEST_TEMPLATE*' -o \
+  -name 'composer.json' -o -name 'composer.lock' -o \
+  -name 'phpunit.xml*' -o -name 'psalm.xml' -o -name 'psalm-autoload.php' -o \
+  -name '.gitignore' -o -name '.editorconfig' -o -name '.travis.yml' -o -name '.scrutinizer.yml' -o \
+  -name 'build-phar.sh' -o -name 'build_phar.php' -o -name 'index.html' -o \
+  -name 'VERSION' -o -name 'AUTHORS' -o -name 'random_compat.phar.pubkey*' \
+\) -delete
+find "$STAGING" -type d -empty -delete
+
 # Normalize permissions and timestamps for a reproducible archive.
 find "$STAGING" -type d -exec chmod 755 {} +
 find "$STAGING" -type f -exec chmod 644 {} +

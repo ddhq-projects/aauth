@@ -26,12 +26,13 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   `src/`, `assets/`, `languages/`) into `tmp/release/aauth`, installs
   production dependencies from `composer.lock` with `composer install --no-dev
   --prefer-dist --no-interaction --no-progress --optimize-autoloader`, removes
-  Composer metadata from the package, and writes a deterministic
+  Composer metadata from the package, prunes vendor tests/docs/examples/CI and
+  changelog/metadata files (keeping license files), and writes a deterministic
   `dist/aauth-<version>.zip` plus `dist/aauth-<version>.zip.sha256` (standard
-  `sha256sum` line format). The archive contains only the plugin files and
-  Composer `vendor/`; `composer.json`/`composer.lock` are build inputs only,
-  the repository `vendor/` is never used, and no npm/`wp-scripts` step is
-  involved.
+  `sha256sum` line format). The archive is a WordPress plugin ZIP containing
+  only the plugin files and the Composer `vendor/` runtime dependencies;
+  `composer.json`/`composer.lock` are build inputs only, the repository
+  `vendor/` is never used, and no npm/`wp-scripts` step is involved.
 - **Release workflow scope.** The workflow only builds and uploads the plugin
   archive; it does not run archive verification, release-script tests, or a
   clean-WordPress smoke install (those scripts remain available locally).
