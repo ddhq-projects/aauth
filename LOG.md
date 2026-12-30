@@ -4,6 +4,7 @@ Changelog by day. Format and rules are in [AGENTS.md](AGENTS.md#log).
 
 ## 2026-12-30
 
+- Merged the `Quality` checks into the tag-triggered `release.yml` workflow and removed the standalone `quality.yml` push/PR workflow, so the Actions page only shows release runs for now.
 - Social login now links a verified provider email to an existing WordPress user and logs in; unverified email collisions still require an explicit signed-in link. Added `AAUTH_REGISTER_ALLOW` (create social users even when WordPress registration is disabled) and `AAUTH_REGISTER_ROLE` (role for new social users, defaulting to WordPress `default_role`), with a Connections settings notice linking to WordPress General settings when registration is disabled. Built-in social buttons now send consent and Yandex `default_email` is treated as verified.
 - Simplified the Basic settings copy for `AAUTH_MODE_IDP` to state only what the switch turns on; the IdP tab now presents ready-made server-auth plugins to install and marks AAuth JWT as in development.
 - Auth Client mode (`AAUTH_ENABLED`) is now enabled by default; the "Disabled" inverse checkbox on Basic settings is unchecked out of the box, and checking it still turns social login off temporarily.
