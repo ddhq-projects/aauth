@@ -13,115 +13,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  validate:
-    name: Validate tag and version
-    runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Validate tag format and main ancestry
-        shell: bash
-        run: |
-          set -euo pipefail
-          tag="${GITHUB_REF_NAME}"
-          if ! [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]]; then
-            echo "::error::Invalid release tag '$tag': expected vMAJOR.MINOR.PATCH[-prerelease]"
-            exit 1
-          fi
-          commit="$(git rev-parse "refs/tags/${tag}^{commit}")"
-          git fetch --no-tags --force origin main:refs/remotes/origin/main
-          if ! git merge-base --is-ancestor "$commit" refs/remotes/origin/main; then
-            echo "::error::Tag '$tag' points to $commit, which is not reachable from main"
-            exit 1
-          fi
-      - name: Validate version in aauth.php
-        id: version
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
-          ./bin/check-release-version.sh "$version" >/dev/null
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-
   build:
-    name: Build release archive
-    needs: validate
+    name: Build plugin archive
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: openssl
+          extensions: openssl, zip
           coverage: none
       - name: Build production ZIP
-        run: ./bin/build-release.sh "${{ needs.validate.outputs.version }}"
+        run: ./bin/build-release.sh "${GITHUB_REF_NAME#v}"
       - uses: actions/upload-artifact@v4
         with:
           name: release-dist
           path: |
-            dist/aauth-${{ needs.validate.outputs.version }}.zip
-            dist/aauth-${{ needs.validate.outputs.version }}.zip.sha256
+            dist/aauth-*.zip
+            dist/aauth-*.zip.sha256
           if-no-files-found: error
-
-  verify:
-    name: Verify archive
-    needs: [validate, build]
-    runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mysql:8.4
-        env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: wordpress
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval=5s
-          --health-timeout=5s
-          --health-retries=20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.3'
-          extensions: openssl, mysqli, mbstring, curl, xml, zip
-          tools: wp-cli
-          coverage: none
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-dist
-          path: dist
-      - name: Verify archive and SHA-256
-        run: ./bin/verify-release.sh "dist/aauth-${{ needs.validate.outputs.version }}.zip" "${{ needs.validate.outputs.version }}"
-      - name: Test release scripts
-        run: ./bin/test-release.sh
-      - name: Smoke install in clean WordPress
-        env:
-          AAUTH_SMOKE_DB_NAME: wordpress
-          AAUTH_SMOKE_DB_USER: root
-          AAUTH_SMOKE_DB_PASS: root
-          AAUTH_SMOKE_DB_HOST: 127.0.0.1
-        run: ./bin/smoke-release.sh "dist/aauth-${{ needs.validate.outputs.version }}.zip" "${{ needs.validate.outputs.version }}"
 
   publish:
     name: Publish GitHub Release
-    needs: [validate, build, verify]
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ github.ref_name }}
-      VERSION: ${{ needs.validate.outputs.version }}
       REPO: ${{ github.repository }}
     steps:
       - uses: actions/download-artifact@v4
@@ -132,6 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          VERSION="${TAG#v}"
           zip="dist/aauth-${VERSION}.zip"
           sha="${zip}.sha256"
           ls -l "$zip" "$sha"

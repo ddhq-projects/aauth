@@ -59,7 +59,7 @@ rm -rf "$STAGING_ROOT"
 mkdir -p "$STAGING" "$DIST"
 
 # Runtime allowlist. New runtime paths must be added here explicitly.
-for item in aauth.php src assets languages README.md LICENSE; do
+for item in aauth.php src assets languages; do
   if [ -e "$ROOT/$item" ]; then
     cp -R "$ROOT/$item" "$STAGING/$item"
   fi

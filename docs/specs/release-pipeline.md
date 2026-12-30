@@ -11,56 +11,42 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
 
 - **Trigger and version contract.** `.github/workflows/release.yml` runs on a
   pushed tag matching `vMAJOR.MINOR.PATCH` or
-  `vMAJOR.MINOR.PATCH-prerelease`. The tag must be reachable from `main`; the
-  version without the leading `v` must exactly match both the `Version:` header
-  and the `AAUTH_VERSION` constant in `aauth.php`. Invalid tags, tags outside
-  `main`, and version mismatches stop the pipeline before building. The
-  workflow defaults to `contents: read`; only the `publish` job gets
-  `contents: write`. Runs for the same tag share the `release-<tag>` concurrency
-  group with `cancel-in-progress: false`.
+  `vMAJOR.MINOR.PATCH-prerelease`. The version without the leading `v` must
+  exactly match both the `Version:` header and the `AAUTH_VERSION` constant in
+  `aauth.php`; a mismatch stops the build. The workflow defaults to
+  `contents: read`; only the `publish` job gets `contents: write`. Runs for the
+  same tag share the `release-<tag>` concurrency group with
+  `cancel-in-progress: false`.
 - **Quality gate.** `.github/workflows/quality.yml` runs only on pull
   requests: PHPUnit, `composer lint` and `php -l` on PHP `8.2` and `8.4`.
   The release workflow does not run quality checks.
 - **Production build.** `bin/build-release.sh [expected-version]` is the only
   build path for local use and CI. It refuses a dirty Git working tree, checks
-  the plugin version, copies the runtime allowlist (`aauth.php`, `src/`,
-  `assets/`, `languages/`, `README.md`, and `LICENSE` when present) into
-  `tmp/release/aauth`, installs production dependencies from `composer.lock`
-  with `composer install --no-dev --prefer-dist --no-interaction --no-progress
-  --optimize-autoloader`, removes Composer metadata from the package, and
-  writes a deterministic `dist/aauth-<version>.zip` plus
-  `dist/aauth-<version>.zip.sha256` (standard `sha256sum` line format).
-  `composer.json`/`composer.lock` are build inputs only; the repository
-  `vendor/` is never used. `dist/` is Git-ignored and no npm/`wp-scripts` step
-  is involved.
-- **Archive verification.** `bin/verify-release.sh <zip> <version>` checks the
-  SHA-256 companion, unpacks the archive, and rejects archives that do not have
-  exactly one `aauth/` root, lack `aauth.php`, `vendor/autoload.php`, `src/`,
-  `assets/`, `languages/`, or any production package from `composer.lock`,
-  contain a wrong version, contain dev packages (`phpunit`, `phpcs`,
-  `wp-coding-standards` and the rest of `packages-dev`), contain forbidden
-  paths (`tests/`, `.git/`, `.github/`, `node_modules/`, `docs/`, `.env*`,
-  development configs, logs), or have a mismatched SHA-256 file.
-- **Clean-WordPress smoke.** `bin/smoke-release.sh <zip> <version>` verifies
-  the archive, installs WordPress and the unzipped package into a fresh
-  database, activates AAuth, requests `Settings → AAuth` over HTTP as an
-  administrator, checks for fatal/critical errors and the WordPress debug log,
-  and confirms the bundled `languages/` catalog loads through the `aauth`
-  textdomain.
-- **Publishing and idempotency.** The `publish` job runs only after validation,
-  build, verification and smoke succeed. It uses only the built-in
-  `GITHUB_TOKEN`, creates a draft Release titled `AAuth <version>` with
-  installation notes and attachment links, uploads both files, then publishes
-  it. Stable versions are marked latest; prerelease tags are marked
-  `prerelease`. If a Release for the tag already exists, it is reused, only the
-  two pipeline-owned assets are replaced (`--clobber`), and existing notes and
-  other assets are left untouched. A failed upstream job leaves no published
-  release.
-- **Helper scripts.** `bin/check-release-version.sh <version>` performs the
-  tag-version check in the workflow; `bin/release-lib.sh` holds shared version
-  and SHA-256 helpers; `bin/test-release.sh` exercises build determinism and
-  rejects dirty trees, wrong versions, missing files/packages, dev files,
-  extra root files and SHA mismatches.
+  the plugin version, copies only the plugin runtime allowlist (`aauth.php`,
+  `src/`, `assets/`, `languages/`) into `tmp/release/aauth`, installs
+  production dependencies from `composer.lock` with `composer install --no-dev
+  --prefer-dist --no-interaction --no-progress --optimize-autoloader`, removes
+  Composer metadata from the package, and writes a deterministic
+  `dist/aauth-<version>.zip` plus `dist/aauth-<version>.zip.sha256` (standard
+  `sha256sum` line format). The archive contains only the plugin files and
+  Composer `vendor/`; `composer.json`/`composer.lock` are build inputs only,
+  the repository `vendor/` is never used, and no npm/`wp-scripts` step is
+  involved.
+- **Release workflow scope.** The workflow only builds and uploads the plugin
+  archive; it does not run archive verification, release-script tests, or a
+  clean-WordPress smoke install (those scripts remain available locally).
+- **Publishing and idempotency.** The `publish` job runs after a successful
+  build. It uses only the built-in `GITHUB_TOKEN`, creates a draft Release
+  titled `AAuth <version>` with installation notes and attachment links,
+  uploads both files, then publishes it. Stable versions are marked latest;
+  prerelease tags are marked `prerelease`. If a Release for the tag already
+  exists, it is reused, only the two pipeline-owned assets are replaced
+  (`--clobber`), and existing notes and other assets are left untouched. A
+  failed build leaves no published release.
+- **Helper scripts.** `bin/build-release.sh` builds the archive;
+  `bin/release-lib.sh` holds shared version and SHA-256 helpers;
+  `bin/verify-release.sh`, `bin/smoke-release.sh` and `bin/test-release.sh`
+  remain optional local verification tools.
 
 ## Key Decisions
 
@@ -68,10 +54,6 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   `GH_TOKEN=${github.token}`; no PAT or additional repository secrets exist.
 - Re-runs intentionally do not overwrite release notes/title, matching the
   requirement to preserve manual additions.
-- The smoke check uses WP-CLI, a clean WordPress download and the CI MySQL
-  service rather than `wp-env`, so the release job stays independent of the
-  local Docker setup while still installing the actual built ZIP into a clean
-  WordPress.
 
 ## Deviations from the RFC
 

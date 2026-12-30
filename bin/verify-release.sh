@@ -70,7 +70,7 @@ done
 release_require_version "$PLUGIN/aauth.php" "$EXPECTED_VERSION"
 
 # Top-level contents must stay within the runtime allowlist.
-ALLOWED_TOP_LEVEL=" aauth.php src assets languages README.md LICENSE vendor "
+ALLOWED_TOP_LEVEL=" aauth.php src assets languages vendor "
 while IFS= read -r entry; do
   [ -n "$entry" ] || continue
   name="$(basename "$entry")"
