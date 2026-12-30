@@ -18,9 +18,9 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   workflow defaults to `contents: read`; only the `publish` job gets
   `contents: write`. Runs for the same tag share the `release-<tag>` concurrency
   group with `cancel-in-progress: false`.
-- **Quality gate.** `quality` runs inline inside `release.yml` on PHP `8.2`
-  and `8.4`: PHPUnit, `composer lint` and `php -l`. Quality no longer has its
-  own push/PR workflow; the Actions page shows only the release pipeline.
+- **Quality gate.** `.github/workflows/quality.yml` runs only on pull
+  requests: PHPUnit, `composer lint` and `php -l` on PHP `8.2` and `8.4`.
+  The release workflow does not run quality checks.
 - **Production build.** `bin/build-release.sh [expected-version]` is the only
   build path for local use and CI. It refuses a dirty Git working tree, checks
   the plugin version, copies the runtime allowlist (`aauth.php`, `src/`,
@@ -48,7 +48,7 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   and confirms the bundled `languages/` catalog loads through the `aauth`
   textdomain.
 - **Publishing and idempotency.** The `publish` job runs only after validation,
-  quality, build, verification and smoke succeed. It uses only the built-in
+  build, verification and smoke succeed. It uses only the built-in
   `GITHUB_TOKEN`, creates a draft Release titled `AAuth <version>` with
   installation notes and attachment links, uploads both files, then publishes
   it. Stable versions are marked latest; prerelease tags are marked
