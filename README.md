@@ -34,10 +34,10 @@ For catalogue work, `bin/i18n.sh core` extracts core-only strings into `tmp/aaut
 
 ## Release
 
-Releases are triggered by pushing a `vX.Y.Z` (or `vX.Y.Z-prerelease`) tag that is reachable from `main`.
+Releases are triggered by pushing a `X.Y.Z` (or `X.Y.Z-prerelease`) tag.
 
 1. Set `Version:` and `AAUTH_VERSION` in `aauth.php` to the release version and commit the change.
-2. Create and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+2. Create and push the tag: `git tag X.Y.Z && git push origin X.Y.Z`.
 3. `.github/workflows/release.yml` builds the plugin archive with `bin/build-release.sh` (plugin files plus Composer production `vendor/`, no extra docs/tests) and creates or updates the GitHub Release with the ZIP and `.sha256`. Re-running the pipeline for the same tag replaces only those two assets and keeps the existing release. Code quality checks run separately on pull requests.
 
 Local build and verification from a clean Git checkout:

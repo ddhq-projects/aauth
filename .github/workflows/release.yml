@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - 'v*.*.*'
+      - '*.*.*'
 
 permissions:
   contents: read
@@ -24,7 +24,7 @@ jobs:
           extensions: openssl, zip
           coverage: none
       - name: Build production ZIP
-        run: ./bin/build-release.sh "${GITHUB_REF_NAME#v}"
+        run: ./bin/build-release.sh "${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
           name: release-dist
@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          VERSION="${TAG#v}"
+          VERSION="${TAG}"
           zip="dist/aauth-${VERSION}.zip"
           sha="${zip}.sha256"
           ls -l "$zip" "$sha"

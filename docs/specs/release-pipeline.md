@@ -10,10 +10,10 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
 ## Implemented Behavior
 
 - **Trigger and version contract.** `.github/workflows/release.yml` runs on a
-  pushed tag matching `vMAJOR.MINOR.PATCH` or
-  `vMAJOR.MINOR.PATCH-prerelease`. The version without the leading `v` must
-  exactly match both the `Version:` header and the `AAUTH_VERSION` constant in
-  `aauth.php`; a mismatch stops the build. The workflow defaults to
+  pushed tag matching `MAJOR.MINOR.PATCH` or `MAJOR.MINOR.PATCH-prerelease`
+  (for example `0.3.2`). The tag must exactly match both the `Version:`
+  header and the `AAUTH_VERSION` constant in `aauth.php`; a mismatch or an
+  invalid version stops the build. The workflow defaults to
   `contents: read`; only the `publish` job gets `contents: write`. Runs for the
   same tag share the `release-<tag>` concurrency group with
   `cancel-in-progress: false`.
