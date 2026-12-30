@@ -4,6 +4,7 @@ Changelog by day. Format and rules are in [AGENTS.md](AGENTS.md#log).
 
 ## 2026-12-30
 
+- Bumped AAuth core version to 0.3.2 and refreshed release docs to match the build-only, PR-only quality setup.
 - Release ZIP now prunes Composer vendor tests, docs, examples, CI configs, changelogs and package metadata so the WordPress plugin archive carries only plugin runtime files plus the Composer runtime dependencies (license files kept).
 - Simplified the release workflow to only build and publish the plugin ZIP (with its SHA-256): removed verification, release-script tests and clean-WordPress smoke from CI, and restricted the archive allowlist to `aauth.php`, `src/`, `assets/`, `languages/` and Composer `vendor/`.
 - Restored a standalone `Quality` workflow that runs PHPUnit, `composer lint` and `php -l` on PHP 8.2/8.4 only for pull requests; removed the quality job from the tag-triggered release workflow.

@@ -9,7 +9,7 @@
  * License: GPL-2.0-or-later
  * Text Domain: aauth
  * Domain Path: /languages
- * Version: 0.3.0
+ * Version: 0.3.2
  */
 
 declare(strict_types=1);
@@ -18,7 +18,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('AAUTH_VERSION', '0.3.0');
+define('AAUTH_VERSION', '0.3.2');
 define('AAUTH_FILE', __FILE__);
 define('AAUTH_PATH', plugin_dir_path(__FILE__));
 define('AAUTH_URL', plugin_dir_url(__FILE__));

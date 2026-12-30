@@ -1,4 +1,4 @@
-# AAuth 0.3.0 — WordPress authentication core
+# AAuth 0.3.2 — WordPress authentication core
 
 WordPress users remain the source of truth. Core owns social providers, account linking, standard WP-cookie login, Magic Link storage/configuration, shared Config/Audit/RateLimiter and extension contracts.
 
@@ -38,17 +38,17 @@ Releases are triggered by pushing a `vX.Y.Z` (or `vX.Y.Z-prerelease`) tag that i
 
 1. Set `Version:` and `AAUTH_VERSION` in `aauth.php` to the release version and commit the change.
 2. Create and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-3. `.github/workflows/release.yml` validates the tag and version, runs quality checks on PHP 8.2/8.4, builds `dist/aauth-<version>.zip` with `bin/build-release.sh`, verifies it with `bin/verify-release.sh`, smoke-installs it in a clean WordPress, then creates or updates the GitHub Release with the ZIP and `.sha256`. Re-running the pipeline for the same tag replaces only those two assets and keeps the existing release.
+3. `.github/workflows/release.yml` builds the plugin archive with `bin/build-release.sh` (plugin files plus Composer production `vendor/`, no extra docs/tests) and creates or updates the GitHub Release with the ZIP and `.sha256`. Re-running the pipeline for the same tag replaces only those two assets and keeps the existing release. Code quality checks run separately on pull requests.
 
 Local build and verification from a clean Git checkout:
 
 ```sh
 ./bin/build-release.sh
-./bin/verify-release.sh dist/aauth-0.3.0.zip 0.3.0
+./bin/verify-release.sh dist/aauth-0.3.2.zip 0.3.2
 ./bin/test-release.sh
 ```
 
-The build requires Composer and writes artifacts to the Git-ignored `dist/`. `bin/smoke-release.sh dist/aauth-0.3.0.zip 0.3.0` performs the clean-WordPress activation check locally when a MySQL database, WP-CLI and network access are available (see environment variables at the top of the script). Release behavior is documented in [docs/specs/release-pipeline.md](docs/specs/release-pipeline.md).
+The build requires Composer and writes artifacts to the Git-ignored `dist/`. `bin/smoke-release.sh dist/aauth-0.3.2.zip 0.3.2` performs the clean-WordPress activation check locally when a MySQL database, WP-CLI and network access are available (see environment variables at the top of the script). Release behavior is documented in [docs/specs/release-pipeline.md](docs/specs/release-pipeline.md).
 
 ## Documentation
 

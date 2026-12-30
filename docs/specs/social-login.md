@@ -1,6 +1,6 @@
 # Spec: Social Login (milestone 1)
 
-Server integration (core 0.3.0): token delivery delegates through `AAuth\Auth\Server` / `Servers`. JWT implementation and tests live entirely in `aauth-jwt`; core owns only providers, flows, identities and WP-cookie login. A missing server rejects token start/exchange before consuming one-time material. See [JWT addon contract](../../../aauth-jwt/docs/specs/rest-api.md).
+Server integration (core 0.3.2): token delivery delegates through `AAuth\Auth\Server` / `Servers`. JWT implementation and tests live entirely in `aauth-jwt`; core owns only providers, flows, identities and WP-cookie login. A missing server rejects token start/exchange before consuming one-time material. See [JWT addon contract](../../../aauth-jwt/docs/specs/rest-api.md).
 
 This spec describes what is implemented in `aauth` after the first
 milestone of RFC `aauth-check-ha`: shared identity/flow core (A+B),

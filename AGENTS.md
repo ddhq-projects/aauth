@@ -20,7 +20,7 @@ HS256, без refresh и без отзыва). aauth — один плагин, 
 
 ## Текущий статус и границы
 
-Core 0.3.0: социальный вход и связывание аккаунтов, WP-cookie login, Magic Link store, общая конфигурация, аудит и generic-контракт `AAuth\Auth\Server` / `Servers`.
+Core 0.3.2: социальный вход и связывание аккаунтов, WP-cookie login, Magic Link store, общая конфигурация, аудит и generic-контракт `AAuth\Auth\Server` / `Servers`.
 
 JWT-сервер полностью находится в соседнем `aauth-jwt`: ключи, token/session-слой, БД-миграции JWT, REST/Bearer/CORS/CSRF, CLI, Site Health, настройки, скрипты и тесты. Не добавлять JWT-реализацию или JWT-тесты в core. Core не зависит от namespace `AAuthJwt` и не загружает его классы. Token delivery social login делегируется зарегистрированному generic auth-server; без него cookie-вход продолжает работать.
 
