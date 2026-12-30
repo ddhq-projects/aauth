@@ -1,0 +1,1038 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AAuth\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-30 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: aauth\n"
+
+#: aauth-jwt/src/Admin/SiteHealth.php:37
+msgid "AAuth: JWT key material"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:41
+msgid "AAuth: HTTPS transport"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:45
+msgid "AAuth: Authorization header"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:49
+msgid "AAuth: refresh-token rotation"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:68
+msgid "AAuth JWT key material is ready"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:69
+msgid "AAuth JWT key material is missing or invalid"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:72
+msgid "AAuth keys ready"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:72
+msgid "AAuth keys need attention"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:76
+msgid "AAuth loaded its signing key material, so access tokens can be signed and verified."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:77
+msgid "AAuth could not load or create its key material. Check AAUTH_JWT_SECRET and AAUTH_JWT_ALGORITHM in wp-config.php or .env, then return to Site Health."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:81
+msgid "Open AAuth settings"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:96
+msgid "HTTPS transport is available for AAuth token issuance"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:97
+msgid "AAuth token issuance is blocked until HTTPS is configured"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:100
+msgid "HTTPS ready"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:100
+msgid "HTTPS required"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:104
+msgid "Secure transport is enforced for token issuance. Requests over HTTPS can receive tokens."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:105
+msgid "Token issuance is blocked on plain HTTP. Configure HTTPS for this site, or set AAUTH_ENV=development only for local testing."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:120
+msgid "An Authorization header reached AAuth"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:121
+msgid "No Authorization header reached this request"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:124
+msgid "Bearer header seen"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:124
+msgid "Bearer header not seen"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:128
+msgid "A Bearer Authorization header reached WordPress. Protected REST endpoints can authenticate requests with access tokens."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:129
+msgid "No Authorization header reached this request. This is normal for an admin page load: send a diagnostic REST request with \"Authorization: Bearer &lt;token&gt;\" to a protected AAuth endpoint and reload Site Health to verify the header reaches WordPress."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:144
+msgid "AAuth refresh-token rotation is enabled"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:145
+msgid "AAuth refresh-token rotation is disabled"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:148
+msgid "Rotation active"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:148
+msgid "Rotation disabled"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:152
+msgid "Refresh-token rotation and reuse detection are active."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:153
+msgid "Rotation is disabled, so reused refresh tokens cannot be detected. Enable refresh-token rotation in the AAuth JWT settings."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:157
+msgid "Open JWT settings"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:173
+#: aauth/src/Admin/SettingsPage.php:49
+#: aauth/src/Admin/SettingsPage.php:50
+#: aauth/src/Admin/SettingsPage.php:159
+#: aauth/src/Admin/SiteHealth.php:33
+msgid "AAuth"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:174
+#: aauth/src/Admin/SiteHealth.php:34
+msgid "Authentication suite status. Secrets and private keys are never included."
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:178
+#: aauth/src/Admin/SettingsPage.php:223
+#: aauth/src/Admin/SiteHealth.php:38
+msgid "Auth Client mode"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:179
+#: aauth-jwt/src/Admin/SiteHealth.php:183
+#: aauth-jwt/src/Admin/SiteHealth.php:187
+#: aauth-jwt/src/Admin/SiteHealth.php:199
+#: aauth-jwt/src/Admin/SiteHealth.php:203
+#: aauth/src/Admin/SettingsPage.php:224
+#: aauth/src/Admin/SettingsPage.php:234
+#: aauth/src/Admin/SettingsPage.php:253
+#: aauth/src/Admin/SettingsPage.php:1008
+#: aauth/src/Admin/SiteHealth.php:39
+#: aauth/src/Admin/SiteHealth.php:43
+#: aauth/src/Admin/SiteHealth.php:47
+#: aauth/src/Admin/SiteHealth.php:51
+msgid "Enabled"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:179
+#: aauth-jwt/src/Admin/SiteHealth.php:183
+#: aauth-jwt/src/Admin/SiteHealth.php:187
+#: aauth-jwt/src/Admin/SiteHealth.php:199
+#: aauth-jwt/src/Admin/SiteHealth.php:203
+#: aauth/src/Admin/SettingsPage.php:224
+#: aauth/src/Admin/SettingsPage.php:234
+#: aauth/src/Admin/SettingsPage.php:253
+#: aauth/src/Admin/SettingsPage.php:865
+#: aauth/src/Admin/SettingsPage.php:1028
+#: aauth/src/Admin/SiteHealth.php:39
+#: aauth/src/Admin/SiteHealth.php:43
+#: aauth/src/Admin/SiteHealth.php:47
+#: aauth/src/Admin/SiteHealth.php:51
+msgid "Disabled"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:182
+#: aauth/src/Admin/SiteHealth.php:42
+msgid "IdP / Server Auth mode"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:186
+#: aauth/src/Admin/SiteHealth.php:46
+msgid "Magic-link sign-in"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:190
+msgid "JWT signing algorithm"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:194
+msgid "JWT key material"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:195
+msgid "Ready"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:195
+msgid "Not ready"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:198
+msgid "Refresh-token rotation"
+msgstr ""
+
+#: aauth-jwt/src/Admin/SiteHealth.php:202
+#: aauth/src/Admin/SiteHealth.php:50
+msgid "Effective HTTPS"
+msgstr ""
+
+#: aauth-jwt/src/Http/BearerAuthentication.php:53
+msgid "A Bearer token is required."
+msgstr ""
+
+#: aauth-jwt/src/Http/RestController.php:239
+#: aauth-jwt/src/Http/RestController.php:309
+#: aauth/src/Social/SocialController.php:437
+msgid "Too many sign-in attempts. Try again later."
+msgstr ""
+
+#: aauth-jwt/src/Http/RestController.php:272
+#: aauth-jwt/src/Http/RestController.php:279
+#: aauth-jwt/src/Http/RestController.php:286
+msgid "The refresh token is invalid or expired."
+msgstr ""
+
+#: aauth-jwt/src/Http/RestController.php:403
+#: aauth-jwt/src/Token/TokenValidator.php:93
+msgid "The access token is invalid or expired."
+msgstr ""
+
+#: aauth-jwt/src/Http/RestController.php:453
+msgid "The requested session was not found."
+msgstr ""
+
+#: aauth-jwt/src/Http/RestController.php:496
+msgid "HTTPS is required to issue or refresh tokens."
+msgstr ""
+
+#: aauth-jwt/src/Http/RestController.php:501
+msgid "Invalid username or password."
+msgstr ""
+
+#: aauth-jwt/src/Http/RestController.php:506
+msgid "The magic link is invalid, expired, or already used."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:143
+msgid "Overview"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:147
+msgid "IdP"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:150
+#: aauth/src/Admin/SettingsPage.php:245
+msgid "Connections"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:151
+#: aauth/src/Admin/SettingsPage.php:233
+#: aauth/src/Admin/SettingsPage.php:251
+#: aauth/src/Admin/SettingsPage.php:624
+msgid "Magic link"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:160
+msgid "aauth settings"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:211
+msgid "Authentication built on your WordPress users"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:212
+msgid "JWT tokens for the REST API, social login and magic-link sign-in — without a separate identity provider. Everything uses your existing WordPress accounts."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:216
+#: aauth/src/Admin/SettingsPage.php:354
+msgid "Status"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:217
+msgid "Current state"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:218
+msgid "Details"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:225
+msgid "Social login is active."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:225
+msgid "Social login is temporarily off."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:228
+msgid "Providers"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:229
+#: aauth/src/Admin/SettingsPage.php:247
+#, php-format
+msgid "%1$d of %2$d configured"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:230
+msgid "At least one connection is ready."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:230
+msgid "Connect a provider to offer social login."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:235
+msgid "Passwordless email links are available."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:235
+msgid "Enable it on the Magic link tab."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:242
+msgid "Quick actions"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:246
+msgid "Connect Google, Yandex, Apple, WeChat, OpenID and addon providers for social login."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:248
+msgid "Manage connections"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:252
+msgid "Let users sign in with a one-time link delivered by email."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:254
+msgid "Configure magic link"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:257
+#: aauth/src/Admin/SettingsPage.php:301
+#: aauth/src/Admin/SettingsPage.php:556
+msgid "IdP / Server Auth"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:258
+msgid "Recommended OIDC and JWT server plugins and the planned AAuth IdP mode."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:259
+msgid "Mode enabled"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:259
+msgid "Mode disabled"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:262
+msgid "Open IdP tab"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:264
+msgid "Enable in Basic settings"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:269
+msgid "Site Health"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:270
+msgid "Key material, HTTPS, Authorization header and refresh-token rotation checks."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:271
+msgid "WordPress Site Health"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:272
+msgid "Open Site Health"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:287
+msgid "Basic settings"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:288
+msgid "Basic switches for this site. Provider details are on the Connections tab, magic-link options are on the Magic link tab, and diagnostics live in WordPress Site Health."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:294
+msgid "Auth Client (default mode)"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:298
+msgid "Social login and provider connections are available in this mode. Check the box for a temporary disable without deactivating the plugin."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:305
+msgid "OpenID, OIDC, SSO, JWT and similar server-side authentication modes are planned for a future version and are not implemented yet. Enable this option to open the IdP tab with recommended plugins and setup instructions."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:307
+msgid "Open the IdP tab"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:321
+msgid "What it is and what to do next"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:324
+msgid "AAuth adds social OAuth login and magic-link sign-in on top of your existing WordPress users. JWT server settings — token lifetimes, CORS origins and RSA key rotation — are provided by the AAuth JWT addon or a dedicated JWT plugin."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:326
+msgid "Keep Auth Client mode enabled under Basic settings when you use social login or magic links."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:327
+msgid "Open Connections, add a provider Client ID and secret, copy its callback URI and register it in the provider console. The provider badge turns Configured when ready."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:328
+msgid "Use the Magic link tab to turn on passwordless email sign-in and set its link lifetime and redirect options."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:329
+msgid "Open WordPress Site Health (Tools → Site Health) to verify JWT key material, HTTPS, Authorization header handling and refresh-token rotation."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:330
+msgid "Install addons below for extra providers (VK ID, Sber ID, GitHub) or JWT server settings (AAuth JWT)."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:346
+msgid "Addons"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:347
+msgid "Optional AAuth plugins that add authentication providers or server features. Activate an addon plugin to use its settings here."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:352
+#: aauth/src/Admin/SettingsPage.php:363
+msgid "Addon"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:353
+msgid "Description"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:355
+msgid "Link"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:363
+msgid "Active"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:384
+msgid "AAuth JWT"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:385
+msgid "JWT lifetimes, CORS origins and RSA key rotation."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:387
+#: aauth/src/Admin/SettingsPage.php:396
+#: aauth/src/Admin/SettingsPage.php:405
+#: aauth/src/Admin/SettingsPage.php:414
+#: aauth/src/Admin/SettingsPage.php:445
+msgid "View addon"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:393
+msgid "AAuth GitHub"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:394
+msgid "GitHub social login provider addon."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:402
+msgid "AAuth VK"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:403
+msgid "VK ID social login provider addon."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:411
+msgid "AAuth Sber"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:412
+msgid "Sber ID social login provider addon."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:469
+msgid "Social login"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:475
+msgid "Auto-add buttons to the WordPress login form"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:476
+msgid "Auto-add buttons to the WooCommerce login form"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:477
+msgid "Auto-add provider connections to the WooCommerce account"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:478
+msgid "Social start/callback/exchange rate limit"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:524
+msgid "Callback URI"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:527
+msgid "Register this exact address as the allowed callback in the provider console."
+msgstr ""
+
+#. translators: %s: provider name.
+#: aauth/src/Admin/SettingsPage.php:546
+#, php-format
+msgid "Save %s settings"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:557
+msgid "Server-side identity provider modes (OpenID, OIDC, SSO, JWT) are not implemented in AAuth yet. In this version use the recommended plugins below."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:559
+msgid "Recommended plugins"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:562
+msgid "OpenID Connect Server"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:563
+msgid "OpenID Connect / OAuth 2.0 server for WordPress — use it to turn WordPress into an identity provider."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:565
+#: aauth/src/Admin/SettingsPage.php:575
+#: aauth/src/Admin/SettingsPage.php:585
+msgid "Download from WordPress.org"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:567
+#: aauth/src/Admin/SettingsPage.php:577
+#: aauth/src/Admin/SettingsPage.php:587
+msgid "Install from admin:"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:567
+msgid "Plugins → Add New → search “OpenID Connect Server” → Install Now → Activate."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:568
+#: aauth/src/Admin/SettingsPage.php:578
+#: aauth/src/Admin/SettingsPage.php:588
+msgid "WP-CLI:"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:572
+msgid "OAuth 1.0a Server"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:573
+msgid "Adds an OAuth 1.0a authentication endpoint to the WordPress REST API for remote applications."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:577
+msgid "Plugins → Add New → search “OAuth 1.0a Server” → Install Now → Activate."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:582
+msgid "JSON Web Tokens"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:583
+msgid "JWT Authentication for WP REST API — adds JWT authentication to the WordPress REST API endpoints."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:587
+msgid "Plugins → Add New → search “JWT Authentication for WP REST API” → Install Now → Activate."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:592
+msgid "Basic Authentication"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:593
+msgid "Basic Authentication plugin for the WordPress REST API. It requires sending your username and password with every request, so use it only for development and testing — never in production. Application Passwords are preferred."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:595
+msgid "Download from GitHub"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:597
+msgid "Install it from the GitHub repository archive via Plugins → Add New → Upload Plugin, then activate it."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:601
+msgid "WordPress REST API authentication plugins"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:602
+msgid "Other authentication options from the WordPress REST API handbook (Application Passwords, Basic Authentication, OAuth, JWT and more)."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:604
+msgid "Open the REST API authentication guide"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:606
+msgid "Application Passwords are built into WordPress core (Users → Profile → Application Passwords); no plugin download is needed."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:610
+msgid "JWT authorization with refresh — AAuth JWT addon"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:611
+msgid "AAuth JWT provides the JWT server with rotating refresh sessions. Install a compatible addon, review the migration and explicitly enable the server in AAuth JWT settings. This is separate from a full OAuth/OIDC provider."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:613
+msgid "Request details"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:630
+msgid "Enable magic-link sign-in"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:631
+msgid "Link lifetime (seconds)"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:632
+msgid "Cooldown between requests (seconds)"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:633
+msgid "Request rate limit"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:634
+msgid "Frontend callback URL"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:635
+msgid "Allowed redirect_to values"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:636
+msgid "Auto-create users from unknown emails"
+msgstr ""
+
+#. translators: %s: link to Google Cloud credentials console.
+#: aauth/src/Admin/SettingsPage.php:760
+#, php-format
+msgid "Open %s and create an OAuth client ID of type Web application."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:761
+msgid "Google Cloud credentials"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:763
+msgid "Add the callback URI below to Authorized redirect URIs."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:764
+#: aauth/src/Admin/SettingsPage.php:776
+msgid "Copy the Client ID and Client secret into the fields below, enable the provider and save."
+msgstr ""
+
+#. translators: %s: link to Yandex OAuth console.
+#: aauth/src/Admin/SettingsPage.php:772
+#, php-format
+msgid "Open %s and create a new application."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:773
+msgid "Yandex OAuth console"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:775
+msgid "Add the callback URI below to Redirect URI and enable the scopes login:email login:info."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:782
+#: aauth/src/Admin/SettingsPage.php:802
+#: aauth/src/Admin/SettingsPage.php:818
+#: aauth/src/Admin/SettingsPage.php:852
+msgid "Enable provider"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:783
+msgid "Services ID"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:784
+msgid "Team ID"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:785
+msgid "Key ID"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:786
+msgid "Private key (.p8 content)"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:787
+#: aauth/src/Admin/SettingsPage.php:821
+#: aauth/src/Admin/SettingsPage.php:855
+msgid "Scope"
+msgstr ""
+
+#. translators: %s: link to Apple Developer identifiers.
+#: aauth/src/Admin/SettingsPage.php:792
+#, php-format
+msgid "Open %s and create a Services ID for Sign in with Apple plus a .p8 key."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:793
+msgid "Apple Developer identifiers"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:795
+msgid "Add the callback URI below to the Services ID Return URLs."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:796
+msgid "Copy Services ID, Team ID, Key ID and the private key content into the fields below, enable the provider and save."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:803
+msgid "OpenID identifier"
+msgstr ""
+
+#. translators: %s: link to HybridAuth OpenID documentation.
+#: aauth/src/Admin/SettingsPage.php:808
+#, php-format
+msgid "Open %s and find your provider OpenID identifier URL, for example https://openid.stackexchange.com/."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:809
+msgid "HybridAuth OpenID docs"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:811
+msgid "Use the callback URI below as the OpenID return URL when the provider requires registration."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:812
+msgid "Paste the OpenID identifier into the field below, enable the provider and save."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:819
+msgid "App ID"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:820
+msgid "App secret"
+msgstr ""
+
+#. translators: %s: link to WeChat Open Platform.
+#: aauth/src/Admin/SettingsPage.php:826
+#, php-format
+msgid "Open %s and create a Website Application to get an App ID and App secret."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:827
+msgid "WeChat Open Platform"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:829
+msgid "Add the callback URI below to the authorized callback domain and redirect URI."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:830
+msgid "Copy the App ID and App secret into the fields below, enable the provider and save."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:853
+msgid "Client ID"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:854
+msgid "Client secret"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:889
+msgid "Not configured"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:892
+msgid "Configured"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1047
+#: aauth/src/Admin/SettingsPage.php:1049
+msgid "Stored (not shown)"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1054
+msgid "A secret is stored and cannot be read back. Leave the field empty to keep it, or enter a new value to replace it."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1056
+msgid "No secret is stored. Enter a value to configure it."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1064
+msgid "Delete the stored secret on save"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1078
+msgid "Attempts/window, for example 5/60."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1103
+msgid "Comma-separated, matched exactly."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1114
+msgid "Set in wp-config.php"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1115
+msgid "Set in .env"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1136
+msgid "Keys rotated. Existing access tokens remain valid until they expire."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1140
+msgid "Keys could not be rotated. File-configured and HS256 keys are intentionally read-only."
+msgstr ""
+
+#: aauth/src/Auth/Servers.php:27
+#: aauth/src/Social/SocialController.php:75
+#: aauth/src/Social/SocialController.php:197
+#: aauth/src/Social/SocialController.php:300
+msgid "Authentication server unavailable."
+msgstr ""
+
+#: aauth/src/MagicLink/MagicLinkMailer.php:18
+msgid "Your sign-in link"
+msgstr ""
+
+#. translators: %s: one-time sign-in link.
+#: aauth/src/MagicLink/MagicLinkMailer.php:25
+#, php-format
+msgid ""
+"Use the link below to sign in:\n"
+"\n"
+"%s\n"
+"\n"
+"The link expires shortly and can only be used once."
+msgstr ""
+
+#: aauth/src/Plugin.php:163
+msgid "aauth requires PHP 8.2 or newer."
+msgstr ""
+
+#: aauth/src/Plugin.php:167
+msgid "aauth requires WordPress 6.4 or newer."
+msgstr ""
+
+#: aauth/src/Plugin.php:171
+msgid "aauth requires the OpenSSL PHP extension."
+msgstr ""
+
+#: aauth/src/Plugin.php:182
+msgid "Plugin activation failed"
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:91
+msgid "Unsupported social login intent."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:95
+msgid "Unsupported social login delivery."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:113
+msgid "A valid PKCE code_challenge is required for token delivery."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:141
+msgid "Unable to start social sign-in."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:181
+msgid "Callback method is not supported by this provider."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:193
+#: aauth/src/Social/SocialController.php:210
+msgid "The social sign-in attempt is invalid or has expired."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:205
+msgid "The social sign-in attempt could not be verified in this browser."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:248
+msgid "Continue by signing in to your existing WordPress account or register first, then link this provider."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:310
+#: aauth/src/Social/SocialController.php:316
+msgid "The social sign-in handoff is invalid, expired, or already used."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:322
+msgid "Session service unavailable."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:363
+#: aauth/src/Social/SocialController.php:377
+msgid "The requested connection was not found."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:367
+#: aauth/src/Social/SocialUi.php:364
+msgid "Confirm your sign-in again before disconnecting this provider."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:373
+#: aauth/src/Social/SocialUi.php:370
+msgid "Add another sign-in method before disconnecting the last one."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:390
+msgid "Social provider is not available."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:414
+#: aauth/src/Social/SocialUi.php:346
+msgid "Authentication is required."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:470
+msgid "Social sign-in failed. Please try again."
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:44
+msgid "AAuth provider icons"
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:45
+msgid "Provider icons for AAuth social login."
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:270
+msgid "No connected social accounts."
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:303
+msgid "Social sign-in"
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:306
+msgid "No social accounts are connected yet."
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:324
+msgid "Connected:"
+msgstr ""
+
+#. translators: %s: link to the WooCommerce Account details page.
+#: aauth/src/Social/SocialUi.php:328
+#, php-format
+msgid "You can manage or disconnect your provider on the %s page."
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:329
+msgid "Account details"
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:335
+msgid "Connect another provider:"
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:335
+msgid "Connect a provider:"
+msgstr ""
+
+#. translators: %s: provider name.
+#: aauth/src/Social/SocialUi.php:394
+#, php-format
+msgid "Continue with %s"
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:408
+msgid "Current password"
+msgstr ""
+
+#: aauth/src/Social/SocialUi.php:409
+msgid "Disconnect"
+msgstr ""
+
+#. translators: %s: provider name.
+#: aauth/src/Social/SocialUi.php:431
+#, php-format
+msgid "Connect %s"
+msgstr ""

@@ -1,0 +1,23 @@
+{
+	"name": "fforms-dev",
+	"private": true,
+	"description": "Local dev environment for the FForms WordPress plugin.",
+	"scripts": {
+		"test:e2e": "playwright test",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"env:restart": "wp-env start --update",
+		"env:destroy": "wp-env destroy",
+		"env:reset": "wp-env reset all",
+		"env:logs": "wp-env logs development",
+		"wp": "wp-env run cli wp"
+	},
+	"dependencies": {
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.62.1",
+		"@wordpress/e2e-test-utils-playwright": "^0.19.3",
+		"@wordpress/env": "^11.13.0"
+	}
+}

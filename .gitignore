@@ -1,0 +1,11 @@
+vendor/
+/vendor/**
+/.phpunit.cache/
+/.learnings/
+/.claude/
+.env
+*.code-workspace
+node_modules
+/tmp/
+/test-results/
+/tests/e2e/.auth/
