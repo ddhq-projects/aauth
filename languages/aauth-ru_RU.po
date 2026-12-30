@@ -1056,3 +1056,42 @@ msgstr "Формат: попытки/окно в секундах, наприм�
 #: aauth/src/Admin/SettingsPage.php:1117
 msgid "Format: attempts/window-seconds, for example 5/60 = 5 requests per 60 seconds."
 msgstr "Формат: попытки/окно в секундах, например 5/60 — это 5 запросов за 60 секунд."
+
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Allow social registration even when WordPress registration is disabled"
+msgstr "Разрешить регистрацию через соцсети, даже если регистрация в WordPress отключена"
+
+#: aauth/src/Admin/SettingsPage.php:504
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Role for new social accounts"
+msgstr "Роль для новых аккаунтов из соцсетей"
+
+#: aauth/src/Admin/SettingsPage.php:513
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Applied to users created by social login. Leave on the WordPress default role unless you need a separate role."
+msgstr "Применяется к пользователям, созданным через соцсети. Оставьте роль WordPress по умолчанию, если не нужна отдельная роль."
+
+#: aauth/src/Admin/SettingsPage.php:522
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "WordPress registration is disabled, so social login cannot create new accounts. %s or enable the plugin override above."
+msgstr "Регистрация в WordPress отключена, поэтому вход через соцсети не может создавать новые аккаунты. %s или включите переопределение плагина выше."
+
+#: aauth/src/Admin/SettingsPage.php:522
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Open WordPress General settings"
+msgstr "Открыть общие настройки WordPress"
+
+#: aauth/src/Admin/SettingsPage.php:1007
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "WordPress default role"
+msgstr "Роль WordPress по умолчанию"
+
+#: aauth/src/Social/SocialController.php:244
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Registration is disabled. Enable \"Anyone can register\" in WordPress General settings or allow social registration in AAuth settings."
+msgstr "Регистрация отключена. Включите «Любой может зарегистрироваться» в общих настройках WordPress или разрешите регистрацию через соцсети в настройках AAuth."
+
+#: aauth/src/Social/SocialController.php:249
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "This provider account is already linked to another WordPress user."
+msgstr "Этот аккаунт провайдера уже привязан к другому пользователю WordPress."

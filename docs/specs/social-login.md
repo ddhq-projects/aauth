@@ -37,8 +37,8 @@ core; GitHub is a separate addon.
   email collision returns `needs_login` (never auto-merges); new-user
   registration requires a verified provider email, explicit consent and
   registration enabled either by WordPress `users_can_register` or the plugin
-  `AAUTH_SOCIAL_REGISTER_ALLOW` bypass; new users get the role from
-  `AAUTH_SOCIAL_REGISTER_ROLE`, falling back to WordPress `default_role`
+  `AAUTH_REGISTER_ALLOW` bypass; new users get the role from
+  `AAUTH_REGISTER_ROLE`, falling back to WordPress `default_role`
   (both filterable via `aauth/social/register_role`), never a provider-supplied
   role. A new user is marked `aauth_social_only=1`.
 - `FlowStore`: table `{$prefix}aauth_social_flows` (schema version 3).

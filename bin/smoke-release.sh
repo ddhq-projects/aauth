@@ -141,8 +141,7 @@ if [ -f "$DEBUG_LOG" ] && grep -Eqi 'Fatal error|Parse error|Uncaught' "$DEBUG_L
 fi
 
 # Confirm the bundled languages/ directory is connected to the aauth textdomain.
-wp_cli option update WPLANG ru_RU --quiet
-translated="$(wp_cli eval 'if (!did_action("init")) { do_action("init"); } echo __("Continue with %s", "aauth");')"
+translated="$(wp_cli eval 'add_filter("locale", static function () { return "ru_RU"; }); \AAuth\I18n\Textdomain::load(); echo __("Continue with %s", "aauth");')"
 if [ -z "$translated" ] || [ "$translated" = "Continue with %s" ]; then
   release_die "bundled languages/ catalog was not loaded for ru_RU (got: '$translated')"
 fi

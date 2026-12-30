@@ -48,13 +48,14 @@ jobs:
 
   quality:
     name: Quality
+    needs: validate
     uses: ./.github/workflows/quality.yml
     permissions:
       contents: read
 
   build:
     name: Build release archive
-    needs: validate
+    needs: [validate, quality]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

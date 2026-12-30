@@ -1056,3 +1056,42 @@ msgstr "格式：尝试次数/时间窗口（秒），例如 30/60 表示每 60 
 #: aauth/src/Admin/SettingsPage.php:1117
 msgid "Format: attempts/window-seconds, for example 5/60 = 5 requests per 60 seconds."
 msgstr "格式：尝试次数/时间窗口（秒），例如 5/60 表示每 60 秒最多 5 次请求。"
+
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Allow social registration even when WordPress registration is disabled"
+msgstr "即使 WordPress 注册已关闭，也允许通过社交账号注册"
+
+#: aauth/src/Admin/SettingsPage.php:504
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Role for new social accounts"
+msgstr "新社交账号的角色"
+
+#: aauth/src/Admin/SettingsPage.php:513
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Applied to users created by social login. Leave on the WordPress default role unless you need a separate role."
+msgstr "应用于通过社交登录创建的用户。除非需要单独角色，否则请保留 WordPress 默认角色。"
+
+#: aauth/src/Admin/SettingsPage.php:522
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "WordPress registration is disabled, so social login cannot create new accounts. %s or enable the plugin override above."
+msgstr "WordPress 注册已关闭，因此社交登录无法创建新账号。%s，或启用上方的插件覆盖选项。"
+
+#: aauth/src/Admin/SettingsPage.php:522
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Open WordPress General settings"
+msgstr "打开 WordPress 常规设置"
+
+#: aauth/src/Admin/SettingsPage.php:1007
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "WordPress default role"
+msgstr "WordPress 默认角色"
+
+#: aauth/src/Social/SocialController.php:244
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Registration is disabled. Enable \"Anyone can register\" in WordPress General settings or allow social registration in AAuth settings."
+msgstr "注册已关闭。请在 WordPress 常规设置中启用“任何人都可以注册”，或在 AAuth 设置中允许社交注册。"
+
+#: aauth/src/Social/SocialController.php:249
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "This provider account is already linked to another WordPress user."
+msgstr "此提供商账号已关联到其他 WordPress 用户。"

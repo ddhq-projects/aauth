@@ -248,8 +248,8 @@ final class SettingsPageTest extends TestCase
         self::assertStringNotContainsString('rest-api/using-the-rest-api/authentication/#authentication-plugins', $html);
         self::assertStringNotContainsString('https://wpcraft.ru/aauth/server-auth/', $html);
         self::assertStringContainsString('name="aauth_settings[AAUTH_AUTO_WP_LOGIN]"', $html);
-        self::assertStringContainsString('name="aauth_settings[AAUTH_SOCIAL_REGISTER_ALLOW]"', $html);
-        self::assertStringContainsString('name="aauth_settings[AAUTH_SOCIAL_REGISTER_ROLE]"', $html);
+        self::assertStringContainsString('name="aauth_settings[AAUTH_REGISTER_ALLOW]"', $html);
+        self::assertStringContainsString('name="aauth_settings[AAUTH_REGISTER_ROLE]"', $html);
         self::assertStringContainsString('http://example.test/wp-admin/options-general.php', $html);
         self::assertStringNotContainsString('name="aauth_settings[AAUTH_RATE_LIMIT]"', $html);
         self::assertStringContainsString('name="aauth_settings[AAUTH_AUTO_WC_LOGIN]"', $html);

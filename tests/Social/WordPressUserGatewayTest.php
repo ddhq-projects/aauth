@@ -25,7 +25,7 @@ final class WordPressUserGatewayTest extends TestCase
         $gateway = new WordPressUserGateway(new Config());
         self::assertFalse($gateway->registrationAllowed());
 
-        update_option('aauth_settings', ['AAUTH_SOCIAL_REGISTER_ALLOW' => true]);
+        update_option('aauth_settings', ['AAUTH_REGISTER_ALLOW' => true]);
         $gateway = new WordPressUserGateway(new Config());
         self::assertTrue($gateway->registrationAllowed());
     }
@@ -36,7 +36,7 @@ final class WordPressUserGatewayTest extends TestCase
         $gateway = new WordPressUserGateway(new Config());
         self::assertSame('customer', $gateway->defaultRole());
 
-        update_option('aauth_settings', ['AAUTH_SOCIAL_REGISTER_ROLE' => 'editor']);
+        update_option('aauth_settings', ['AAUTH_REGISTER_ROLE' => 'editor']);
         $gateway = new WordPressUserGateway(new Config());
         self::assertSame('editor', $gateway->defaultRole());
     }

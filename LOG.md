@@ -4,7 +4,7 @@ Changelog by day. Format and rules are in [AGENTS.md](AGENTS.md#log).
 
 ## 2026-12-30
 
-- Social login now links a verified provider email to an existing WordPress user and logs in; unverified email collisions still require an explicit signed-in link. Added `AAUTH_SOCIAL_REGISTER_ALLOW` (create social users even when WordPress registration is disabled) and `AAUTH_SOCIAL_REGISTER_ROLE` (role for new social users, defaulting to WordPress `default_role`), with a Connections settings notice linking to WordPress General settings when registration is disabled. Built-in social buttons now send consent and Yandex `default_email` is treated as verified.
+- Social login now links a verified provider email to an existing WordPress user and logs in; unverified email collisions still require an explicit signed-in link. Added `AAUTH_REGISTER_ALLOW` (create social users even when WordPress registration is disabled) and `AAUTH_REGISTER_ROLE` (role for new social users, defaulting to WordPress `default_role`), with a Connections settings notice linking to WordPress General settings when registration is disabled. Built-in social buttons now send consent and Yandex `default_email` is treated as verified.
 - Simplified the Basic settings copy for `AAUTH_MODE_IDP` to state only what the switch turns on; the IdP tab now presents ready-made server-auth plugins to install and marks AAuth JWT as in development.
 - Auth Client mode (`AAUTH_ENABLED`) is now enabled by default; the "Disabled" inverse checkbox on Basic settings is unchecked out of the box, and checking it still turns social login off temporarily.
 - Added a Settings action link on the Plugins list row for AAuth, pointing to Settings → AAuth (`options-general.php?page=aauth`), with Russian/Chinese catalog entries for the link label.
@@ -194,6 +194,18 @@ Changelog by day. Format and rules are in [AGENTS.md](AGENTS.md#log).
   format, the `start`/`callback`/`exchange` per-IP scope and HTTP 429
   blocking; the generic rate-limit description on Magic link now states the
   same format.
+- Added the tag-triggered release pipeline `.github/workflows/release.yml`:
+  validates a SemVer tag reachable from `main` and the version in `aauth.php`,
+  runs quality on PHP 8.2/8.4 via `workflow_call`, builds and verifies the
+  production ZIP, smoke-installs it in a clean WordPress, then publishes an
+  idempotent GitHub Release with only the ZIP and `.sha256` using
+  `GITHUB_TOKEN`. Pre-release tags are marked as prereleases.
+- Added `bin/build-release.sh` (clean-tree check, runtime allowlist, Composer
+  `--no-dev` staging from `composer.lock`, deterministic ZIP and SHA-256),
+  `bin/verify-release.sh` (root/version/production-package/dev-path/SHA
+  checks), `bin/smoke-release.sh`, `bin/check-release-version.sh` and
+  `bin/test-release.sh`; added `dist/` to `.gitignore`. Synced the quality
+  matrix and PHPCS `testVersion` to PHP 8.2 as the minimum.
 
 ## 2026-08-30
 

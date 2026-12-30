@@ -33,12 +33,12 @@ final class WordPressUserGateway implements UserGateway
     public function registrationAllowed(): bool
     {
         return (bool) get_option('users_can_register')
-            || (bool) $this->config->get('AAUTH_SOCIAL_REGISTER_ALLOW');
+            || (bool) $this->config->get('AAUTH_REGISTER_ALLOW');
     }
 
     public function defaultRole(): string
     {
-        $configured = trim((string) $this->config->get('AAUTH_SOCIAL_REGISTER_ROLE'));
+        $configured = trim((string) $this->config->get('AAUTH_REGISTER_ROLE'));
         $role = $configured !== '' ? $configured : (string) get_option('default_role', 'subscriber');
         $role = (string) apply_filters('aauth/social/register_role', $role);
 

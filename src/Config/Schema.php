@@ -139,11 +139,11 @@ final class Schema
                 'default' => true,
                 'type' => 'bool',
             ],
-            'AAUTH_SOCIAL_REGISTER_ALLOW' => [
+            'AAUTH_REGISTER_ALLOW' => [
                 'default' => false,
                 'type' => 'bool',
             ],
-            'AAUTH_SOCIAL_REGISTER_ROLE' => [
+            'AAUTH_REGISTER_ROLE' => [
                 'default' => '',
                 'type' => 'string',
             ],

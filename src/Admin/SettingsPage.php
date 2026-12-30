@@ -26,8 +26,8 @@ final class SettingsPage
             'AAUTH_AUTO_WP_LOGIN',
             'AAUTH_AUTO_WC_LOGIN',
             'AAUTH_AUTO_WC_ACCOUNT',
-            'AAUTH_SOCIAL_REGISTER_ALLOW',
-            'AAUTH_SOCIAL_REGISTER_ROLE',
+            'AAUTH_REGISTER_ALLOW',
+            'AAUTH_REGISTER_ROLE',
         ],
         'additional' => [
             'AAUTH_RATE_LIMIT',
@@ -498,21 +498,21 @@ final class SettingsPage
                     <?php $this->checkboxField('AAUTH_AUTO_WP_LOGIN', __('Auto-add buttons to the WordPress login form', 'aauth'), $settings); ?>
                     <?php $this->checkboxField('AAUTH_AUTO_WC_LOGIN', __('Auto-add buttons to the WooCommerce login form', 'aauth'), $settings); ?>
                     <?php $this->checkboxField('AAUTH_AUTO_WC_ACCOUNT', __('Auto-add provider connections to the WooCommerce account', 'aauth'), $settings); ?>
-                    <?php $this->checkboxField('AAUTH_SOCIAL_REGISTER_ALLOW', __('Allow social registration even when WordPress registration is disabled', 'aauth'), $settings); ?>
+                    <?php $this->checkboxField('AAUTH_REGISTER_ALLOW', __('Allow social registration even when WordPress registration is disabled', 'aauth'), $settings); ?>
                     <tr>
-                        <th scope="row"><label for="AAUTH_SOCIAL_REGISTER_ROLE"><?php esc_html_e('Role for new social accounts', 'aauth'); ?></label></th>
+                        <th scope="row"><label for="AAUTH_REGISTER_ROLE"><?php esc_html_e('Role for new social accounts', 'aauth'); ?></label></th>
                         <td>
-                            <?php $roleValue = (string) $this->config->get('AAUTH_SOCIAL_REGISTER_ROLE'); ?>
-                            <select id="AAUTH_SOCIAL_REGISTER_ROLE" name="aauth_settings[AAUTH_SOCIAL_REGISTER_ROLE]" <?php disabled($this->locked('AAUTH_SOCIAL_REGISTER_ROLE')); ?>>
+                            <?php $roleValue = (string) $this->config->get('AAUTH_REGISTER_ROLE'); ?>
+                            <select id="AAUTH_REGISTER_ROLE" name="aauth_settings[AAUTH_REGISTER_ROLE]" <?php disabled($this->locked('AAUTH_REGISTER_ROLE')); ?>>
                                 <?php foreach ($this->roleChoices() as $roleKey => $roleLabel) : ?>
                                     <option value="<?php echo esc_attr($roleKey); ?>" <?php selected($roleValue, $roleKey); ?>><?php echo esc_html($roleLabel); ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <p class="description"><?php esc_html_e('Applied to users created by social login. Leave on the WordPress default role unless you need a separate role.', 'aauth'); ?></p>
-                            <?php $this->source('AAUTH_SOCIAL_REGISTER_ROLE'); ?>
+                            <?php $this->source('AAUTH_REGISTER_ROLE'); ?>
                         </td>
                     </tr>
-                    <?php if (! (bool) get_option('users_can_register') && ! (bool) $this->config->get('AAUTH_SOCIAL_REGISTER_ALLOW')) : ?>
+                    <?php if (! (bool) get_option('users_can_register') && ! (bool) $this->config->get('AAUTH_REGISTER_ALLOW')) : ?>
                         <tr>
                             <th scope="row"></th>
                             <td>

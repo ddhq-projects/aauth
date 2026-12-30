@@ -1049,3 +1049,42 @@ msgstr ""
 #, php-format
 msgid "Connect %s"
 msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Allow social registration even when WordPress registration is disabled"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:504
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Role for new social accounts"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:513
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Applied to users created by social login. Leave on the WordPress default role unless you need a separate role."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:522
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "WordPress registration is disabled, so social login cannot create new accounts. %s or enable the plugin override above."
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:522
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Open WordPress General settings"
+msgstr ""
+
+#: aauth/src/Admin/SettingsPage.php:1007
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "WordPress default role"
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:244
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "Registration is disabled. Enable \"Anyone can register\" in WordPress General settings or allow social registration in AAuth settings."
+msgstr ""
+
+#: aauth/src/Social/SocialController.php:249
+#: aauth/src/Admin/SettingsPage.php:501
+msgid "This provider account is already linked to another WordPress user."
+msgstr ""
