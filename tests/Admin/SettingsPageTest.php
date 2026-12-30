@@ -169,6 +169,9 @@ final class SettingsPageTest extends TestCase
 
         self::assertStringContainsString('name="aauth_settings[AAUTH_ENABLED]"', $html);
         self::assertStringContainsString('name="aauth_settings[AAUTH_MODE_IDP]"', $html);
+        self::assertStringContainsString('Enable server authentication (IdP) mode and show the IdP tab.', $html);
+        self::assertStringNotContainsString('not implemented yet', $html);
+        self::assertStringNotContainsString('planned for a future version', $html);
         self::assertStringNotContainsString('tab=idp', $html);
         self::assertStringNotContainsString('wordpress.org/plugins/openid-connect-server/', $html);
         self::assertStringContainsString('Quick actions', $html);
@@ -220,7 +223,8 @@ final class SettingsPageTest extends TestCase
         self::assertStringContainsString('Basic Authentication', $html);
         self::assertStringContainsString('https://github.com/WP-API/Basic-Auth', $html);
         self::assertStringContainsString('rest-api/using-the-rest-api/authentication/#authentication-plugins', $html);
-        self::assertStringContainsString('JWT authorization with refresh', $html);
+        self::assertStringContainsString('Ready-made plugins that add server authentication', $html);
+        self::assertStringContainsString('AAuth JWT — in development', $html);
         self::assertStringContainsString('https://wpcraft.ru/aauth/server-auth/', $html);
     }
 
@@ -275,6 +279,30 @@ final class SettingsPageTest extends TestCase
         self::assertSame(['openid', 'google', 'apple', 'wechat', 'yandex'], $matches[1]);
     }
 
+
+    public function testAuthClientModeIsEnabledByDefaultAndInverseCheckboxIsUnchecked(): void
+    {
+        $_GET = ['tab' => 'overview'];
+        $html = $this->renderPage();
+
+        self::assertTrue((bool) (new Config())->get('AAUTH_ENABLED'));
+        self::assertMatchesRegularExpression(
+            '/name="aauth_settings\[AAUTH_ENABLED\]" type="checkbox" value="0"\s*>/',
+            $html
+        );
+
+        $page = $this->page();
+        $_POST = ['aauth_settings_form' => 'modes'];
+        $enabled = $page->sanitizeSettings([
+            'AAUTH_ENABLED' => '1',
+        ]);
+        self::assertTrue($enabled['AAUTH_ENABLED']);
+
+        $disabled = $page->sanitizeSettings([
+            'AAUTH_ENABLED' => '0',
+        ]);
+        self::assertFalse($disabled['AAUTH_ENABLED']);
+    }
 
     public function testInverseCheckboxesSaveDisabledStateAndModesSectionIsIsolated(): void
     {
@@ -337,6 +365,15 @@ final class SettingsPageTest extends TestCase
         self::assertStringNotContainsString('name="aauth_clear_secret[AAUTH_GOOGLE_CLIENT_SECRET]"', $html);
         self::assertMatchesRegularExpression('/id="AAUTH_GOOGLE_CLIENT_ID"[^>]*disabled=/', $html);
         self::assertMatchesRegularExpression('/id="AAUTH_GOOGLE_CLIENT_SECRET"[^>]*disabled=/', $html);
+    }
+
+    public function testPluginActionLinksIncludeSettingsLinkFirst(): void
+    {
+        $links = $this->page()->addPluginActionLinks(['deactivate' => '<a href="deactivate">Deactivate</a>']);
+
+        self::assertSame(['settings', 'deactivate'], array_keys($links));
+        self::assertStringContainsString('options-general.php?page=aauth', $links['settings']);
+        self::assertStringContainsString('>Settings</a>', $links['settings']);
     }
 
     private function page(): SettingsPage

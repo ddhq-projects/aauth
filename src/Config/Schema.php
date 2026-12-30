@@ -124,7 +124,7 @@ final class Schema
                 'type' => 'bool',
             ],
             'AAUTH_ENABLED' => [
-                'default' => false,
+                'default' => true,
                 'type' => 'bool',
             ],
             'AAUTH_AUTO_WP_LOGIN' => [

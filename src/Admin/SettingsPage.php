@@ -41,6 +41,22 @@ final class SettingsPage
     {
         add_action('admin_menu', [$this, 'addPage']);
         add_action('admin_init', [$this, 'registerSettings']);
+        add_filter('plugin_action_links_' . plugin_basename(AAUTH_FILE), [$this, 'addPluginActionLinks']);
+    }
+
+    /**
+     * @param array<string, string> $links
+     * @return array<string, string>
+     */
+    public function addPluginActionLinks(array $links): array
+    {
+        $settings = sprintf(
+            '<a href="%s">%s</a>',
+            esc_url(admin_url('options-general.php?page=aauth')),
+            esc_html__('Settings', 'aauth')
+        );
+
+        return ['settings' => $settings] + $links;
     }
 
     public function addPage(): void
@@ -302,7 +318,7 @@ final class SettingsPage
                     <tr>
                         <th scope="row"></th>
                         <td>
-                            <p class="description"><?php esc_html_e('OpenID, OIDC, SSO, JWT and similar server-side authentication modes are planned for a future version and are not implemented yet. Enable this option to open the IdP tab with recommended plugins and setup instructions.', 'aauth'); ?></p>
+                            <p class="description"><?php esc_html_e('Enable server authentication (IdP) mode and show the IdP tab.', 'aauth'); ?></p>
                             <?php if ((bool) $this->config->get('AAUTH_MODE_IDP')) : ?>
                                 <p><a class="button" href="<?php echo esc_url(add_query_arg('tab', 'idp', menu_page_url('aauth', false))); ?>"><?php esc_html_e('Open the IdP tab', 'aauth'); ?></a></p>
                             <?php endif; ?>
@@ -554,7 +570,7 @@ final class SettingsPage
     {
         ?>
         <h2><?php esc_html_e('IdP / Server Auth', 'aauth'); ?></h2>
-        <p class="description"><?php esc_html_e('Server-side identity provider modes (OpenID, OIDC, SSO, JWT) are not implemented in AAuth yet. In this version use the recommended plugins below.', 'aauth'); ?></p>
+        <p class="description"><?php esc_html_e('Ready-made plugins that add server authentication — install the one you need below.', 'aauth'); ?></p>
 
         <h2><?php esc_html_e('Recommended plugins', 'aauth'); ?></h2>
 
@@ -607,8 +623,8 @@ final class SettingsPage
         </div>
 
         <div class="notice notice-info inline" style="max-width: 820px; margin-top: 20px;">
-            <p><strong><?php esc_html_e('JWT authorization with refresh — AAuth JWT addon', 'aauth'); ?></strong></p>
-            <p><?php esc_html_e('AAuth JWT provides the JWT server with rotating refresh sessions. Install a compatible addon, review the migration and explicitly enable the server in AAuth JWT settings. This is separate from a full OAuth/OIDC provider.', 'aauth'); ?></p>
+            <p><strong><?php esc_html_e('AAuth JWT — in development', 'aauth'); ?></strong></p>
+            <p><?php esc_html_e('Our own JWT plugin for AAuth is currently in development and will be available in a future version.', 'aauth'); ?></p>
             <p>
                 <a class="button" href="<?php echo esc_url('https://wpcraft.ru/aauth/server-auth/'); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Request details', 'aauth'); ?></a>
             </p>

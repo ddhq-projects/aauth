@@ -4,6 +4,9 @@ Changelog by day. Format and rules are in [AGENTS.md](AGENTS.md#log).
 
 ## 2026-12-30
 
+- Simplified the Basic settings copy for `AAUTH_MODE_IDP` to state only what the switch turns on; the IdP tab now presents ready-made server-auth plugins to install and marks AAuth JWT as in development.
+- Auth Client mode (`AAUTH_ENABLED`) is now enabled by default; the "Disabled" inverse checkbox on Basic settings is unchecked out of the box, and checking it still turns social login off temporarily.
+- Added a Settings action link on the Plugins list row for AAuth, pointing to Settings → AAuth (`options-general.php?page=aauth`), with Russian/Chinese catalog entries for the link label.
 - Extracted AAuth core into the standalone `aauth` Git checkout under `aauth-meta/includes/aauth` (origin `git@github.com:ddhq-projects/aauth.git`) and made the checkout independent of WPCraft paths and `bin/wp @local`.
 - Split i18n tooling: `bin/i18n.sh core pot` writes a core-only candidate to `tmp/aauth-core.pot` without overwriting the published full catalog; the full release is owned by `aauth-meta/bin/i18n.sh` and validates JWT sources first.
 - Removed the stale JWT-oriented `bin/integration-smoke.sh` and Makefile smoke target from core; JWT HTTP checks belong to `aauth-jwt`.

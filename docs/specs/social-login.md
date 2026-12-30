@@ -73,9 +73,9 @@ core; GitHub is a separate addon.
   their entry via the `aauth/settings/addons` filter with a link to their
   settings (JWT) or the matching provider section in Connections.
 - Overview has a **Basic settings** section:
-  `AAUTH_ENABLED` (the single social-login / Auth Client mode switch;
-  inverse checkbox temporarily disables social login without deactivating
-  the plugin) and `AAUTH_MODE_IDP` (default `false`, IdP / Server Auth
+  `AAUTH_ENABLED` (the single social-login / Auth Client mode switch,
+  default `true`; inverse checkbox temporarily disables social login without
+  deactivating the plugin) and `AAUTH_MODE_IDP` (default `false`, IdP / Server Auth
   planned option: not implemented). When enabled, a conditional **IdP** tab
   appears with
   recommended plugins/install instructions (OpenID Connect Server, OAuth 1.0a
