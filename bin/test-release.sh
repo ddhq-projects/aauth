@@ -48,7 +48,7 @@ pass() {
 }
 
 # The FAIR identifier is a real, stable release input, never a build placeholder.
-cp "$WORK/aauth.php" "$TMP/plugin.php"
+sed '/^ \* Plugin ID:/d' "$WORK/aauth.php" > "$TMP/plugin.php"
 php "$WORK/bin/set-plugin-id.php" 'did:plc:abcdefghijklmnopqrstuvwx' "$TMP/plugin.php" >/dev/null
 before="$(release_sha256_file "$TMP/plugin.php")"
 php "$WORK/bin/set-plugin-id.php" 'did:plc:abcdefghijklmnopqrstuvwx' "$TMP/plugin.php" >/dev/null

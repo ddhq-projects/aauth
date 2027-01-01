@@ -17,6 +17,9 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   `contents: read`; only the `publish` job gets `contents: write`. Runs for the
   same tag share the `release-<tag>` concurrency group with
   `cancel-in-progress: false`.
+- **Package identity.** Before building, the workflow requires a valid PLC DID
+  in the repository Actions variable `FAIR_DID` matching the `Plugin ID` header
+  in `aauth.php`. A missing variable or mismatched identity stops the build.
 - **Quality gate.** `.github/workflows/quality.yml` runs only on pull
   requests: PHPUnit, `composer lint` and `php -l` on PHP `8.2` and `8.4`.
   The release workflow does not run quality checks.
@@ -62,7 +65,9 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
 ## Key Decisions
 
 - Release notes and assets are managed through `gh release` with
-  `GH_TOKEN=${github.token}`; no PAT or additional repository secrets exist.
+  `GH_TOKEN=${github.token}`; no PAT is required. The repository has the
+  verification-key secrets for the pending Pulse signing adapter; the current
+  workflow does not yet consume those secrets.
 - Re-runs intentionally do not overwrite release notes/title, matching the
   requirement to preserve manual additions.
 
@@ -78,7 +83,7 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
 
 - Only the core `aauth` plugin is released; addon releases, WordPress.org SVN,
   automatic changelog generation, production deploy and
-  artifact signing remain out of scope. FAIR signing is owned by Beacon; see
+  artifact signing remain pending. FAIR signing is planned through Pulse; see
   [distribution.md](distribution.md).
 - No top-level `LICENSE` file exists in the repository yet. Dependency license
   files are retained; adding a root license also requires updating the build and

@@ -72,9 +72,10 @@ The Source code ZIP is not an installable build. Upload the production ZIP in
 WordPress → Plugins → Add New → Upload Plugin. For manual updates, upload the next
 ZIP and replace the installed plugin; preserve the `aauth/aauth.php` basename.
 
-Automatic updates are delivered through FAIR Connect after the publisher issues
-the official Plugin ID and configures Beacon. No official DID has been assigned
-in this checkout yet. See [distribution](docs/specs/distribution.md) and the
+The official Plugin ID is `did:plc:za2truzcfsikfjstwighghky`. GitHub Actions has
+the DID variable and signing-key secrets, but signed FAIR metadata publication
+and end-to-end installation/update checks are still pending. Automatic updates
+through FAIR Connect are not available yet. See [distribution](docs/specs/distribution.md) and the
 [distribution RFC](../../docs/rfc/261230-promo/rfc.md) for the bootstrap and
 end-to-end verification. Review [FAIR Connect's features and privacy information](https://github.com/fairpm/fair-plugin#readme)
 before enabling it: it also changes other WordPress services.

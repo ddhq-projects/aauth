@@ -2,6 +2,7 @@
 
 /**
  * Plugin Name: AAuth
+ * Plugin ID: did:plc:za2truzcfsikfjstwighghky
  * Description: Social login and magic-link sign-in using your existing WordPress users. Server authentication is available through addons.
  * Plugin URI: https://github.com/ddhq-projects/aauth
  * Update URI: https://github.com/ddhq-projects/aauth

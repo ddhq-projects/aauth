@@ -6,6 +6,7 @@ Changelog by day. Format and rules are in the [aauth-meta AGENTS.md](../../AGENT
 
 - Moved core agent instructions from `AGENTS.md` into the aauth-meta root `AGENTS.md`.
 - Removed the pinned version from the core README and moved addon descriptions into a separate Addons section with links to the published addon repositories.
+- Assigned the official AAuth PLC DID in the plugin header and configured its GitHub Actions variable and verification-key secrets. Release builds now reject a missing or mismatched DID; signing and FAIR metadata publication remain pending.
 
 ## 2026-12-30
 

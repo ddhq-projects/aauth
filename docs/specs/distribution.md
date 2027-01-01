@@ -1,7 +1,7 @@
 ---
 title: "AAuth: GitHub packages and FAIR distribution"
 status: delivery
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # GitHub packages and FAIR distribution
@@ -23,6 +23,13 @@ only the currently prepared plugin behavior and checks.
   `GitHub Plugin URI`, with `Primary Branch: main` and `Release Asset: true`.
   `Update URI` is an external-source identifier, not a GitHub update API. Core
   has no independent GitHub updater competing with FAIR Connect.
+- The official `Plugin ID` is `did:plc:za2truzcfsikfjstwighghky`. Its PLC
+  document resolves to the GitHub latest-release metadata URL. Repository
+  Actions has the matching `FAIR_DID` variable and the
+  `FAIR_VERIFICATION_KEY_PRIVATE` / `FAIR_VERIFICATION_KEY_PUBLIC` secrets.
+  The release workflow checks the header against the variable before building;
+  rotation keys remain local. The signing secrets are reserved for the pending
+  Pulse adapter and are not yet consumed by the release workflow.
 - `bin/set-plugin-id.php <did> [plugin.php]` writes a real PLC DID issued through standard FAIR tooling
   into the plugin header. The write is idempotent; changing an existing identity
   is refused. Format validation does not prove DID ownership. DID assignment is
@@ -65,7 +72,8 @@ request and compare bytes with the local production ZIP when verifying the host.
 
 ## Current limitations
 
-No actual DID or Pulse publishing workflow has been configured. Pulse/Connect compatibility,
+The official DID and repository Actions credentials are configured; the Pulse
+signing adapter and metadata publishing workflow remain unimplemented. Pulse/Connect compatibility,
 discovery in an aggregator, first installation, update after manual installation,
 auto-update cron and continuity during outages have not yet been demonstrated.
 Source inspection does not substitute for those checks.
