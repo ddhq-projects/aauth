@@ -1,8 +1,20 @@
 # LOG
 
-Changelog by day. Format and rules are in [AGENTS.md](AGENTS.md#log).
+Changelog by day. Format and rules are in the [aauth-meta AGENTS.md](../../AGENTS.md#log).
+
+## 2027-01-01
+
+- Moved core agent instructions from `AGENTS.md` into the aauth-meta root `AGENTS.md`.
+- Removed the pinned version from the core README and moved addon descriptions into a separate Addons section with links to the published addon repositories.
 
 ## 2026-12-30
+
+- Recorded the GitHub-only free-package direction using FAIR Pulse metadata; Beacon is optional. Pulse source-archive fallback and metadata overwrite require adaptation before enabling CI or claiming live FAIR updates. Paid regional storefronts remain a later phase.
+
+- Prepared 0.3.3 for GitHub production packages and FAIR: added external update/Git Updater headers, a guarded real-DID writer, an installation guide and a local addon catalog without invented purchase links. No official DID or live FAIR channel is configured yet.
+- Release publication now preserves existing asset bytes, resumes compatible drafts and rejects incomplete public releases or API failures; ZIP uploads before checksum for Git Updater selection. Added publisher regression tests and archive verification in release CI.
+- Reproducible builds now refuse Composer source fallbacks that differ from dist exports and prune VCS metadata. Added FAIR metadata/ZIP contract checks; actual signature verification and ddpa.ru update acceptance remain with FAIR Connect.
+- Refreshed Russian/Chinese catalogs for the distribution UI; standalone i18n header normalization no longer requires a booted WordPress.
 
 - Release tags no longer use a `v` prefix: pushing `0.3.2` triggers the release workflow.
 - Bumped AAuth core version to 0.3.2 and refreshed release docs to match the build-only, PR-only quality setup.

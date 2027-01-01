@@ -297,6 +297,7 @@ final class SettingsPage
             </div>
 
             <?php $this->overviewGuide(); ?>
+            <?php $this->distribution(); ?>
             <?php $this->addons(); ?>
         </div>
         <?php
@@ -360,7 +361,7 @@ final class SettingsPage
 
     private function addons(): void
     {
-        $addons = $this->registeredAddons();
+        $addons = AddonCatalog::entries();
 
         if ($addons === []) {
             return;
@@ -383,9 +384,14 @@ final class SettingsPage
                         <tr>
                             <td><strong><?php echo esc_html($addon['label']); ?></strong></td>
                             <td><?php echo esc_html($addon['description']); ?></td>
-                            <td><?php echo $addon['active'] ? esc_html__('Active', 'aauth') : esc_html__('Addon', 'aauth'); ?></td>
+                            <td><?php echo $addon['active'] ? esc_html__('Active', 'aauth') : ($addon['url'] !== '' ? esc_html__('Available', 'aauth') : esc_html__('Not available for installation', 'aauth')); ?></td>
                             <td>
-                                <a href="<?php echo esc_url($addon['url']); ?>" <?php echo $addon['external'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html($addon['link_label']); ?></a>
+                                <?php if ($addon['url'] !== '') : ?>
+                                    <a href="<?php echo esc_url($addon['url']); ?>" <?php echo $addon['external'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html($addon['link_label']); ?></a>
+                                <?php endif; ?>
+                                <?php if ($addon['did'] !== '') : ?>
+                                    <p><?php esc_html_e('FAIR Direct Install: copy this DID into FAIR Connect.', 'aauth'); ?> <code><?php echo esc_html($addon['did']); ?></code></p>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -395,83 +401,22 @@ final class SettingsPage
         <?php
     }
 
-    /**
-     * @return list<array{id: string, label: string, description: string, url: string, link_label: string, active: bool, external: bool}>
-     */
-    private function registeredAddons(): array
+    private function distribution(): void
     {
-        $addons = [
-            'jwt' => [
-            'AAUTH_JWT_ENABLED', 'AAUTH_RATE_LIMIT_REFRESH',
-                'id' => 'jwt',
-                'label' => __('AAuth JWT', 'aauth'),
-                'description' => __('JWT lifetimes, CORS origins and RSA key rotation.', 'aauth'),
-                'url' => 'https://wpcraft.ru/aauth/addons/jwt/',
-                'link_label' => __('View addon', 'aauth'),
-                'active' => false,
-                'external' => true,
-            ],
-            'github' => [
-                'id' => 'github',
-                'label' => __('AAuth GitHub', 'aauth'),
-                'description' => __('GitHub social login provider addon.', 'aauth'),
-                'url' => 'https://wpcraft.ru/aauth/addons/github/',
-                'link_label' => __('View addon', 'aauth'),
-                'active' => false,
-                'external' => true,
-            ],
-            'vk' => [
-                'id' => 'vk',
-                'label' => __('AAuth VK', 'aauth'),
-                'description' => __('VK ID social login provider addon.', 'aauth'),
-                'url' => 'https://wpcraft.ru/aauth/addons/vk/',
-                'link_label' => __('View addon', 'aauth'),
-                'active' => false,
-                'external' => true,
-            ],
-            'sber' => [
-                'id' => 'sber',
-                'label' => __('AAuth Sber', 'aauth'),
-                'description' => __('Sber ID social login provider addon.', 'aauth'),
-                'url' => 'https://wpcraft.ru/aauth/addons/sber/',
-                'link_label' => __('View addon', 'aauth'),
-                'active' => false,
-                'external' => true,
-            ],
-        ];
-
-        /** @var mixed $filtered */
-        $filtered = apply_filters('aauth/settings/addons', $addons);
-
-        if (! is_array($filtered)) {
-            $filtered = $addons;
-        }
-
-        $result = [];
-
-        foreach ($filtered as $entry) {
-            if (! is_array($entry) || ! isset($entry['id'], $entry['label'], $entry['description'], $entry['url'])) {
-                continue;
-            }
-
-            $id = (string) $entry['id'];
-
-            if ($id === '' || isset($result[$id])) {
-                continue;
-            }
-
-            $result[$id] = [
-                'id' => $id,
-                'label' => (string) $entry['label'],
-                'description' => (string) $entry['description'],
-                'url' => (string) $entry['url'],
-                'link_label' => isset($entry['link_label']) ? (string) $entry['link_label'] : __('View addon', 'aauth'),
-                'active' => ! empty($entry['active']),
-                'external' => ! isset($entry['external']) || (bool) $entry['external'],
-            ];
-        }
-
-        return array_values($result);
+        $file = defined('AAUTH_FILE') ? AAUTH_FILE : dirname(__DIR__, 2) . '/aauth.php';
+        $headers = get_file_data($file, ['did' => 'Plugin ID']);
+        $did = preg_match('/^did:plc:[a-z2-7]{24}$/D', $headers['did']) === 1 ? $headers['did'] : '';
+        ?>
+        <h2 id="aauth-distribution"><?php esc_html_e('Installation and updates', 'aauth'); ?></h2>
+        <p><?php esc_html_e('Install or manually update AAuth with the production ZIP from GitHub Releases. When updating, choose to replace the installed plugin. Settings and linked accounts are preserved.', 'aauth'); ?></p>
+        <p><a href="https://github.com/ddhq-projects/aauth/releases" target="_blank" rel="noopener noreferrer"><?php esc_html_e('GitHub Releases', 'aauth'); ?></a></p>
+        <p><?php esc_html_e('Automatic updates require FAIR Connect and the official AAuth DID. FAIR Connect also changes other WordPress services; review its documentation before installing it.', 'aauth'); ?> <a href="https://github.com/fairpm/fair-plugin#readme" target="_blank" rel="noopener noreferrer"><?php esc_html_e('FAIR Connect documentation', 'aauth'); ?></a></p>
+        <?php if ($did !== '') : ?>
+            <p><?php esc_html_e('FAIR Direct Install: copy this DID into FAIR Connect.', 'aauth'); ?> <code><?php echo esc_html($did); ?></code></p>
+        <?php else : ?>
+            <p><?php esc_html_e('The official AAuth DID is not configured in this package. Use manual ZIP updates until the FAIR channel is published and verified.', 'aauth'); ?></p>
+        <?php endif; ?>
+        <?php
     }
 
     private function connections(): void

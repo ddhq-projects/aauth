@@ -7,6 +7,18 @@ declare(strict_types=1);
 // Minimal WordPress stand-ins so plain PHPUnit (no WP test harness) can
 // exercise logic that touches $wpdb/Config without booting WordPress.
 
+if (! function_exists('get_file_data')) {
+    function get_file_data(string $file, array $headers): array
+    {
+        $content = (string) file_get_contents($file);
+        foreach ($headers as $key => $header) {
+            preg_match('/^[ \\t\\/*#@]*' . preg_quote($header, '/') . ':\\s*(.*)$/m', $content, $matches);
+            $headers[$key] = trim($matches[1] ?? '');
+        }
+        return $headers;
+    }
+}
+
 if (! defined('ARRAY_A')) {
     define('ARRAY_A', 'ARRAY_A');
 }

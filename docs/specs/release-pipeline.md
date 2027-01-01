@@ -33,21 +33,31 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   only the plugin files and the Composer `vendor/` runtime dependencies;
   `composer.json`/`composer.lock` are build inputs only, the repository
   `vendor/` is never used, and no npm/`wp-scripts` step is involved.
-- **Release workflow scope.** The workflow only builds and uploads the plugin
-  archive; it does not run archive verification, release-script tests, or a
-  clean-WordPress smoke install (those scripts remain available locally).
-- **Publishing and idempotency.** The `publish` job runs after a successful
-  build. It uses only the built-in `GITHUB_TOKEN`, creates a draft Release
-  titled `AAuth <version>` with installation notes and attachment links,
-  uploads both files, then publishes it. Stable versions are marked latest;
-  prerelease tags are marked `prerelease`. If a Release for the tag already
-  exists, it is reused, only the two pipeline-owned assets are replaced
-  (`--clobber`), and existing notes and other assets are left untouched. A
-  failed build leaves no published release.
-- **Helper scripts.** `bin/build-release.sh` builds the archive;
-  `bin/release-lib.sh` holds shared version and SHA-256 helpers;
-  `bin/verify-release.sh`, `bin/smoke-release.sh` and `bin/test-release.sh`
-  remain optional local verification tools.
+- **Release verification.** The build job runs `bin/verify-release.sh` before
+  uploading the CI artifact. It checks versions, checksum, the single `aauth/`
+  root, production dependencies and forbidden development/secret/VCS files.
+  Clean-WordPress and FAIR integration remain separate acceptance checks.
+- **Publishing and immutability.** `bin/publish-release.sh <version>
+  <owner/repository> [dist]` validates the local ZIP/checksum pair. It fails on
+  GitHub API errors instead of treating them as an absent release. A new draft
+  is created only when necessary; ZIP uploads before SHA, sequentially, for Git
+  Updater's slug-prefix selection. Existing assets are downloaded and compared
+  byte for byte before any mutation. Identical published assets are a no-op.
+  A mismatch, including in a draft, stops publication. Missing draft assets can
+  resume, while an incomplete public release requires a new version. No
+  `--clobber`, asset deletion or changes to published notes occur. Stable
+  versions become latest; prereleases are marked prerelease and not latest.
+- **Build sources.** Composer source fallback can differ from a dist export;
+  a non-dist dependency installation stops the build and asks for a retry.
+  VCS metadata is also explicitly pruned. This keeps production archives
+  reproducible when a dependency dist endpoint temporarily fails.
+- **Helper scripts.** `bin/test-release.sh` covers build/version/archive
+  failures, deterministic builds, DID writes and the FAIR metadata contract.
+  `python3 bin/test-publish-release.py` tests publisher retries, immutability,
+  upload order, partial drafts, API failure and local checksum validation
+  against a local `gh` double with no GitHub writes. The Quality workflow runs
+  publisher tests alongside PHP tests/lint. `bin/smoke-release.sh` remains
+  a separate clean-WordPress smoke tool.
 
 ## Key Decisions
 
@@ -67,7 +77,9 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
 ## Known Limitations and Next Steps
 
 - Only the core `aauth` plugin is released; addon releases, WordPress.org SVN,
-  automatic changelog generation, version bumping, production deploy and
-  artifact signing remain out of scope.
-- No `LICENSE` file exists in the repository yet; the build already includes it
-  in the allowlist once it is added.
+  automatic changelog generation, production deploy and
+  artifact signing remain out of scope. FAIR signing is owned by Beacon; see
+  [distribution.md](distribution.md).
+- No top-level `LICENSE` file exists in the repository yet. Dependency license
+  files are retained; adding a root license also requires updating the build and
+  verifier allowlists.

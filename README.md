@@ -1,8 +1,8 @@
-# AAuth 0.3.2 — WordPress authentication core
+# AAuth — WordPress authentication core
 
 WordPress users remain the source of truth. Core owns social providers, account linking, standard WP-cookie login, Magic Link storage/configuration, shared Config/Audit/RateLimiter and extension contracts.
 
-JWT is implemented in the separate [AAuth JWT addon](../aauth-jwt/README.md). Core does not issue/validate JWT, manage signing keys or create JWT/refresh session tables. Disabling/removing the JWT addon leaves WordPress cookie login and social linking available.
+Core does not issue or validate JWT, manage signing keys or create JWT/refresh session tables; those belong to an optional auth-server addon (see [Addons](#addons)). Disabling or removing the addon leaves WordPress cookie login and social linking available.
 
 ## Extension boundaries
 
@@ -16,7 +16,7 @@ Magic Link is opt-in. Its generic store and CLI remain core; HTTP token verifica
 
 Priority: wp-config constant → environment/.env → `aauth_settings` → schema default. Core registers only its own settings. Addons register schema keys and extend form groups through `aauth/settings/groups`; saving a form preserves other groups. Settings → AAuth owns core modes, connections and Magic Link; server settings and key rotation belong to the addon.
 
-Core `Database/Installer` owns social identities/flows, audit and Magic Link tables. It runs idempotently under normal and MU loading. JWT tables/migration version belong to `aauth-jwt`.
+Core `Database/Installer` owns social identities/flows, audit and Magic Link tables. It runs idempotently under normal and MU loading. Auth-server addon tables and migration versions belong to the addon.
 
 ## Development
 
@@ -28,7 +28,7 @@ composer test
 composer lint
 ```
 
-Core tests cover core responsibilities. JWT unit/integration suites, their fixtures and runners are in `../aauth-jwt` with that plugin's own dependencies. No JWT test suite or integration script is maintained here.
+Core tests cover core responsibilities. Addon unit/integration suites, their fixtures and runners live with each addon and its own dependencies. No addon test suite or integration script is maintained here.
 
 For catalogue work, `bin/i18n.sh core` extracts core-only strings into `tmp/aauth-core.pot` without touching the published `languages/` catalog. The full catalogue that also includes JWT-owned `aauth` strings is released from the aauth-meta root with `bin/i18n.sh`.
 
@@ -44,11 +44,11 @@ Local build and verification from a clean Git checkout:
 
 ```sh
 ./bin/build-release.sh
-./bin/verify-release.sh dist/aauth-0.3.2.zip 0.3.2
+./bin/verify-release.sh dist/aauth-<version>.zip <version>
 ./bin/test-release.sh
 ```
 
-The build requires Composer and writes artifacts to the Git-ignored `dist/`. `bin/smoke-release.sh dist/aauth-0.3.2.zip 0.3.2` performs the clean-WordPress activation check locally when a MySQL database, WP-CLI and network access are available (see environment variables at the top of the script). Release behavior is documented in [docs/specs/release-pipeline.md](docs/specs/release-pipeline.md).
+The build requires Composer and writes artifacts to the Git-ignored `dist/`. `bin/smoke-release.sh dist/aauth-<version>.zip <version>` performs the clean-WordPress activation check locally when a MySQL database, WP-CLI and network access are available (see environment variables at the top of the script). Release behavior is documented in [docs/specs/release-pipeline.md](docs/specs/release-pipeline.md).
 
 ## Documentation
 
@@ -56,8 +56,6 @@ The build requires Composer and writes artifacts to the Git-ignored `dist/`. `bi
 - [Magic Link](docs/specs/magic-link.md)
 - [i18n catalogs and locale behavior](docs/specs/i18n.md)
 - [Release pipeline](docs/specs/release-pipeline.md)
-- [JWT addon REST contract](../aauth-jwt/docs/specs/rest-api.md)
-- [JWT addon session model](../aauth-jwt/docs/specs/jwt.md)
 - [Change log](LOG.md)
 
 ## Localization
@@ -65,3 +63,34 @@ The build requires Composer and writes artifacts to the Git-ignored `dist/`. `bi
 User-facing strings use the `aauth` text domain with English source strings and
 bundled `ru_RU` / `zh_CN` catalogs in `languages/`. See
 [i18n spec](docs/specs/i18n.md) for the workflow and exceptions.
+
+## Installation and FAIR updates
+
+Download the production `aauth-<version>.zip` and checksum from
+[GitHub Releases](https://github.com/ddhq-projects/aauth/releases).
+The Source code ZIP is not an installable build. Upload the production ZIP in
+WordPress → Plugins → Add New → Upload Plugin. For manual updates, upload the next
+ZIP and replace the installed plugin; preserve the `aauth/aauth.php` basename.
+
+Automatic updates are delivered through FAIR Connect after the publisher issues
+the official Plugin ID and configures Beacon. No official DID has been assigned
+in this checkout yet. See [distribution](docs/specs/distribution.md) and the
+[distribution RFC](../../docs/rfc/261230-promo/rfc.md) for the bootstrap and
+end-to-end verification. Review [FAIR Connect's features and privacy information](https://github.com/fairpm/fair-plugin#readme)
+before enabling it: it also changes other WordPress services.
+
+## Addons
+
+Optional plugins extend core through its public contracts and are installed separately:
+
+- **Auth server**
+  - AAuth JWT — JWT access/refresh-token authentication server (paid, in development; no public package yet).
+- **Social login providers**
+  - [AAuth QQ](https://github.com/ddhq-projects/aauth-qq) — QQ Connect.
+  - [AAuth Weibo](https://github.com/ddhq-projects/aauth-weibo) — Sina Weibo.
+  - AAuth GitHub — GitHub (not yet published separately).
+  - AAuth Microsoft — Microsoft identity platfor
+  - AAuth Facebook — Facebook Login
+  - AAuth LinkedIn — LinkedIn OpenID Connect
+  - AAuth X — X OAuth 2.0
+  - AAuth Discord — Discord OAuth2

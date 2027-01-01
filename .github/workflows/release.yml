@@ -25,6 +25,8 @@ jobs:
           coverage: none
       - name: Build production ZIP
         run: ./bin/build-release.sh "${GITHUB_REF_NAME}"
+      - name: Verify production ZIP
+        run: ./bin/verify-release.sh "dist/aauth-${GITHUB_REF_NAME}.zip" "${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:
           name: release-dist
@@ -44,49 +46,10 @@ jobs:
       TAG: ${{ github.ref_name }}
       REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: release-dist
           path: dist
-      - name: Create or reuse draft and publish assets
-        shell: bash
-        run: |
-          set -euo pipefail
-          VERSION="${TAG}"
-          zip="dist/aauth-${VERSION}.zip"
-          sha="${zip}.sha256"
-          ls -l "$zip" "$sha"
-
-          notes="$RUNNER_TEMP/release-notes.md"
-          {
-            printf 'AAuth %s\n\n' "$VERSION"
-            printf '## Installation\n\n'
-            printf '1. Download `aauth-%s.zip` and `aauth-%s.zip.sha256` from the release assets.\n' "$VERSION" "$VERSION"
-            printf '2. Verify the checksum: `sha256sum -c aauth-%s.zip.sha256` (macOS: `shasum -a 256 -c aauth-%s.zip.sha256`).\n' "$VERSION" "$VERSION"
-            printf '3. In WordPress open Plugins → Add New → Upload Plugin, upload `aauth-%s.zip`, and activate AAuth.\n\n' "$VERSION"
-            printf '[aauth-%s.zip](https://github.com/%s/releases/download/%s/aauth-%s.zip) · ' "$VERSION" "$REPO" "$TAG" "$VERSION"
-            printf '[aauth-%s.zip.sha256](https://github.com/%s/releases/download/%s/aauth-%s.zip.sha256)\n' "$VERSION" "$REPO" "$TAG" "$VERSION"
-          } > "$notes"
-
-          existing_id="$(gh api --paginate "repos/${REPO}/releases?per_page=100" \
-            --jq ".[] | select(.tag_name == \"${TAG}\") | .id" | head -n 1 || true)"
-
-          if [ -n "$existing_id" ]; then
-            echo "Reusing existing release #$existing_id for $TAG"
-          else
-            gh release create "$TAG" \
-              --repo "$REPO" \
-              --draft \
-              --verify-tag \
-              --title "AAuth ${VERSION}" \
-              --notes-file "$notes"
-          fi
-
-          # Draft stays hidden until both assets are uploaded.
-          gh release upload "$TAG" "$zip" "$sha" --repo "$REPO" --clobber
-
-          if [[ "$VERSION" == *-* ]]; then
-            gh release edit "$TAG" --repo "$REPO" --draft=false --prerelease --latest=false
-          else
-            gh release edit "$TAG" --repo "$REPO" --draft=false --prerelease=false --latest
-          fi
+      - name: Publish immutable production assets
+        run: ./bin/publish-release.sh "$TAG" "$REPO" dist

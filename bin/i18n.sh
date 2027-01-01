@@ -38,7 +38,7 @@ wp_cli() {
 }
 
 normalize_dates() {
-  wp_cli eval-file "$PLUGIN_DIR/bin/i18n-finalize.php"
+  wp_cli eval-file "$PLUGIN_DIR/bin/i18n-finalize.php" --skip-wordpress
 }
 
 fix_perms() {

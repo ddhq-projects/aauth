@@ -135,9 +135,9 @@ msgid "Open JWT settings"
 msgstr "打开 JWT 设置"
 
 #: aauth-jwt/src/Admin/SiteHealth.php:173
-#: aauth/src/Admin/SettingsPage.php:67
-#: aauth/src/Admin/SettingsPage.php:68
-#: aauth/src/Admin/SettingsPage.php:178
+#: aauth/src/Admin/SettingsPage.php:69
+#: aauth/src/Admin/SettingsPage.php:70
+#: aauth/src/Admin/SettingsPage.php:180
 #: aauth/src/Admin/SiteHealth.php:33
 msgid "AAuth"
 msgstr "AAuth"
@@ -148,7 +148,7 @@ msgid "Authentication suite status. Secrets and private keys are never included.
 msgstr "认证套件状态。不会包含密钥和私钥。"
 
 #: aauth-jwt/src/Admin/SiteHealth.php:178
-#: aauth/src/Admin/SettingsPage.php:244
+#: aauth/src/Admin/SettingsPage.php:246
 #: aauth/src/Admin/SiteHealth.php:38
 msgid "Auth Client mode"
 msgstr "Auth Client 模式"
@@ -158,10 +158,10 @@ msgstr "Auth Client 模式"
 #: aauth-jwt/src/Admin/SiteHealth.php:187
 #: aauth-jwt/src/Admin/SiteHealth.php:199
 #: aauth-jwt/src/Admin/SiteHealth.php:203
-#: aauth/src/Admin/SettingsPage.php:245
-#: aauth/src/Admin/SettingsPage.php:255
-#: aauth/src/Admin/SettingsPage.php:274
-#: aauth/src/Admin/SettingsPage.php:1047
+#: aauth/src/Admin/SettingsPage.php:247
+#: aauth/src/Admin/SettingsPage.php:257
+#: aauth/src/Admin/SettingsPage.php:276
+#: aauth/src/Admin/SettingsPage.php:1046
 #: aauth/src/Admin/SiteHealth.php:39
 #: aauth/src/Admin/SiteHealth.php:43
 #: aauth/src/Admin/SiteHealth.php:47
@@ -174,11 +174,11 @@ msgstr "已启用"
 #: aauth-jwt/src/Admin/SiteHealth.php:187
 #: aauth-jwt/src/Admin/SiteHealth.php:199
 #: aauth-jwt/src/Admin/SiteHealth.php:203
-#: aauth/src/Admin/SettingsPage.php:245
-#: aauth/src/Admin/SettingsPage.php:255
-#: aauth/src/Admin/SettingsPage.php:274
-#: aauth/src/Admin/SettingsPage.php:904
-#: aauth/src/Admin/SettingsPage.php:1067
+#: aauth/src/Admin/SettingsPage.php:247
+#: aauth/src/Admin/SettingsPage.php:257
+#: aauth/src/Admin/SettingsPage.php:276
+#: aauth/src/Admin/SettingsPage.php:883
+#: aauth/src/Admin/SettingsPage.php:1066
 #: aauth/src/Admin/SiteHealth.php:39
 #: aauth/src/Admin/SiteHealth.php:43
 #: aauth/src/Admin/SiteHealth.php:47
@@ -227,7 +227,7 @@ msgstr "需要 Bearer 令牌。"
 
 #: aauth-jwt/src/Http/RestController.php:239
 #: aauth-jwt/src/Http/RestController.php:309
-#: aauth/src/Social/SocialController.php:437
+#: aauth/src/Social/SocialController.php:449
 msgid "Too many sign-in attempts. Try again later."
 msgstr "登录尝试过多，请稍后重试。"
 
@@ -258,597 +258,588 @@ msgstr "用户名或密码无效。"
 msgid "The magic link is invalid, expired, or already used."
 msgstr "魔法链接无效、已过期或已被使用。"
 
-#: aauth/src/Admin/SettingsPage.php:161
+#: aauth/src/Admin/SettingsPage.php:163
 msgid "Overview"
 msgstr "概览"
 
-#: aauth/src/Admin/SettingsPage.php:165
+#: aauth/src/Admin/SettingsPage.php:167
 msgid "IdP"
 msgstr "IdP"
 
-#: aauth/src/Admin/SettingsPage.php:168
-#: aauth/src/Admin/SettingsPage.php:266
+#: aauth/src/Admin/SettingsPage.php:170
+#: aauth/src/Admin/SettingsPage.php:268
 msgid "Connections"
 msgstr "连接"
 
-#: aauth/src/Admin/SettingsPage.php:169
-#: aauth/src/Admin/SettingsPage.php:254
-#: aauth/src/Admin/SettingsPage.php:272
-#: aauth/src/Admin/SettingsPage.php:644
+#: aauth/src/Admin/SettingsPage.php:171
+#: aauth/src/Admin/SettingsPage.php:256
+#: aauth/src/Admin/SettingsPage.php:274
+#: aauth/src/Admin/SettingsPage.php:623
 msgid "Magic link"
 msgstr "魔法链接"
 
-#: aauth/src/Admin/SettingsPage.php:179
+#: aauth/src/Admin/SettingsPage.php:181
 msgid "aauth settings"
 msgstr "AAuth 设置"
 
-#: aauth/src/Admin/SettingsPage.php:232
+#: aauth/src/Admin/SettingsPage.php:234
 msgid "Authentication built on your WordPress users"
 msgstr "基于您的 WordPress 用户构建认证"
 
-#: aauth/src/Admin/SettingsPage.php:233
+#: aauth/src/Admin/SettingsPage.php:235
 msgid "JWT tokens for the REST API, social login and magic-link sign-in — without a separate identity provider. Everything uses your existing WordPress accounts."
 msgstr "用于 REST API 的 JWT 令牌、社交登录和魔法链接登录——无需独立身份提供商。所有功能均使用现有的 WordPress 账户。"
 
-#: aauth/src/Admin/SettingsPage.php:237
-#: aauth/src/Admin/SettingsPage.php:375
+#: aauth/src/Admin/SettingsPage.php:239
+#: aauth/src/Admin/SettingsPage.php:378
 msgid "Status"
 msgstr "状态"
 
-#: aauth/src/Admin/SettingsPage.php:238
+#: aauth/src/Admin/SettingsPage.php:240
 msgid "Current state"
 msgstr "当前状态"
 
-#: aauth/src/Admin/SettingsPage.php:239
+#: aauth/src/Admin/SettingsPage.php:241
 msgid "Details"
 msgstr "详情"
 
-#: aauth/src/Admin/SettingsPage.php:246
+#: aauth/src/Admin/SettingsPage.php:248
 msgid "Social login is active."
 msgstr "社交登录已启用。"
 
-#: aauth/src/Admin/SettingsPage.php:246
+#: aauth/src/Admin/SettingsPage.php:248
 msgid "Social login is temporarily off."
 msgstr "社交登录暂时关闭。"
 
-#: aauth/src/Admin/SettingsPage.php:249
+#: aauth/src/Admin/SettingsPage.php:251
 msgid "Providers"
 msgstr "提供商"
 
-#: aauth/src/Admin/SettingsPage.php:250
-#: aauth/src/Admin/SettingsPage.php:268
+#: aauth/src/Admin/SettingsPage.php:252
+#: aauth/src/Admin/SettingsPage.php:270
 #, php-format
 msgid "%1$d of %2$d configured"
 msgstr "已配置 %1$d / %2$d"
 
-#: aauth/src/Admin/SettingsPage.php:251
+#: aauth/src/Admin/SettingsPage.php:253
 msgid "At least one connection is ready."
 msgstr "至少有一个连接已就绪。"
 
-#: aauth/src/Admin/SettingsPage.php:251
+#: aauth/src/Admin/SettingsPage.php:253
 msgid "Connect a provider to offer social login."
 msgstr "连接一个提供商以提供社交登录。"
 
-#: aauth/src/Admin/SettingsPage.php:256
+#: aauth/src/Admin/SettingsPage.php:258
 msgid "Passwordless email links are available."
 msgstr "可使用无密码邮件链接登录。"
 
-#: aauth/src/Admin/SettingsPage.php:256
+#: aauth/src/Admin/SettingsPage.php:258
 msgid "Enable it on the Magic link tab."
 msgstr "请在“魔法链接”标签页中启用。"
 
-#: aauth/src/Admin/SettingsPage.php:263
+#: aauth/src/Admin/SettingsPage.php:265
 msgid "Quick actions"
 msgstr "快捷操作"
 
-#: aauth/src/Admin/SettingsPage.php:267
+#: aauth/src/Admin/SettingsPage.php:269
 msgid "Connect Google, Yandex, Apple, WeChat, OpenID and addon providers for social login."
 msgstr "连接 Google、Yandex、Apple、WeChat、OpenID 和附加组件提供商以进行社交登录。"
 
-#: aauth/src/Admin/SettingsPage.php:269
+#: aauth/src/Admin/SettingsPage.php:271
 msgid "Manage connections"
 msgstr "管理连接"
 
-#: aauth/src/Admin/SettingsPage.php:273
+#: aauth/src/Admin/SettingsPage.php:275
 msgid "Let users sign in with a one-time link delivered by email."
 msgstr "让用户通过电子邮件发送的一次性链接登录。"
 
-#: aauth/src/Admin/SettingsPage.php:275
+#: aauth/src/Admin/SettingsPage.php:277
 msgid "Configure magic link"
 msgstr "配置魔法链接"
 
-#: aauth/src/Admin/SettingsPage.php:278
-#: aauth/src/Admin/SettingsPage.php:322
-#: aauth/src/Admin/SettingsPage.php:576
+#: aauth/src/Admin/SettingsPage.php:280
+#: aauth/src/Admin/SettingsPage.php:325
+#: aauth/src/Admin/SettingsPage.php:555
 msgid "IdP / Server Auth"
 msgstr "IdP / 服务器认证"
 
-#: aauth/src/Admin/SettingsPage.php:279
+#: aauth/src/Admin/SettingsPage.php:281
 msgid "Recommended OIDC and JWT server plugins and the planned AAuth IdP mode."
 msgstr "推荐的 OIDC 和 JWT 插件以及计划中的 AAuth IdP 模式。"
 
-#: aauth/src/Admin/SettingsPage.php:280
+#: aauth/src/Admin/SettingsPage.php:282
 msgid "Mode enabled"
 msgstr "模式已启用"
 
-#: aauth/src/Admin/SettingsPage.php:280
+#: aauth/src/Admin/SettingsPage.php:282
 msgid "Mode disabled"
 msgstr "模式已禁用"
 
-#: aauth/src/Admin/SettingsPage.php:283
+#: aauth/src/Admin/SettingsPage.php:285
 msgid "Open IdP tab"
 msgstr "打开 IdP 标签页"
 
-#: aauth/src/Admin/SettingsPage.php:285
+#: aauth/src/Admin/SettingsPage.php:287
 msgid "Enable in Basic settings"
 msgstr "在基本设置中启用"
 
-#: aauth/src/Admin/SettingsPage.php:290
+#: aauth/src/Admin/SettingsPage.php:292
 msgid "Site Health"
 msgstr "站点健康"
 
-#: aauth/src/Admin/SettingsPage.php:291
+#: aauth/src/Admin/SettingsPage.php:293
 msgid "Key material, HTTPS, Authorization header and refresh-token rotation checks."
 msgstr "密钥材料、HTTPS、Authorization 标头和刷新令牌轮换检查。"
 
-#: aauth/src/Admin/SettingsPage.php:292
+#: aauth/src/Admin/SettingsPage.php:294
 msgid "WordPress Site Health"
 msgstr "WordPress 站点健康"
 
-#: aauth/src/Admin/SettingsPage.php:293
+#: aauth/src/Admin/SettingsPage.php:295
 msgid "Open Site Health"
 msgstr "打开站点健康"
 
-#: aauth/src/Admin/SettingsPage.php:308
+#: aauth/src/Admin/SettingsPage.php:311
 msgid "Basic settings"
 msgstr "基本设置"
 
-#: aauth/src/Admin/SettingsPage.php:309
+#: aauth/src/Admin/SettingsPage.php:312
 msgid "Basic switches for this site. Provider details are on the Connections tab, magic-link options are on the Magic link tab, and diagnostics live in WordPress Site Health."
 msgstr "此站点的基本开关。提供商详情位于“连接”标签页，魔法链接选项位于“魔法链接”标签页，诊断信息位于 WordPress 站点健康。"
 
-#: aauth/src/Admin/SettingsPage.php:315
+#: aauth/src/Admin/SettingsPage.php:318
 msgid "Auth Client (default mode)"
 msgstr "Auth Client（默认模式）"
 
-#: aauth/src/Admin/SettingsPage.php:319
+#: aauth/src/Admin/SettingsPage.php:322
 msgid "Social login and provider connections are available in this mode. Check the box for a temporary disable without deactivating the plugin."
 msgstr "此模式下可使用社交登录和提供商连接。勾选此项可临时禁用，而无需停用插件。"
 
-#: aauth/src/Admin/SettingsPage.php:328
+#: aauth/src/Admin/SettingsPage.php:331
 msgid "Open the IdP tab"
 msgstr "打开 IdP 标签页"
 
-#: aauth/src/Admin/SettingsPage.php:342
+#: aauth/src/Admin/SettingsPage.php:345
 msgid "What it is and what to do next"
 msgstr "这是什么以及下一步"
 
-#: aauth/src/Admin/SettingsPage.php:345
+#: aauth/src/Admin/SettingsPage.php:348
 msgid "AAuth adds social OAuth login and magic-link sign-in on top of your existing WordPress users. JWT server settings — token lifetimes, CORS origins and RSA key rotation — are provided by the AAuth JWT addon or a dedicated JWT plugin."
 msgstr "AAuth 在现有 WordPress 用户之上增加社交 OAuth 登录和魔法链接登录。JWT 服务器设置——令牌有效期、CORS 来源和 RSA 密钥轮换——由 AAuth JWT 附加组件或专用 JWT 插件提供。"
 
-#: aauth/src/Admin/SettingsPage.php:347
+#: aauth/src/Admin/SettingsPage.php:350
 msgid "Keep Auth Client mode enabled under Basic settings when you use social login or magic links."
 msgstr "如果使用社交登录或魔法链接，请在基本设置中保持启用 Auth Client 模式。"
 
-#: aauth/src/Admin/SettingsPage.php:348
+#: aauth/src/Admin/SettingsPage.php:351
 msgid "Open Connections, add a provider Client ID and secret, copy its callback URI and register it in the provider console. The provider badge turns Configured when ready."
 msgstr "打开“连接”，填写提供商的 Client ID 和密钥，复制其回调 URI 并在提供商控制台中注册。就绪后提供商徽标会变为“已配置”。"
 
-#: aauth/src/Admin/SettingsPage.php:349
+#: aauth/src/Admin/SettingsPage.php:352
 msgid "Use the Magic link tab to turn on passwordless email sign-in and set its link lifetime and redirect options."
 msgstr "在“魔法链接”标签页中启用无密码邮件登录，并设置链接有效期和重定向选项。"
 
-#: aauth/src/Admin/SettingsPage.php:350
+#: aauth/src/Admin/SettingsPage.php:353
 msgid "Open WordPress Site Health (Tools → Site Health) to verify JWT key material, HTTPS, Authorization header handling and refresh-token rotation."
 msgstr "打开 WordPress 站点健康（工具 → 站点健康），验证 JWT 密钥材料、HTTPS、Authorization 标头处理和刷新令牌轮换。"
 
-#: aauth/src/Admin/SettingsPage.php:351
+#: aauth/src/Admin/SettingsPage.php:354
 msgid "Install addons below for extra providers (VK ID, Sber ID, GitHub) or JWT server settings (AAuth JWT)."
 msgstr "安装下方附加组件以获取更多提供商（VK ID、Sber ID、GitHub）或 JWT 服务器设置（AAuth JWT）。"
 
-#: aauth/src/Admin/SettingsPage.php:367
+#: aauth/src/Admin/SettingsPage.php:370
 msgid "Addons"
 msgstr "附加组件"
 
-#: aauth/src/Admin/SettingsPage.php:368
+#: aauth/src/Admin/SettingsPage.php:371
 msgid "Optional AAuth plugins that add authentication providers or server features. Activate an addon plugin to use its settings here."
 msgstr "可选的 AAuth 插件，用于添加认证提供商或服务器功能。启用附加组件插件即可在此使用其设置。"
 
-#: aauth/src/Admin/SettingsPage.php:373
-#: aauth/src/Admin/SettingsPage.php:384
+#: aauth/src/Admin/SettingsPage.php:376
 msgid "Addon"
 msgstr "附加组件"
 
-#: aauth/src/Admin/SettingsPage.php:374
+#: aauth/src/Admin/SettingsPage.php:377
 msgid "Description"
 msgstr "描述"
 
-#: aauth/src/Admin/SettingsPage.php:376
+#: aauth/src/Admin/SettingsPage.php:379
 msgid "Link"
 msgstr "链接"
 
-#: aauth/src/Admin/SettingsPage.php:384
+#: aauth/src/Admin/SettingsPage.php:387
 msgid "Active"
 msgstr "已启用"
 
-#: aauth/src/Admin/SettingsPage.php:405
+#: aauth/src/Admin/AddonCatalog.php:14
 msgid "AAuth JWT"
 msgstr "AAuth JWT"
 
-#: aauth/src/Admin/SettingsPage.php:406
+#: aauth/src/Admin/AddonCatalog.php:14
 msgid "JWT lifetimes, CORS origins and RSA key rotation."
 msgstr "JWT 有效期、CORS 来源和 RSA 密钥轮换。"
 
-#: aauth/src/Admin/SettingsPage.php:408
-#: aauth/src/Admin/SettingsPage.php:417
-#: aauth/src/Admin/SettingsPage.php:426
-#: aauth/src/Admin/SettingsPage.php:435
-#: aauth/src/Admin/SettingsPage.php:466
-msgid "View addon"
-msgstr "查看附加组件"
-
-#: aauth/src/Admin/SettingsPage.php:414
+#: aauth/src/Admin/AddonCatalog.php:15
 msgid "AAuth GitHub"
 msgstr "AAuth GitHub"
 
-#: aauth/src/Admin/SettingsPage.php:415
+#: aauth/src/Admin/AddonCatalog.php:15
 msgid "GitHub social login provider addon."
 msgstr "GitHub 社交登录提供商附加组件。"
 
-#: aauth/src/Admin/SettingsPage.php:423
+#: aauth/src/Admin/AddonCatalog.php:16
 msgid "AAuth VK"
 msgstr "AAuth VK"
 
-#: aauth/src/Admin/SettingsPage.php:424
+#: aauth/src/Admin/AddonCatalog.php:16
 msgid "VK ID social login provider addon."
 msgstr "VK ID 社交登录提供商附加组件。"
 
-#: aauth/src/Admin/SettingsPage.php:432
+#: aauth/src/Admin/AddonCatalog.php:17
 msgid "AAuth Sber"
 msgstr "AAuth Sber"
 
-#: aauth/src/Admin/SettingsPage.php:433
+#: aauth/src/Admin/AddonCatalog.php:17
 msgid "Sber ID social login provider addon."
 msgstr "Sber ID 社交登录提供商附加组件。"
 
-#: aauth/src/Admin/SettingsPage.php:490
+#: aauth/src/Admin/SettingsPage.php:437
 msgid "Social login"
 msgstr "社交登录"
 
-#: aauth/src/Admin/SettingsPage.php:496
+#: aauth/src/Admin/SettingsPage.php:443
 msgid "Auto-add buttons to the WordPress login form"
 msgstr "自动向 WordPress 登录表单添加按钮"
 
-#: aauth/src/Admin/SettingsPage.php:497
+#: aauth/src/Admin/SettingsPage.php:444
 msgid "Auto-add buttons to the WooCommerce login form"
 msgstr "自动向 WooCommerce 登录表单添加按钮"
 
-#: aauth/src/Admin/SettingsPage.php:498
+#: aauth/src/Admin/SettingsPage.php:445
 msgid "Auto-add provider connections to the WooCommerce account"
 msgstr "自动向 WooCommerce 账户添加提供商连接"
 
-#: aauth/src/Admin/SettingsPage.php:544
+#: aauth/src/Admin/SettingsPage.php:523
 msgid "Callback URI"
 msgstr "回调 URI"
 
-#: aauth/src/Admin/SettingsPage.php:547
+#: aauth/src/Admin/SettingsPage.php:526
 msgid "Register this exact address as the allowed callback in the provider console."
 msgstr "请在提供商控制台中将此确切地址注册为允许的回调地址。"
 
 #. translators: %s: provider name.
-#: aauth/src/Admin/SettingsPage.php:566
+#: aauth/src/Admin/SettingsPage.php:545
 #, php-format
 msgid "Save %s settings"
 msgstr "保存 %s 设置"
 
-#: aauth/src/Admin/SettingsPage.php:579
+#: aauth/src/Admin/SettingsPage.php:558
 msgid "Recommended plugins"
 msgstr "推荐插件"
 
-#: aauth/src/Admin/SettingsPage.php:582
+#: aauth/src/Admin/SettingsPage.php:561
 msgid "OpenID Connect Server"
 msgstr "OpenID Connect Server"
 
-#: aauth/src/Admin/SettingsPage.php:583
+#: aauth/src/Admin/SettingsPage.php:562
 msgid "OpenID Connect / OAuth 2.0 server for WordPress — use it to turn WordPress into an identity provider."
 msgstr "适用于 WordPress 的 OpenID Connect / OAuth 2.0 服务器——用于将 WordPress 变为身份提供商。"
 
-#: aauth/src/Admin/SettingsPage.php:585
-#: aauth/src/Admin/SettingsPage.php:595
-#: aauth/src/Admin/SettingsPage.php:605
+#: aauth/src/Admin/SettingsPage.php:564
+#: aauth/src/Admin/SettingsPage.php:574
+#: aauth/src/Admin/SettingsPage.php:584
 msgid "Download from WordPress.org"
 msgstr "从 WordPress.org 下载"
 
-#: aauth/src/Admin/SettingsPage.php:587
-#: aauth/src/Admin/SettingsPage.php:597
-#: aauth/src/Admin/SettingsPage.php:607
+#: aauth/src/Admin/SettingsPage.php:566
+#: aauth/src/Admin/SettingsPage.php:576
+#: aauth/src/Admin/SettingsPage.php:586
 msgid "Install from admin:"
 msgstr "从后台安装："
 
-#: aauth/src/Admin/SettingsPage.php:587
+#: aauth/src/Admin/SettingsPage.php:566
 msgid "Plugins → Add New → search “OpenID Connect Server” → Install Now → Activate."
 msgstr "插件 → 安装插件 → 搜索“OpenID Connect Server” → 现在安装 → 启用。"
 
-#: aauth/src/Admin/SettingsPage.php:588
-#: aauth/src/Admin/SettingsPage.php:598
-#: aauth/src/Admin/SettingsPage.php:608
+#: aauth/src/Admin/SettingsPage.php:567
+#: aauth/src/Admin/SettingsPage.php:577
+#: aauth/src/Admin/SettingsPage.php:587
 msgid "WP-CLI:"
 msgstr "WP-CLI："
 
-#: aauth/src/Admin/SettingsPage.php:592
+#: aauth/src/Admin/SettingsPage.php:571
 msgid "OAuth 1.0a Server"
 msgstr "OAuth 1.0a Server"
 
-#: aauth/src/Admin/SettingsPage.php:593
+#: aauth/src/Admin/SettingsPage.php:572
 msgid "Adds an OAuth 1.0a authentication endpoint to the WordPress REST API for remote applications."
 msgstr "为远程应用程序向 WordPress REST API 添加 OAuth 1.0a 认证端点。"
 
-#: aauth/src/Admin/SettingsPage.php:597
+#: aauth/src/Admin/SettingsPage.php:576
 msgid "Plugins → Add New → search “OAuth 1.0a Server” → Install Now → Activate."
 msgstr "插件 → 安装插件 → 搜索“OAuth 1.0a Server” → 现在安装 → 启用。"
 
-#: aauth/src/Admin/SettingsPage.php:602
+#: aauth/src/Admin/SettingsPage.php:581
 msgid "JSON Web Tokens"
 msgstr "JSON Web Tokens"
 
-#: aauth/src/Admin/SettingsPage.php:603
+#: aauth/src/Admin/SettingsPage.php:582
 msgid "JWT Authentication for WP REST API — adds JWT authentication to the WordPress REST API endpoints."
 msgstr "JWT Authentication for WP REST API——为 WordPress REST API 端点添加 JWT 认证。"
 
-#: aauth/src/Admin/SettingsPage.php:607
+#: aauth/src/Admin/SettingsPage.php:586
 msgid "Plugins → Add New → search “JWT Authentication for WP REST API” → Install Now → Activate."
 msgstr "插件 → 安装插件 → 搜索“JWT Authentication for WP REST API” → 现在安装 → 启用。"
 
-#: aauth/src/Admin/SettingsPage.php:612
+#: aauth/src/Admin/SettingsPage.php:591
 msgid "Basic Authentication"
 msgstr "Basic Authentication"
 
-#: aauth/src/Admin/SettingsPage.php:613
+#: aauth/src/Admin/SettingsPage.php:592
 msgid "Basic Authentication plugin for the WordPress REST API. It requires sending your username and password with every request, so use it only for development and testing — never in production. Application Passwords are preferred."
 msgstr "适用于 WordPress REST API 的 Basic Authentication 插件。它要求每个请求都发送用户名和密码，因此仅用于开发和测试——切勿用于生产环境。建议使用应用密码。"
 
-#: aauth/src/Admin/SettingsPage.php:615
+#: aauth/src/Admin/SettingsPage.php:594
 msgid "Download from GitHub"
 msgstr "从 GitHub 下载"
 
-#: aauth/src/Admin/SettingsPage.php:617
+#: aauth/src/Admin/SettingsPage.php:596
 msgid "Install it from the GitHub repository archive via Plugins → Add New → Upload Plugin, then activate it."
 msgstr "请通过“插件 → 安装插件 → 上传插件”从其 GitHub 仓库压缩包安装，然后启用。"
 
-#: aauth/src/Admin/SettingsPage.php:621
+#: aauth/src/Admin/SettingsPage.php:600
 msgid "WordPress REST API authentication plugins"
 msgstr "WordPress REST API 认证插件"
 
-#: aauth/src/Admin/SettingsPage.php:622
+#: aauth/src/Admin/SettingsPage.php:601
 msgid "Other authentication options from the WordPress REST API handbook (Application Passwords, Basic Authentication, OAuth, JWT and more)."
 msgstr "来自 WordPress REST API 手册的其他认证选项（应用密码、Basic Authentication、OAuth、JWT 等）。"
 
-#: aauth/src/Admin/SettingsPage.php:624
+#: aauth/src/Admin/SettingsPage.php:603
 msgid "Open the REST API authentication guide"
 msgstr "打开 REST API 认证指南"
 
-#: aauth/src/Admin/SettingsPage.php:626
+#: aauth/src/Admin/SettingsPage.php:605
 msgid "Application Passwords are built into WordPress core (Users → Profile → Application Passwords); no plugin download is needed."
 msgstr "应用密码内置于 WordPress 核心（用户 → 个人资料 → 应用密码），无需下载插件。"
 
-#: aauth/src/Admin/SettingsPage.php:633
+#: aauth/src/Admin/SettingsPage.php:612
 msgid "Request details"
 msgstr "请求详情"
 
-#: aauth/src/Admin/SettingsPage.php:650
+#: aauth/src/Admin/SettingsPage.php:629
 msgid "Enable magic-link sign-in"
 msgstr "启用魔法链接登录"
 
-#: aauth/src/Admin/SettingsPage.php:651
+#: aauth/src/Admin/SettingsPage.php:630
 msgid "Link lifetime (seconds)"
 msgstr "链接有效期（秒）"
 
-#: aauth/src/Admin/SettingsPage.php:652
+#: aauth/src/Admin/SettingsPage.php:631
 msgid "Cooldown between requests (seconds)"
 msgstr "请求之间的冷却时间（秒）"
 
-#: aauth/src/Admin/SettingsPage.php:653
+#: aauth/src/Admin/SettingsPage.php:632
 msgid "Request rate limit"
 msgstr "请求速率限制"
 
-#: aauth/src/Admin/SettingsPage.php:654
+#: aauth/src/Admin/SettingsPage.php:633
 msgid "Frontend callback URL"
 msgstr "前端回调 URL"
 
-#: aauth/src/Admin/SettingsPage.php:655
+#: aauth/src/Admin/SettingsPage.php:634
 msgid "Allowed redirect_to values"
 msgstr "允许的 redirect_to 值"
 
-#: aauth/src/Admin/SettingsPage.php:656
+#: aauth/src/Admin/SettingsPage.php:635
 msgid "Auto-create users from unknown emails"
 msgstr "根据未知邮箱自动创建用户"
 
 #. translators: %s: link to Google Cloud credentials console.
-#: aauth/src/Admin/SettingsPage.php:799
+#: aauth/src/Admin/SettingsPage.php:778
 #, php-format
 msgid "Open %s and create an OAuth client ID of type Web application."
 msgstr "打开 %s 并创建类型为 Web 应用的 OAuth 客户端 ID。"
 
-#: aauth/src/Admin/SettingsPage.php:800
+#: aauth/src/Admin/SettingsPage.php:779
 msgid "Google Cloud credentials"
 msgstr "Google Cloud 凭据"
 
-#: aauth/src/Admin/SettingsPage.php:802
+#: aauth/src/Admin/SettingsPage.php:781
 msgid "Add the callback URI below to Authorized redirect URIs."
 msgstr "将下方的回调 URI 添加到“已授权的重定向 URI”。"
 
-#: aauth/src/Admin/SettingsPage.php:803
-#: aauth/src/Admin/SettingsPage.php:815
+#: aauth/src/Admin/SettingsPage.php:782
+#: aauth/src/Admin/SettingsPage.php:794
 msgid "Copy the Client ID and Client secret into the fields below, enable the provider and save."
 msgstr "将 Client ID 和 Client secret 复制到下方字段，启用提供商并保存。"
 
 #. translators: %s: link to Yandex OAuth console.
-#: aauth/src/Admin/SettingsPage.php:811
+#: aauth/src/Admin/SettingsPage.php:790
 #, php-format
 msgid "Open %s and create a new application."
 msgstr "打开 %s 并创建新应用。"
 
-#: aauth/src/Admin/SettingsPage.php:812
+#: aauth/src/Admin/SettingsPage.php:791
 msgid "Yandex OAuth console"
 msgstr "Yandex OAuth 控制台"
 
-#: aauth/src/Admin/SettingsPage.php:814
+#: aauth/src/Admin/SettingsPage.php:793
 msgid "Add the callback URI below to Redirect URI and enable the scopes login:email login:info."
 msgstr "将下方的回调 URI 添加到 Redirect URI，并启用 login:email login:info 权限。"
 
-#: aauth/src/Admin/SettingsPage.php:821
-#: aauth/src/Admin/SettingsPage.php:841
-#: aauth/src/Admin/SettingsPage.php:857
-#: aauth/src/Admin/SettingsPage.php:891
+#: aauth/src/Admin/SettingsPage.php:800
+#: aauth/src/Admin/SettingsPage.php:820
+#: aauth/src/Admin/SettingsPage.php:836
+#: aauth/src/Admin/SettingsPage.php:870
 msgid "Enable provider"
 msgstr "启用提供商"
 
-#: aauth/src/Admin/SettingsPage.php:822
+#: aauth/src/Admin/SettingsPage.php:801
 msgid "Services ID"
 msgstr "Services ID"
 
-#: aauth/src/Admin/SettingsPage.php:823
+#: aauth/src/Admin/SettingsPage.php:802
 msgid "Team ID"
 msgstr "Team ID"
 
-#: aauth/src/Admin/SettingsPage.php:824
+#: aauth/src/Admin/SettingsPage.php:803
 msgid "Key ID"
 msgstr "Key ID"
 
-#: aauth/src/Admin/SettingsPage.php:825
+#: aauth/src/Admin/SettingsPage.php:804
 msgid "Private key (.p8 content)"
 msgstr "私钥（.p8 内容）"
 
-#: aauth/src/Admin/SettingsPage.php:826
-#: aauth/src/Admin/SettingsPage.php:860
-#: aauth/src/Admin/SettingsPage.php:894
+#: aauth/src/Admin/SettingsPage.php:805
+#: aauth/src/Admin/SettingsPage.php:839
+#: aauth/src/Admin/SettingsPage.php:873
 msgid "Scope"
 msgstr "作用域"
 
 #. translators: %s: link to Apple Developer identifiers.
-#: aauth/src/Admin/SettingsPage.php:831
+#: aauth/src/Admin/SettingsPage.php:810
 #, php-format
 msgid "Open %s and create a Services ID for Sign in with Apple plus a .p8 key."
 msgstr "打开 %s，为 Sign in with Apple 创建 Services ID 和 .p8 密钥。"
 
-#: aauth/src/Admin/SettingsPage.php:832
+#: aauth/src/Admin/SettingsPage.php:811
 msgid "Apple Developer identifiers"
 msgstr "Apple Developer 标识符"
 
-#: aauth/src/Admin/SettingsPage.php:834
+#: aauth/src/Admin/SettingsPage.php:813
 msgid "Add the callback URI below to the Services ID Return URLs."
 msgstr "将下方的回调 URI 添加到 Services ID 的“返回 URL”。"
 
-#: aauth/src/Admin/SettingsPage.php:835
+#: aauth/src/Admin/SettingsPage.php:814
 msgid "Copy Services ID, Team ID, Key ID and the private key content into the fields below, enable the provider and save."
 msgstr "将 Services ID、Team ID、Key ID 和私钥内容复制到下方字段，启用提供商并保存。"
 
-#: aauth/src/Admin/SettingsPage.php:842
+#: aauth/src/Admin/SettingsPage.php:821
 msgid "OpenID identifier"
 msgstr "OpenID 标识符"
 
 #. translators: %s: link to HybridAuth OpenID documentation.
-#: aauth/src/Admin/SettingsPage.php:847
+#: aauth/src/Admin/SettingsPage.php:826
 #, php-format
 msgid "Open %s and find your provider OpenID identifier URL, for example https://openid.stackexchange.com/."
 msgstr "打开 %s 并查找您的提供商的 OpenID 标识符 URL，例如 https://openid.stackexchange.com/。"
 
-#: aauth/src/Admin/SettingsPage.php:848
+#: aauth/src/Admin/SettingsPage.php:827
 msgid "HybridAuth OpenID docs"
 msgstr "HybridAuth OpenID 文档"
 
-#: aauth/src/Admin/SettingsPage.php:850
+#: aauth/src/Admin/SettingsPage.php:829
 msgid "Use the callback URI below as the OpenID return URL when the provider requires registration."
 msgstr "如果提供商要求注册，请使用下方的回调 URI 作为 OpenID 返回 URL。"
 
-#: aauth/src/Admin/SettingsPage.php:851
+#: aauth/src/Admin/SettingsPage.php:830
 msgid "Paste the OpenID identifier into the field below, enable the provider and save."
 msgstr "将 OpenID 标识符粘贴到下方字段，启用提供商并保存。"
 
-#: aauth/src/Admin/SettingsPage.php:858
+#: aauth/src/Admin/SettingsPage.php:837
 msgid "App ID"
 msgstr "App ID"
 
-#: aauth/src/Admin/SettingsPage.php:859
+#: aauth/src/Admin/SettingsPage.php:838
 msgid "App secret"
 msgstr "App secret"
 
 #. translators: %s: link to WeChat Open Platform.
-#: aauth/src/Admin/SettingsPage.php:865
+#: aauth/src/Admin/SettingsPage.php:844
 #, php-format
 msgid "Open %s and create a Website Application to get an App ID and App secret."
 msgstr "打开 %s 并创建网站应用以获取 App ID 和 App secret。"
 
-#: aauth/src/Admin/SettingsPage.php:866
+#: aauth/src/Admin/SettingsPage.php:845
 msgid "WeChat Open Platform"
 msgstr "微信开放平台"
 
-#: aauth/src/Admin/SettingsPage.php:868
+#: aauth/src/Admin/SettingsPage.php:847
 msgid "Add the callback URI below to the authorized callback domain and redirect URI."
 msgstr "将下方的回调 URI 添加到授权回调域和重定向 URI。"
 
-#: aauth/src/Admin/SettingsPage.php:869
+#: aauth/src/Admin/SettingsPage.php:848
 msgid "Copy the App ID and App secret into the fields below, enable the provider and save."
 msgstr "将 App ID 和 App secret 复制到下方字段，启用提供商并保存。"
 
-#: aauth/src/Admin/SettingsPage.php:892
+#: aauth/src/Admin/SettingsPage.php:871
 msgid "Client ID"
 msgstr "Client ID"
 
-#: aauth/src/Admin/SettingsPage.php:893
+#: aauth/src/Admin/SettingsPage.php:872
 msgid "Client secret"
 msgstr "Client secret"
 
-#: aauth/src/Admin/SettingsPage.php:928
+#: aauth/src/Admin/SettingsPage.php:907
 msgid "Not configured"
 msgstr "未配置"
 
-#: aauth/src/Admin/SettingsPage.php:931
+#: aauth/src/Admin/SettingsPage.php:910
 msgid "Configured"
 msgstr "已配置"
 
-#: aauth/src/Admin/SettingsPage.php:1086
-#: aauth/src/Admin/SettingsPage.php:1088
+#: aauth/src/Admin/SettingsPage.php:1085
+#: aauth/src/Admin/SettingsPage.php:1087
 msgid "Stored (not shown)"
 msgstr "已保存（不显示）"
 
-#: aauth/src/Admin/SettingsPage.php:1093
+#: aauth/src/Admin/SettingsPage.php:1092
 msgid "A secret is stored and cannot be read back. Leave the field empty to keep it, or enter a new value to replace it."
 msgstr "密钥已保存且无法读回。留空以保留现有值，或输入新值进行替换。"
 
-#: aauth/src/Admin/SettingsPage.php:1095
+#: aauth/src/Admin/SettingsPage.php:1094
 msgid "No secret is stored. Enter a value to configure it."
 msgstr "尚未保存密钥。输入值以进行配置。"
 
-#: aauth/src/Admin/SettingsPage.php:1103
+#: aauth/src/Admin/SettingsPage.php:1102
 msgid "Delete the stored secret on save"
 msgstr "保存时删除已存储的密钥"
 
-#: aauth/src/Admin/SettingsPage.php:1142
+#: aauth/src/Admin/SettingsPage.php:1141
 msgid "Comma-separated, matched exactly."
 msgstr "以逗号分隔，精确匹配。"
 
-#: aauth/src/Admin/SettingsPage.php:1153
+#: aauth/src/Admin/SettingsPage.php:1152
 msgid "Set in wp-config.php"
 msgstr "在 wp-config.php 中设置"
 
-#: aauth/src/Admin/SettingsPage.php:1154
+#: aauth/src/Admin/SettingsPage.php:1153
 msgid "Set in .env"
 msgstr "在 .env 中设置"
 
-#: aauth/src/Admin/SettingsPage.php:1175
+#: aauth/src/Admin/SettingsPage.php:1174
 msgid "Keys rotated. Existing access tokens remain valid until they expire."
 msgstr "密钥已轮换。现有访问令牌在过期前仍然有效。"
 
-#: aauth/src/Admin/SettingsPage.php:1179
+#: aauth/src/Admin/SettingsPage.php:1178
 msgid "Keys could not be rotated. File-configured and HS256 keys are intentionally read-only."
 msgstr "无法轮换密钥。文件配置的密钥和 HS256 密钥特意设为只读。"
 
 #: aauth/src/Auth/Servers.php:27
 #: aauth/src/Social/SocialController.php:75
 #: aauth/src/Social/SocialController.php:197
-#: aauth/src/Social/SocialController.php:300
+#: aauth/src/Social/SocialController.php:312
 msgid "Authentication server unavailable."
 msgstr "认证服务器不可用。"
 
@@ -917,44 +908,44 @@ msgstr "社交登录尝试无效或已过期。"
 msgid "The social sign-in attempt could not be verified in this browser."
 msgstr "无法在此浏览器中验证社交登录尝试。"
 
-#: aauth/src/Social/SocialController.php:248
+#: aauth/src/Social/SocialController.php:241
 msgid "Continue by signing in to your existing WordPress account or register first, then link this provider."
 msgstr "请先登录现有的 WordPress 账户或先注册，然后关联此提供商。"
 
-#: aauth/src/Social/SocialController.php:310
-#: aauth/src/Social/SocialController.php:316
+#: aauth/src/Social/SocialController.php:322
+#: aauth/src/Social/SocialController.php:328
 msgid "The social sign-in handoff is invalid, expired, or already used."
 msgstr "社交登录交接无效、已过期或已被使用。"
 
-#: aauth/src/Social/SocialController.php:322
+#: aauth/src/Social/SocialController.php:334
 msgid "Session service unavailable."
 msgstr "会话服务不可用。"
 
-#: aauth/src/Social/SocialController.php:363
-#: aauth/src/Social/SocialController.php:377
+#: aauth/src/Social/SocialController.php:375
+#: aauth/src/Social/SocialController.php:389
 msgid "The requested connection was not found."
 msgstr "未找到所请求的连接。"
 
-#: aauth/src/Social/SocialController.php:367
+#: aauth/src/Social/SocialController.php:379
 #: aauth/src/Social/SocialUi.php:364
 msgid "Confirm your sign-in again before disconnecting this provider."
 msgstr "断开此提供商前，请再次确认您的登录。"
 
-#: aauth/src/Social/SocialController.php:373
+#: aauth/src/Social/SocialController.php:385
 #: aauth/src/Social/SocialUi.php:370
 msgid "Add another sign-in method before disconnecting the last one."
 msgstr "断开最后一个登录方式前，请先添加另一个登录方式。"
 
-#: aauth/src/Social/SocialController.php:390
+#: aauth/src/Social/SocialController.php:402
 msgid "Social provider is not available."
 msgstr "社交提供商不可用。"
 
-#: aauth/src/Social/SocialController.php:414
+#: aauth/src/Social/SocialController.php:426
 #: aauth/src/Social/SocialUi.php:346
 msgid "Authentication is required."
 msgstr "需要认证。"
 
-#: aauth/src/Social/SocialController.php:470
+#: aauth/src/Social/SocialController.php:482
 msgid "Social sign-in failed. Please try again."
 msgstr "社交登录失败，请重试。"
 
@@ -1001,97 +992,135 @@ msgid "Connect a provider:"
 msgstr "连接提供商："
 
 #. translators: %s: provider name.
-#: aauth/src/Social/SocialUi.php:394
+#: aauth/src/Social/SocialUi.php:395
 #, php-format
 msgid "Continue with %s"
 msgstr "使用 %s 继续"
 
-#: aauth/src/Social/SocialUi.php:408
+#: aauth/src/Social/SocialUi.php:409
 msgid "Current password"
 msgstr "当前密码"
 
-#: aauth/src/Social/SocialUi.php:409
+#: aauth/src/Social/SocialUi.php:410
 msgid "Disconnect"
 msgstr "断开"
 
 #. translators: %s: provider name.
-#: aauth/src/Social/SocialUi.php:431
+#: aauth/src/Social/SocialUi.php:432
 #, php-format
 msgid "Connect %s"
 msgstr "连接 %s"
 
-#: aauth/src/Admin/SettingsPage.php:58
+#: aauth/src/Admin/AddonCatalog.php:55
+#: aauth/src/Admin/SettingsPage.php:60
 msgid "Settings"
 msgstr "设置"
 
-#: aauth/src/Admin/SettingsPage.php:326
+#: aauth/src/Admin/SettingsPage.php:329
 msgid "Enable server authentication (IdP) mode and show the IdP tab."
 msgstr "启用服务器身份认证（IdP）模式并显示 IdP 标签页。"
 
-#: aauth/src/Admin/SettingsPage.php:577
+#: aauth/src/Admin/SettingsPage.php:556
 msgid "Ready-made plugins that add server authentication — install the one you need below."
 msgstr "可立即安装的服务器端认证插件——请在下方安装所需插件。"
 
-#: aauth/src/Admin/SettingsPage.php:630
+#: aauth/src/Admin/SettingsPage.php:609
 msgid "AAuth JWT — in development"
 msgstr "AAuth JWT——开发中"
 
-#: aauth/src/Admin/SettingsPage.php:631
+#: aauth/src/Admin/SettingsPage.php:610
 msgid "Our own JWT plugin for AAuth is currently in development and will be available in a future version."
 msgstr "我们自己的 AAuth JWT 插件目前正在开发中，将在未来版本中提供。"
 
-#: aauth/src/Admin/SettingsPage.php:170
-#: aauth/src/Admin/SettingsPage.php:669
+#: aauth/src/Admin/SettingsPage.php:172
+#: aauth/src/Admin/SettingsPage.php:648
 msgid "Additional"
 msgstr "附加"
 
-#: aauth/src/Admin/SettingsPage.php:675
+#: aauth/src/Admin/SettingsPage.php:654
 msgid "Social login rate limit"
 msgstr "社交登录速率限制"
 
-#: aauth/src/Admin/SettingsPage.php:675
+#: aauth/src/Admin/SettingsPage.php:654
 msgid "Format: attempts/window-seconds, for example 30/60 = 30 requests per 60 seconds. Limits social login REST requests (start, callback, exchange) per IP address; each step is counted separately. When the limit is exceeded, further requests are temporarily blocked with HTTP 429 until retry_after."
 msgstr "格式：尝试次数/时间窗口（秒），例如 30/60 表示每 60 秒最多 30 次请求。限制按 IP 地址分别适用于社交登录的 REST 步骤 start、callback 和 exchange，每个步骤单独计数。超过限制后，后续请求会被暂时阻止并返回 HTTP 429，直到 retry_after 到期。"
 
-#: aauth/src/Admin/SettingsPage.php:1117
+#: aauth/src/Admin/SettingsPage.php:1116
 msgid "Format: attempts/window-seconds, for example 5/60 = 5 requests per 60 seconds."
 msgstr "格式：尝试次数/时间窗口（秒），例如 5/60 表示每 60 秒最多 5 次请求。"
 
-#: aauth/src/Admin/SettingsPage.php:501
+#: aauth/src/Admin/SettingsPage.php:446
 msgid "Allow social registration even when WordPress registration is disabled"
 msgstr "即使 WordPress 注册已关闭，也允许通过社交账号注册"
 
-#: aauth/src/Admin/SettingsPage.php:504
-#: aauth/src/Admin/SettingsPage.php:501
+#: aauth/src/Admin/SettingsPage.php:448
 msgid "Role for new social accounts"
 msgstr "新社交账号的角色"
 
-#: aauth/src/Admin/SettingsPage.php:513
-#: aauth/src/Admin/SettingsPage.php:501
+#: aauth/src/Admin/SettingsPage.php:456
 msgid "Applied to users created by social login. Leave on the WordPress default role unless you need a separate role."
 msgstr "应用于通过社交登录创建的用户。除非需要单独角色，否则请保留 WordPress 默认角色。"
 
-#: aauth/src/Admin/SettingsPage.php:522
-#: aauth/src/Admin/SettingsPage.php:501
+#. translators: %s: link to WordPress General settings.
+#: aauth/src/Admin/SettingsPage.php:469
+#, php-format
 msgid "WordPress registration is disabled, so social login cannot create new accounts. %s or enable the plugin override above."
 msgstr "WordPress 注册已关闭，因此社交登录无法创建新账号。%s，或启用上方的插件覆盖选项。"
 
-#: aauth/src/Admin/SettingsPage.php:522
-#: aauth/src/Admin/SettingsPage.php:501
+#: aauth/src/Admin/SettingsPage.php:470
 msgid "Open WordPress General settings"
 msgstr "打开 WordPress 常规设置"
 
-#: aauth/src/Admin/SettingsPage.php:1007
-#: aauth/src/Admin/SettingsPage.php:501
+#: aauth/src/Admin/SettingsPage.php:985
 msgid "WordPress default role"
 msgstr "WordPress 默认角色"
 
 #: aauth/src/Social/SocialController.php:244
-#: aauth/src/Admin/SettingsPage.php:501
 msgid "Registration is disabled. Enable \"Anyone can register\" in WordPress General settings or allow social registration in AAuth settings."
 msgstr "注册已关闭。请在 WordPress 常规设置中启用“任何人都可以注册”，或在 AAuth 设置中允许社交注册。"
 
-#: aauth/src/Social/SocialController.php:249
-#: aauth/src/Admin/SettingsPage.php:501
+#: aauth/src/Social/SocialController.php:248
 msgid "This provider account is already linked to another WordPress user."
 msgstr "此提供商账号已关联到其他 WordPress 用户。"
+
+#: aauth/src/Admin/AddonCatalog.php:61
+msgid "Buy addon"
+msgstr "购买扩展"
+
+#: aauth/src/Admin/AddonCatalog.php:61
+#: aauth/src/Admin/SettingsPage.php:412
+msgid "GitHub Releases"
+msgstr "GitHub 发布版本"
+
+#: aauth/src/Admin/SettingsPage.php:387
+msgid "Available"
+msgstr "可用"
+
+#: aauth/src/Admin/SettingsPage.php:387
+msgid "Not available for installation"
+msgstr "暂不可安装"
+
+#: aauth/src/Admin/SettingsPage.php:393
+#: aauth/src/Admin/SettingsPage.php:415
+msgid "FAIR Direct Install: copy this DID into FAIR Connect."
+msgstr "FAIR 直接安装：将此 DID 复制到 FAIR Connect。"
+
+#: aauth/src/Admin/SettingsPage.php:410
+msgid "Installation and updates"
+msgstr "安装和更新"
+
+#: aauth/src/Admin/SettingsPage.php:411
+msgid "Install or manually update AAuth with the production ZIP from GitHub Releases. When updating, choose to replace the installed plugin. Settings and linked accounts are preserved."
+msgstr "使用 GitHub Releases 中的生产 ZIP 安装或手动更新 AAuth。更新时选择替换已安装的插件。设置和关联账号会保留。"
+
+#: aauth/src/Admin/SettingsPage.php:413
+msgid "Automatic updates require FAIR Connect and the official AAuth DID. FAIR Connect also changes other WordPress services; review its documentation before installing it."
+msgstr "自动更新需要 FAIR Connect 和 AAuth 的官方 DID。FAIR Connect 也会更改其他 WordPress 服务；安装前请阅读文档。"
+
+#: aauth/src/Admin/SettingsPage.php:413
+msgid "FAIR Connect documentation"
+msgstr "FAIR Connect 文档"
+
+#: aauth/src/Admin/SettingsPage.php:417
+msgid "The official AAuth DID is not configured in this package. Use manual ZIP updates until the FAIR channel is published and verified."
+msgstr "此软件包尚未配置 AAuth 官方 DID。在 FAIR 渠道发布并验证之前，请手动通过 ZIP 更新。"

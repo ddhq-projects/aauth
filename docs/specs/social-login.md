@@ -115,13 +115,27 @@ core; GitHub is a separate addon.
   `aauth/settings/providers` or add new entries with their own order.
 - Single-provider addons: `aauth-github` registers `github` (GitHub on
   core HybridAuth, `assets/icons/github.svg`), `aauth-vk` registers `vk`
-  (VK ID OAuth 2.1 + PKCE, `assets/icons/vk.svg`) and `aauth-sber` registers
-  `sber` (Sber ID OAuth/OIDC confidential client, `assets/icons/sber.svg`)
+  (VK ID OAuth 2.1 + PKCE, `assets/icons/vk.svg`), `aauth-sber` registers
+  `sber` (Sber ID OAuth/OIDC confidential client, `assets/icons/sber.svg`),
+  `aauth-microsoft` registers `microsoft` (common authority + PKCE + UserInfo,
+  `assets/icons/microsoft.svg`), `aauth-facebook` registers `facebook`
+  (HybridAuth Facebook with selected Graph API `vN.N`, `assets/icons/facebook.svg`),
+  `aauth-linkedin` registers `linkedin` (LinkedIn OpenID Connect UserInfo,
+  `assets/icons/linkedin.svg`), `aauth-x` registers `x` (X OAuth 2.0 + PKCE,
+  `assets/icons/x.svg`), `aauth-discord` registers `discord` (Discord
+  OAuth2 `identify email`, `assets/icons/discord.svg`), `aauth-qq` registers
+  `qq` (QQ Connect OAuth 2.0 through `HybridOAuthProvider` + `QQDriver`,
+  `assets/icons/qq.svg`) and `aauth-weibo` registers `weibo` (Sina Weibo
+  OAuth 2.0 direct adapter through `CoreApi::http()`, `assets/icons/weibo.svg`)
   through `aauth/social/register_providers`; each owns its settings schema,
   admin section, icon filter, docs and tests. See `aauth-github/README.md`,
-  `aauth-vk/README.md`, `aauth-sber/README.md` and provider cards in their
-  `docs/providers/`. Addons have no runtime Composer dependencies and fail
-  safe with an admin notice on incompatible core/PHP.
+  `aauth-vk/README.md`, `aauth-sber/README.md`, the social-provider addon
+  READMEs (including `aauth-qq/README.md` and `aauth-weibo/README.md`) and
+  provider cards in their `docs/providers/`. Addons have no runtime
+  Composer dependencies and fail safe with an admin notice on incompatible core/PHP.
+  QQ and Weibo do not provide a verified email (`emailVerified=false`), so they
+  support existing-link sign-in and account linking but not new-account
+  registration; their email matching never merges accounts.
 - UI localization: login/connect buttons, connection lists and REST social
   error messages use English `aauth` msgids with bundled `ru_RU` / `zh_CN`
   catalogs; brand and provider names stay unchanged. See
@@ -145,9 +159,12 @@ core; GitHub is a separate addon.
 
 ## Known limitations and next steps
 
-- QQ and Telegram OIDC adapters are not implemented yet. Apple, WeChat and
-  OpenID live flows are unit-tested at adapter/config level and await real
-  applications/credentials for smoke.
+- Telegram OIDC adapter is not implemented yet. QQ and Weibo are provided by
+  separate addons (`aauth-qq`, `aauth-weibo`) and unit-tested; their live OAuth
+  smoke remains blocked until real QQ Connect / Weibo Open Platform
+  applications and credentials are provided (see provider cards). Apple,
+  WeChat and OpenID live flows are unit-tested at adapter/config level and
+  await real applications/credentials for smoke.
 - VK ID / Sber ID addon is implemented and unit-tested through the public
   HTTP contract, but real endpoints/scopes/client-auth details and live
   smoke remain unverified until actual applications and credentials are

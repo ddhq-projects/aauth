@@ -188,9 +188,10 @@ final class SettingsPageTest extends TestCase
         self::assertStringContainsString('AAuth JWT', $html);
         self::assertStringContainsString('AAuth VK', $html);
         self::assertStringContainsString('AAuth Sber', $html);
-        self::assertStringContainsString('wpcraft.ru/aauth/addons/jwt/', $html);
-        self::assertStringContainsString('wpcraft.ru/aauth/addons/vk/', $html);
-        self::assertStringContainsString('wpcraft.ru/aauth/addons/sber/', $html);
+        self::assertStringNotContainsString('wpcraft.ru/aauth/addons/', $html);
+        self::assertStringContainsString('Not available for installation', $html);
+        self::assertStringContainsString('https://github.com/ddhq-projects/aauth/releases', $html);
+        self::assertStringContainsString('The official AAuth DID is not configured', $html);
         self::assertStringContainsString('<th scope="col">Addon</th>', $html);
         self::assertStringContainsString('<th scope="col">Description</th>', $html);
         self::assertGreaterThan(strpos($html, 'id="aauth-modes"'), strpos($html, 'id="aauth-addons"'));

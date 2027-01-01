@@ -2,14 +2,19 @@
 
 /**
  * Plugin Name: AAuth
- * Description: A self-hosted authentication suite for WordPress. The initial release provides secure JWT authentication with rotating refresh tokens.
+ * Description: Social login and magic-link sign-in using your existing WordPress users. Server authentication is available through addons.
+ * Plugin URI: https://github.com/ddhq-projects/aauth
+ * Update URI: https://github.com/ddhq-projects/aauth
+ * GitHub Plugin URI: https://github.com/ddhq-projects/aauth
+ * Primary Branch: main
+ * Release Asset: true
  * Requires at least: 6.4
  * Requires PHP: 8.2
  * Author: aauth contributors
  * License: GPL-2.0-or-later
  * Text Domain: aauth
  * Domain Path: /languages
- * Version: 0.3.2
+ * Version: 0.3.3
  */
 
 declare(strict_types=1);
@@ -18,7 +23,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('AAUTH_VERSION', '0.3.2');
+define('AAUTH_VERSION', '0.3.3');
 define('AAUTH_FILE', __FILE__);
 define('AAUTH_PATH', plugin_dir_path(__FILE__));
 define('AAUTH_URL', plugin_dir_url(__FILE__));

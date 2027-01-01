@@ -47,6 +47,21 @@ pass() {
   printf 'ok - %s\n' "$*"
 }
 
+# The FAIR identifier is a real, stable release input, never a build placeholder.
+cp "$WORK/aauth.php" "$TMP/plugin.php"
+php "$WORK/bin/set-plugin-id.php" 'did:plc:abcdefghijklmnopqrstuvwx' "$TMP/plugin.php" >/dev/null
+before="$(release_sha256_file "$TMP/plugin.php")"
+php "$WORK/bin/set-plugin-id.php" 'did:plc:abcdefghijklmnopqrstuvwx' "$TMP/plugin.php" >/dev/null
+[ "$before" = "$(release_sha256_file "$TMP/plugin.php")" ] || fail "DID write is not idempotent"
+if php "$WORK/bin/set-plugin-id.php" 'did:plc:bcdefghijklmnopqrstuvwxy2' "$TMP/plugin.php" >/dev/null 2>&1; then
+  fail "DID writer changed an existing identity"
+fi
+if php "$WORK/bin/set-plugin-id.php" 'not-a-did' "$TMP/plugin.php" >/dev/null 2>&1; then
+  fail "DID writer accepted a placeholder"
+fi
+[ "$before" = "$(release_sha256_file "$TMP/plugin.php")" ] || fail "rejected DID changed the file"
+pass "DID writes are validated, idempotent and preserve existing identities"
+
 # Dirty worktree must fail before doing any build work.
 touch "$WORK/untracked-release-test.tmp"
 if "$WORK/bin/build-release.sh" >/dev/null 2>&1; then
@@ -67,6 +82,31 @@ pass "build rejects wrong expected version"
 [ -f "$DIST.sha256" ] || fail "build did not create $DIST.sha256"
 "$WORK/bin/verify-release.sh" "$DIST" "$VERSION" >/dev/null
 pass "build creates archive and SHA-256 that verify accepts"
+
+# Validate the Beacon-to-GitHub artifact contract without contacting a server.
+php -r '
+$metadata = [
+    "id" => "did:plc:abcdefghijklmnopqrstuvwx", "type" => "wp-plugin",
+    "slug" => "aauth", "filename" => "aauth/aauth.php",
+    "releases" => [["version" => $argv[2], "artifacts" => ["package" => [[
+        "url" => "https://github.com/ddhq-projects/aauth/releases/download/" . $argv[2] . "/aauth-" . $argv[2] . ".zip",
+        "checksum" => "sha256:" . hash_file("sha256", $argv[1]), "signature" => "fixture-signature",
+    ]]]]],
+];
+file_put_contents($argv[3], json_encode($metadata));
+' "$DIST" "$VERSION" "$TMP/metadata.json"
+php "$WORK/bin/verify-fair-release.php" "$TMP/metadata.json" 'did:plc:abcdefghijklmnopqrstuvwx' "$VERSION" "$DIST" >/dev/null
+for defect in checksum signature url; do
+  php -r '
+  $data = json_decode(file_get_contents($argv[1]), true);
+  $data["releases"][0]["artifacts"]["package"][0][$argv[2]] = $argv[2] === "signature" ? "" : "invalid";
+  file_put_contents($argv[3], json_encode($data));
+  ' "$TMP/metadata.json" "$defect" "$TMP/bad-metadata.json"
+  if php "$WORK/bin/verify-fair-release.php" "$TMP/bad-metadata.json" 'did:plc:abcdefghijklmnopqrstuvwx' "$VERSION" "$DIST" >/dev/null 2>&1; then
+    fail "FAIR verification accepted invalid $defect"
+  fi
+done
+pass "FAIR metadata matches the ZIP and rejects wrong checksum, signature absence and source URL"
 
 # Deterministic build: the second build must produce the same bytes.
 first_hash="$(release_sha256_file "$DIST")"

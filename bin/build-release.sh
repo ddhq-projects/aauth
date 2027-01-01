@@ -82,8 +82,24 @@ COMPOSER_ALLOW_SUPERUSER=1 composer install \
   --no-progress \
   --optimize-autoloader
 
+# A source fallback may include different files than the package's dist export.
+# Refuse it rather than publish different bytes for the same locked build.
+php -r '
+$installed = json_decode(file_get_contents($argv[1]), true);
+foreach ($installed["packages"] ?? [] as $package) {
+    if (($package["installation-source"] ?? "") !== "dist") {
+        fwrite(STDERR, "release: dependency was not installed from dist: " . $package["name"] . "; retry when its dist download is available\n");
+        exit(1);
+    }
+}
+' "$STAGING/vendor/composer/installed.json"
+
 # composer.json and composer.lock are build inputs, not runtime files.
 rm -f "$STAGING/composer.json" "$STAGING/composer.lock"
+
+# Composer may fall back to a source checkout after a dist download failure.
+# Source installs must not leak VCS history into the production package.
+find "$STAGING/vendor" -name .git -prune -exec rm -rf {} +
 
 # Drop package files that are never loaded at runtime: tests, docs, examples,
 # CI config, changelogs and Composer metadata. License files are kept.
