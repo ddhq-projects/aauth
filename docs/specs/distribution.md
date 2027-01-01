@@ -8,8 +8,8 @@ updated: 2027-01-01
 
 AAuth core is free. GitHub Releases hosts production ZIPs. The FAIR
 Pulse/Connect distribution flow is defined in the distribution RFC. The signing
-and publication pipeline is implemented; the first public FAIR release and
-live installation/update acceptance remain separate. WordPress.org publication is not required. Commercial addons are a later
+and publication pipeline is implemented; the first complete public FAIR release
+is `0.3.4`. Live installation/update acceptance remains separate. WordPress.org publication is not required. Commercial addons are a later
 phase and do not gate free-core distribution.
 
 ## Deployment design
@@ -36,7 +36,8 @@ only the currently prepared plugin behavior and checks.
   is refused. Format validation does not prove DID ownership. DID assignment is
   committed before building/tagging, never patched into a published ZIP. No fake
   `Plugin ID` is shipped before the publisher issues it.
-- The next package version is `0.3.4`. Version `0.3.3` was published as an empty
+- The first complete public FAIR package is `0.3.4`, published by Actions with
+  ZIP, checksum and signed metadata. Version `0.3.3` was published as an empty
   public GitHub Release and is left unchanged; the first complete FAIR release
   uses a fresh tag whose draft and assets are managed entirely by Actions.
   A package without a DID remains manually installable/updateable from its
@@ -96,8 +97,8 @@ request and compare bytes with the local production ZIP when verifying the host.
 ## Current limitations
 
 The official DID, Actions credentials, Pulse adapter and three-asset publisher
-are implemented. Offline signature/metadata compatibility is covered; public
-release delivery, discovery in an aggregator, first installation, update after manual installation,
+are implemented. Offline signature/metadata compatibility and public release
+delivery are verified; discovery in an aggregator, first installation, update after manual installation,
 auto-update cron and continuity during outages have not yet been demonstrated.
 Source inspection does not substitute for those checks.
 

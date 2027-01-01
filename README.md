@@ -80,8 +80,9 @@ ZIP and replace the installed plugin; preserve the `aauth/aauth.php` basename.
 The official Plugin ID is `did:plc:za2truzcfsikfjstwighghky`. The Release workflow
 signs the production ZIP with pinned FAIR Pulse and publishes ZIP, checksum and
 `fair-metadata.json` together. A manual Actions run verifies a version and saves
-the signed files as an artifact without publishing a release. The first public
-FAIR release and end-to-end installation/update acceptance remain separate steps.
+the signed files as an artifact without publishing a release. The first complete
+public FAIR release is [0.3.4](https://github.com/ddhq-projects/aauth/releases/tag/0.3.4);
+end-to-end installation/update acceptance remains separate.
 See [distribution](docs/specs/distribution.md) and the
 [distribution RFC](../../docs/rfc/261230-promo/rfc.md) for the bootstrap and
 end-to-end verification. Review [FAIR Connect's features and privacy information](https://github.com/fairpm/fair-plugin#readme)
