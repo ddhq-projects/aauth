@@ -4,20 +4,36 @@ on:
   push:
     tags:
       - '*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Verify this version without publishing a release
+        required: true
+        default: '0.3.3'
+        type: string
 
 permissions:
   contents: read
 
+# Serialize history reads and publication across tags of this package.
 concurrency:
-  group: release-${{ github.ref_name }}
+  group: release-${{ github.repository }}
   cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version || github.ref_name }}
 
 jobs:
   build:
     name: Build plugin archive
+    if: github.repository == 'ddhq-projects/aauth' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Require a release commit from main
+        run: git merge-base --is-ancestor HEAD origin/main
       - name: Verify FAIR package identity
         env:
           FAIR_DID: ${{ vars.FAIR_DID }}
@@ -27,16 +43,16 @@ jobs:
             printf 'FAIR_DID must be a valid PLC DID matching the Plugin ID in aauth.php.\n' >&2
             exit 1
           fi
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
         with:
           php-version: '8.3'
           extensions: openssl, zip
           coverage: none
       - name: Build production ZIP
-        run: ./bin/build-release.sh "${GITHUB_REF_NAME}"
+        run: ./bin/build-release.sh "$VERSION"
       - name: Verify production ZIP
-        run: ./bin/verify-release.sh "dist/aauth-${GITHUB_REF_NAME}.zip" "${GITHUB_REF_NAME}"
-      - uses: actions/upload-artifact@v4
+        run: ./bin/verify-release.sh "dist/aauth-${VERSION}.zip" "$VERSION"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-dist
           path: |
@@ -44,21 +60,60 @@ jobs:
             dist/aauth-*.zip.sha256
           if-no-files-found: error
 
-  publish:
-    name: Publish GitHub Release
+  sign:
+    name: Sign ZIP and prepare FAIR metadata
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
+        with:
+          php-version: '8.3'
+          extensions: openssl, zip, sodium, mbstring
+          coverage: none
+      - uses: ./.github/actions/fair-tools
+      - name: Test Pulse and reference client compatibility
+        run: php bin/test-fair-release.php
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-dist
+          path: dist
+      - name: Prepare signed metadata without modifying GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAIR_DID: ${{ vars.FAIR_DID }}
+          FAIR_VERIFICATION_KEY_PRIVATE: ${{ secrets.FAIR_VERIFICATION_KEY_PRIVATE }}
+          FAIR_VERIFICATION_KEY_PUBLIC: ${{ secrets.FAIR_VERIFICATION_KEY_PUBLIC }}
+        run: python3 bin/prepare-fair-release.py "$VERSION" "$GITHUB_REPOSITORY" dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: signed-release-dist
+          path: |
+            dist/aauth-*.zip
+            dist/aauth-*.zip.sha256
+            dist/fair-metadata.json
+          if-no-files-found: error
+
+  publish:
+    name: Publish complete GitHub Release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    needs: sign
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
-      TAG: ${{ github.ref_name }}
+      FAIR_DID: ${{ vars.FAIR_DID }}
       REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
         with:
-          name: release-dist
+          php-version: '8.3'
+          coverage: none
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: signed-release-dist
           path: dist
-      - name: Publish immutable production assets
-        run: ./bin/publish-release.sh "$TAG" "$REPO" dist
+      - name: Publish immutable ZIP, checksum and metadata
+        run: ./bin/publish-release.sh "$VERSION" "$REPO" dist

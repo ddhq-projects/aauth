@@ -21,8 +21,8 @@ $fail = static function (string $message): never {
 if (! is_file($metadata) || ! is_file($zip)) {
     $fail('metadata JSON and production ZIP must exist');
 }
-if (preg_match('/^did:plc:[a-z2-7]{24}$/D', $did) !== 1 || preg_match('/^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/D', $version) !== 1) {
-    $fail('a real PLC DID and stable version are required');
+if (preg_match('/^did:plc:[a-z2-7]{24}$/D', $did) !== 1 || preg_match('/^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?$/D', $version) !== 1) {
+    $fail('a real PLC DID and release version are required');
 }
 $data = json_decode((string) file_get_contents($metadata), true);
 if (! is_array($data) || ($data['id'] ?? '') !== $did || ($data['type'] ?? '') !== 'wp-plugin' || ($data['slug'] ?? '') !== 'aauth' || ($data['filename'] ?? '') !== 'aauth/aauth.php') {

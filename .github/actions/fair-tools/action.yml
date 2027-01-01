@@ -1,0 +1,33 @@
+name: Pinned FAIR tooling
+description: Install Pulse and the reference clients used by the release compatibility checks.
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      with:
+        repository: fairpm/fair-pulse
+        ref: 1afe42cbd3df2e6c171e388cba77ec74f40f9f6e
+        path: tmp/fair-pulse
+        persist-credentials: false
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      with:
+        repository: fairpm/fair-plugin
+        ref: aef677fe72a05ac64e9ea28cd26cfe48f0c164c6 # Connect 1.5.0
+        path: tmp/fair-connect
+        persist-credentials: false
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      with:
+        repository: WordPress/WordPress
+        ref: e2d61d78ede843c2d05f44a4e15f30a57fb47d95 # WordPress 6.4, minimum supported
+        path: tmp/fair-wordpress
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /wp-admin/includes/file.php
+          /wp-includes/class-wp-error.php
+    - shell: bash
+      run: |
+        composer install --working-dir=tmp/fair-pulse --no-dev --no-interaction --prefer-dist --no-scripts --no-progress
+        printf 'FAIR_PULSE_PATH=%s/tmp/fair-pulse\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        printf 'FAIR_CONNECT_PATH=%s/tmp/fair-connect\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+        printf 'FAIR_WORDPRESS_PATH=%s/tmp/fair-wordpress\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"

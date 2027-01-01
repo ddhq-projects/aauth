@@ -6,9 +6,10 @@ updated: 2027-01-01
 
 # GitHub packages and FAIR distribution
 
-AAuth core is free. GitHub Releases hosts production ZIPs. The proposed FAIR
-Pulse/Connect distribution flow is defined in the distribution RFC; no live
-FAIR update channel has been configured. WordPress.org publication is not required. Commercial addons are a later
+AAuth core is free. GitHub Releases hosts production ZIPs. The FAIR
+Pulse/Connect distribution flow is defined in the distribution RFC. The signing
+and publication pipeline is implemented; the first public FAIR release and
+live installation/update acceptance remain separate. WordPress.org publication is not required. Commercial addons are a later
 phase and do not gate free-core distribution.
 
 ## Deployment design
@@ -28,8 +29,8 @@ only the currently prepared plugin behavior and checks.
   Actions has the matching `FAIR_DID` variable and the
   `FAIR_VERIFICATION_KEY_PRIVATE` / `FAIR_VERIFICATION_KEY_PUBLIC` secrets.
   The release workflow checks the header against the variable before building;
-  rotation keys remain local. The signing secrets are reserved for the pending
-  Pulse adapter and are not yet consumed by the release workflow.
+  rotation keys remain local. Only the metadata preparation step receives the
+  verification keys; PR checks use ephemeral test keys.
 - `bin/set-plugin-id.php <did> [plugin.php]` writes a real PLC DID issued through standard FAIR tooling
   into the plugin header. The write is idempotent; changing an existing identity
   is refused. Format validation does not prove DID ownership. DID assignment is
@@ -59,12 +60,32 @@ only the currently prepared plugin behavior and checks.
 ## Publisher contract and checks
 
 See [release-pipeline.md](release-pipeline.md) for immutable ZIP publication.
+`bin/prepare-fair-release.py <version> ddhq-projects/aauth <dist>` validates the
+production ZIP, reads previous snapshots from GitHub and resolves the DID from
+PLC Directory. It invokes `bin/generate-fair-release.php` with pinned Pulse
+services; it never creates, edits or uploads a GitHub release.
+
+Metadata comes from `aauth/aauth.php` in the ZIP. The adapter fixes Pulse's
+WordPress requirement fallback, uses the release commit timestamp, includes a
+security information URL and adds artifact language `en` for Connect. All bundled
+translations remain in the single ZIP. Stable release records are preserved as
+JSON values, including object/array types; replay reuses the saved canonical
+snapshot bytes. Changed bytes require a new version. Historical ZIP-only
+releases predating the FAIR channel are not retroactively modified.
+
+The signing key pair must match and its public key must be authorized by the
+resolved DID document at the expected GitHub metadata endpoint. Pulse signs the
+exact ZIP. Sodium verifies the result using WordPress's signature format before
+the workflow can publish it. Compatibility checks execute the actual Connect
+1.5.0 download hook and WordPress 6.4 verifier with an offline WordPress host stub;
+they do not simulate a full WordPress installation or external provider login.
+
 Git Updater chooses a release asset by slug prefix in the inspected version:
 `aauth-<version>.zip` must precede `.zip.sha256` in release assets. The publisher
 uploads them sequentially. Do not introduce other matching assets ahead of ZIP.
 
 `bin/verify-fair-release.php <metadata.json> <did> <version> <zip>` checks the FAIR metadata's
-package identity, stable version, single GitHub release artifact, local checksum
+package identity, release version, single GitHub release artifact, local checksum
 and presence of a signature. It rejects Source code ZIP URLs. This is a contract
 check, not signature verification; FAIR Connect must verify the signature during
 the actual installation/update. Inspect GitHub API asset URLs with an octet-stream
@@ -72,9 +93,9 @@ request and compare bytes with the local production ZIP when verifying the host.
 
 ## Current limitations
 
-The official DID and repository Actions credentials are configured; the Pulse
-signing adapter and metadata publishing workflow remain unimplemented. Pulse/Connect compatibility,
-discovery in an aggregator, first installation, update after manual installation,
+The official DID, Actions credentials, Pulse adapter and three-asset publisher
+are implemented. Offline signature/metadata compatibility is covered; public
+release delivery, discovery in an aggregator, first installation, update after manual installation,
 auto-update cron and continuity during outages have not yet been demonstrated.
 Source inspection does not substitute for those checks.
 

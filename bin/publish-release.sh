@@ -12,7 +12,9 @@ release_is_valid_version "$VERSION" || release_die "invalid release version: $VE
 DIST="${3:-dist}"
 ZIP="aauth-$VERSION.zip"
 SHA="$ZIP.sha256"
-[ -f "$DIST/$ZIP" ] && [ -f "$DIST/$SHA" ] || release_die "production ZIP and checksum are required"
+METADATA="fair-metadata.json"
+[ -f "$DIST/$ZIP" ] && [ -f "$DIST/$SHA" ] && [ -s "$DIST/$METADATA" ] || release_die "production ZIP, checksum and FAIR metadata are required"
+php "$BIN_DIR/verify-fair-release.php" "$DIST/$METADATA" "${FAIR_DID:-}" "$VERSION" "$DIST/$ZIP"
 expected="$(release_sha256_file "$DIST/$ZIP")  $ZIP"
 [ "$(cat "$DIST/$SHA")" = "$expected" ] || release_die "invalid checksum companion"
 TEMP="$(mktemp -d "${TMPDIR:-/tmp}/aauth-publish.XXXXXX")"
@@ -27,7 +29,7 @@ if [ -n "$existing" ]; then
   read -r id draft <<< "$existing"
   assets="$(gh api --paginate "repos/$REPO/releases/$id/assets?per_page=100" --jq '.[].name')"
   # Compare ALL existing assets before making ANY mutations.
-  for asset in "$ZIP" "$SHA"; do
+  for asset in "$ZIP" "$SHA" "$METADATA"; do
     if printf '%s\n' "$assets" | grep -Fxq "$asset"; then
       gh release download "$VERSION" --repo "$REPO" --pattern "$asset" --dir "$TEMP"
       cmp -s "$DIST/$asset" "$TEMP/$asset" || release_die "immutable asset differs: $asset; release a new version"
@@ -49,13 +51,14 @@ Verify with \`sha256sum -c $SHA\` (macOS: \`shasum -a 256 -c $SHA\`).
 In WordPress open Plugins → Add New → Upload Plugin, upload \`$ZIP\` and activate AAuth.
 For a manual update, upload the next production ZIP and choose to replace the installed plugin.
 
-Automatic updates require FAIR Connect and the official AAuth Plugin ID published by its Beacon.
+FAIR Connect can use the official AAuth Plugin ID: \`${FAIR_DID}\`.
+The signed FAIR metadata is published as \`$METADATA\`; installation/update acceptance is tracked separately.
 See the [installation guide](https://github.com/$REPO/blob/$VERSION/docs/specs/distribution.md)
 and [FAIR Connect documentation](https://github.com/fairpm/fair-plugin#readme) before enabling it.
 EOF
   gh release create "$VERSION" --repo "$REPO" --draft --verify-tag \
     --title "AAuth $VERSION" --notes-file "$TEMP/notes.md"
-  missing=("$DIST/$ZIP" "$DIST/$SHA")
+  missing=("$DIST/$ZIP" "$DIST/$SHA" "$DIST/$METADATA")
 fi
 
 if [ "${#missing[@]}" -gt 0 ]; then
@@ -64,6 +67,12 @@ if [ "${#missing[@]}" -gt 0 ]; then
     gh release upload "$VERSION" "$asset" --repo "$REPO"
   done
 fi
+# Verify the bytes GitHub serves while the release is still a draft.
+mkdir "$TEMP/final"
+for asset in "$ZIP" "$SHA" "$METADATA"; do
+  gh release download "$VERSION" --repo "$REPO" --pattern "$asset" --dir "$TEMP/final"
+  cmp -s "$DIST/$asset" "$TEMP/final/$asset" || release_die "uploaded asset differs: $asset"
+done
 if [[ "$VERSION" == *-* ]]; then
   gh release edit "$VERSION" --repo "$REPO" --draft=false --prerelease --latest=false
 else
