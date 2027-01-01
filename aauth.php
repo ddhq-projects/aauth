@@ -58,6 +58,17 @@ spl_autoload_register(
     }
 );
 
+/**
+ * Return the shared plugin instance and its typed service API.
+ *
+ * Prefer calling on init or plugins_loaded after priority 10; an earlier call
+ * boots the plugin immediately through Plugin::instance().
+ */
+function aauth(): \AAuth\Plugin
+{
+    return \AAuth\Plugin::instance();
+}
+
 register_activation_hook(AAUTH_FILE, [AAuth\Plugin::class, 'activate']);
 register_deactivation_hook(AAUTH_FILE, [AAuth\Plugin::class, 'deactivate']);
 

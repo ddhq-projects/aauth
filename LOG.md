@@ -10,6 +10,7 @@ Changelog by day. Format and rules are in the [aauth-meta AGENTS.md](../../AGENT
 - Connected pinned Pulse signing to the verified production ZIP, deterministic FAIR metadata with preserved stable history, DID/key/endpoint checks and immutable three-asset publication. Added read-only Actions verification and offline tests against the actual Connect 1.5.0 download hook and WordPress 6.4 signature verifier; live installation/update acceptance remains separate.
 - Prepared 0.3.4 after 0.3.3 was published as an empty public release. The publisher preserves that version; preparation now reports the specific recovery (a new tag owned by Actions) before the generic version-order check. Added coverage for both rejection and the first complete FAIR release after an empty predecessor.
 - Published the first complete FAIR release, 0.3.4, through the tag-triggered Actions workflow. Its production ZIP, checksum and signed metadata are public, and the permanent latest-metadata URL resolves successfully. Live WordPress installation/update acceptance remains pending.
+- Added the global `aauth()` entry point for the shared core instance and documented typed service access and the existing early-boot behavior.
 
 ## 2026-12-30
 

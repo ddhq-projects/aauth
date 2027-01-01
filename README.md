@@ -12,6 +12,35 @@ Social providers extend `AAuth\Social\CoreApi`, provider registry and schema hoo
 
 Magic Link is opt-in. Its generic store and CLI remain core; HTTP token verification is supplied by the server addon. See [magic-link spec](docs/specs/magic-link.md).
 
+## PHP entry point
+
+The global `aauth(): AAuth\Plugin` function returns the shared core plugin
+instance, the same object as `AAuth\Plugin::instance()`. Services are accessed
+through typed methods; repeated calls return the same service objects:
+
+```php
+add_action('init', static function (): void {
+    if (! function_exists('aauth')) {
+        return;
+    }
+
+    $enabled = aauth()->config()->get('AAUTH_MAGIC_LINK_ENABLED');
+    $providers = aauth()->providers()->publicList();
+});
+```
+
+Available accessors are `config()`, `audit()`, `magicLinks()`, `completion()`,
+`identities()`, `flows()` and `providers()`. They expose the existing core
+services; JWT services belong to the separate auth-server addon. Provider
+addons continue to use `AAuth\Social\CoreApi` and the registration hooks
+described in the [social-login spec](docs/specs/social-login.md).
+
+Call the helper on `init` or on `plugins_loaded` after priority 10, once core
+has booted. The helper is defined when `aauth.php` is loaded. Calling it before
+the scheduled boot initializes core immediately, including hook registration,
+settings migration and database upgrade checks. Integrations that can run
+without AAuth should check `function_exists('aauth')` inside their callback.
+
 ## Configuration and settings
 
 Priority: wp-config constant → environment/.env → `aauth_settings` → schema default. Core registers only its own settings. Addons register schema keys and extend form groups through `aauth/settings/groups`; saving a form preserves other groups. Settings → AAuth owns core modes, connections and Magic Link; server settings and key rotation belong to the addon.
