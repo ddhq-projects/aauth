@@ -66,6 +66,31 @@ only the currently prepared plugin behavior and checks.
 
 ## Publisher contract and checks
 
+### Install card content
+
+The production ZIP includes the standard `readme.txt`. The metadata adapter
+copies that exact file alongside the packaged header into Pulse's temporary
+workspace. Pulse parses description, installation, FAQ and changelog into HTML
+`sections`, and readme tags into `keywords`. Documentation, support and security
+links live in these sections. Author name and URL come from `aauth.php`.
+Older ZIPs without a readme retain the existing header-only generation path.
+
+Future artwork can be supplied through release `artifacts.icon` / `artifacts.banner`
+entries with real public image URLs, MIME types and dimensions. Connect's install
+modal supports banners at 772×250 and 1544×500. No placeholder artwork or
+unverified screenshots are advertised by this package.
+
+The Domain Alias notice is independent of these fields. Connect 1.5.0 expects
+one `fair://<domain>` alias in the DID document's `alsoKnownAs` and a matching
+`_fairpm.<domain>` TXT record containing `did=<package DID>`. Configuring it
+requires control of that domain's DNS and a signed DID update using the local
+rotation key. No domain/DNS change is performed by the release workflow.
+
+New card content ships with the next release. Published metadata snapshots are
+preserved on replay rather than retroactively rewritten.
+
+### Signed release preparation
+
 See [release-pipeline.md](release-pipeline.md) for immutable ZIP publication.
 `bin/prepare-fair-release.py <version> ddhq-projects/aauth <dist>` validates the
 production ZIP, reads previous snapshots from GitHub and resolves the DID from

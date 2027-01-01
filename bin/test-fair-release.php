@@ -76,11 +76,14 @@ $env = array_merge(getenv(), [
     'FAIR_VERIFICATION_KEY_PUBLIC' => $key->encode_public(), 'SOURCE_DATE_EPOCH' => '1798788350',
 ]);
 
-function fixtureZip(string $root, string $version, string $did): string
+function fixtureZip(string $root, string $version, string $did, bool $withReadme = true): string
 {
     $path = "$root/aauth-$version.zip";
     $zip = new ZipArchive();
     $zip->open($path, ZipArchive::CREATE | ZipArchive::OVERWRITE);
+    if ($withReadme) {
+        $zip->addFromString('aauth/readme.txt', file_get_contents(__DIR__ . '/../readme.txt'));
+    }
     $zip->addFromString('aauth/aauth.php', "<?php\n/**\n * Plugin Name: AAuth\n * Plugin ID: $did\n * Version: $version\n * Requires PHP: 8.2\n * Requires at least: 6.4\n * Author: AAuth contributors\n * License: GPL-2.0-or-later\n */\ndefine('AAUTH_VERSION', '$version');\n");
     $zip->close();
     return $path;
@@ -118,6 +121,18 @@ $data = json_decode($first);
 check($data->releases[0]->requires->{'env:wp'} === '>=6.4' && $data->releases[0]->requires->{'env:php'} === '>=8.2', 'requirements come from the packaged header');
 $parsed = FAIR\Packages\MetadataDocument::from_data($data);
 check(!is_wp_error($parsed), 'Connect accepts generated metadata');
+foreach (['description', 'installation', 'faq', 'changelog'] as $section) {
+    check(is_string($data->sections->{$section} ?? null) && strlen($data->sections->{$section}) > 80,
+        'Connect receives a non-empty readme section: ' . $section);
+}
+check(str_contains($data->sections->installation, 'did:plc:za2truzcfsikfjstwighghky')
+    && str_contains($data->sections->faq, 'github.com/ddhq-projects/aauth/issues'),
+    'install card contains the package ID and support links');
+check(in_array('social login', $data->keywords ?? [], true), 'readme tags populate FAIR keywords');
+$legacyZip = fixtureZip($root, '0.3.2', $did, false);
+generate('0.3.2', $legacyZip, $root . '/legacy.json');
+check(!isset(json_decode(file_get_contents($root . '/legacy.json'))->sections->installation),
+    'historical ZIPs without a readme retain the header-only generation path');
 
 function clientVerify(string $zip, stdClass $metadata, array $document, string $case): bool
 {

@@ -63,14 +63,14 @@ fi
 
 PLUGIN="$ARCHIVE_ROOT"
 
-for required in aauth.php vendor/autoload.php src assets languages; do
+for required in aauth.php readme.txt vendor/autoload.php src assets languages; do
   [ -e "$PLUGIN/$required" ] || release_die "missing required path in archive: aauth/$required"
 done
 
 release_require_version "$PLUGIN/aauth.php" "$EXPECTED_VERSION"
 
 # Top-level contents must stay within the runtime allowlist.
-ALLOWED_TOP_LEVEL=" aauth.php src assets languages vendor "
+ALLOWED_TOP_LEVEL=" aauth.php readme.txt src assets languages vendor "
 while IFS= read -r entry; do
   [ -n "$entry" ] || continue
   name="$(basename "$entry")"

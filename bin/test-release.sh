@@ -147,6 +147,11 @@ sed "s/$VERSION/9.9.9/g" "$TMP/neg-version/aauth/aauth.php" > "$TMP/neg-version/
 mv "$TMP/neg-version/aauth/aauth.php.tmp" "$TMP/neg-version/aauth/aauth.php"
 expect_verify_fail "wrong plugin version" "$(repack wrong-version "$TMP/neg-version")"
 
+# Missing packaged card metadata.
+extract_archive "$TMP/neg-readme"
+rm -f "$TMP/neg-readme/aauth/readme.txt"
+expect_verify_fail "missing packaged readme.txt" "$(repack missing-readme "$TMP/neg-readme")"
+
 # Missing vendor/autoload.php.
 extract_archive "$TMP/neg-autoload"
 rm -f "$TMP/neg-autoload/aauth/vendor/autoload.php"

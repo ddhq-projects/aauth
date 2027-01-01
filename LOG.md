@@ -14,6 +14,8 @@ Changelog by day. Format and rules are in the [aauth-meta AGENTS.md](../../AGENT
 - Updated plugin metadata (author and header order) and bumped the version to 0.3.6.
 - Release pipeline now completes a manually published release by adding missing assets (existing assets remain byte-identical), allows initial FAIR metadata on a published release, and skips empty public releases in FAIR history while still rejecting asset-bearing releases without metadata.
 
+- Documented WP-CLI/release ZIP, FAIR DID and Git Updater installation. Bundled a standard readme.txt and fed it from the verified ZIP into Pulse metadata to populate the install card with description, installation, FAQ, changelog and support links. Domain alias verification remains a separate DID/DNS operation.
+
 ## 2026-12-30
 
 - Recorded the GitHub-only free-package direction using FAIR Pulse metadata; Beacon is optional. Pulse source-archive fallback and metadata overwrite require adaptation before enabling CI or claiming live FAIR updates. Paid regional storefronts remain a later phase.

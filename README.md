@@ -93,24 +93,87 @@ User-facing strings use the `aauth` text domain with English source strings and
 bundled `ru_RU` / `zh_CN` catalogs in `languages/`. See
 [i18n spec](docs/specs/i18n.md) for the workflow and exceptions.
 
-## Installation and FAIR updates
+## Installation
 
-Download the production `aauth-<version>.zip` and checksum from
-[GitHub Releases](https://github.com/ddhq-projects/aauth/releases).
-The Source code ZIP is not an installable build. Upload the production ZIP in
-WordPress → Plugins → Add New → Upload Plugin. For manual updates, upload the next
-ZIP and replace the installed plugin; preserve the `aauth/aauth.php` basename.
+Requires WordPress 6.4+ and PHP 8.2+. Production release ZIPs include Composer
+runtime dependencies and bundled translations. Choose one update manager for
+AAuth: FAIR Connect or Git Updater.
 
-The official Plugin ID is `did:plc:za2truzcfsikfjstwighghky`. The Release workflow
-signs the production ZIP with pinned FAIR Pulse and publishes ZIP, checksum and
-`fair-metadata.json` together. A manual Actions run verifies a version and saves
-the signed files as an artifact without publishing a release. The first complete
-public FAIR release is [0.3.4](https://github.com/ddhq-projects/aauth/releases/tag/0.3.4);
-end-to-end installation/update acceptance remains separate.
-See [distribution](docs/specs/distribution.md) and the
-[distribution RFC](../../docs/rfc/261230-promo/rfc.md) for the bootstrap and
-end-to-end verification. Review [FAIR Connect's features and privacy information](https://github.com/fairpm/fair-plugin#readme)
-before enabling it: it also changes other WordPress services.
+### 1. WP-CLI and a GitHub Releases ZIP
+
+Run from the WordPress root (or pass `--path=/path/to/wordpress`). Select a
+published version from [GitHub Releases](https://github.com/ddhq-projects/aauth/releases):
+
+```sh
+AAUTH_RELEASE_VERSION=0.3.6
+curl -fL -O "https://github.com/ddhq-projects/aauth/releases/download/${AAUTH_RELEASE_VERSION}/aauth-${AAUTH_RELEASE_VERSION}.zip"
+curl -fL -O "https://github.com/ddhq-projects/aauth/releases/download/${AAUTH_RELEASE_VERSION}/aauth-${AAUTH_RELEASE_VERSION}.zip.sha256"
+sha256sum -c "aauth-${AAUTH_RELEASE_VERSION}.zip.sha256"
+wp plugin install "./aauth-${AAUTH_RELEASE_VERSION}.zip" --activate
+```
+
+On macOS use `shasum -a 256 -c` for the checksum check. For Multisite, use
+`--activate-network` when network activation is intended. Use the production
+`aauth-<version>.zip` asset; the GitHub Source code ZIP lacks installed dependencies.
+
+For a manual update, back up the site, verify the next production ZIP and use
+`wp plugin install ./aauth-<version>.zip --force`. Check the installed plugin's
+actual directory first: FAIR Connect can rename it to `aauth-8d929e`, including
+when a ZIP is uploaded. Reusing the ZIP route for an existing FAIR installation
+needs a separate migration check to avoid a second copy. A ZIP installation by
+itself does not configure automatic GitHub updates. See the
+[WP-CLI command reference](https://developer.wordpress.org/cli/commands/plugin/install/).
+
+### 2. FAIR Connect and the package ID
+
+1. Install and activate [FAIR Connect](https://github.com/fairpm/fair-plugin/releases).
+2. Open **Plugins → Add New → Direct Install**. In Multisite, use Network Admin.
+3. Paste the official package ID and click **View Details**:
+
+   ```text
+   did:plc:za2truzcfsikfjstwighghky
+   ```
+
+4. Check the package details, install, then activate it for the intended site or network.
+
+Connect resolves the DID to signed metadata and the production ZIP on GitHub.
+Connect 1.5.0 installs this DID into `aauth-8d929e/`; the suffix is expected and
+stable for this ID. Preserve the actual installed basename during updates.
+Configure automatic updates explicitly in WordPress if desired.
+
+Review [Connect's features and privacy information](https://github.com/fairpm/fair-plugin#readme):
+it also changes other WordPress services. Metadata includes PHP/WordPress
+requirements, author information and the packaged readme sections. A validated
+domain alias additionally requires a DID alias and matching DNS record; it is
+independent of the author URL.
+
+### 3. Git Updater
+
+1. Install and activate [Git Updater](https://git-updater.com/knowledge-base/installation/).
+2. Open **Settings → Git Updater → Install Plugin** (Network Admin settings on
+   Multisite). Select GitHub as the repository host.
+3. Enter the full production release asset URL, for example:
+
+   ```text
+   https://github.com/ddhq-projects/aauth/releases/download/0.3.6/aauth-0.3.6.zip
+   ```
+
+4. Set branch `main` if the form requests a branch, install and activate AAuth.
+5. Confirm AAuth is listed for `https://github.com/ddhq-projects/aauth` in Git
+   Updater settings. Refresh its cache and check WordPress Updates for the next release.
+
+Use the release asset URL for the first installation: the bare repository URL
+can select a source ZIP without `vendor/`. AAuth ships `GitHub Plugin URI`,
+`Primary Branch: main` and `Release Asset: true`, which configure later updates
+from built release assets. Public repository access does not normally need a
+token; consult the settings documentation if GitHub rate limits require one.
+See [remote installation](https://git-updater.com/knowledge-base/remote-installation/)
+and [release asset settings](https://git-updater.com/knowledge-base/settings/).
+
+After installation, open **Settings → AAuth**, configure a provider and test
+sign-in. Installation/update checks do not prove a successful external-provider
+login. The release channel and remaining acceptance checks are described in
+[distribution](docs/specs/distribution.md).
 
 ## Addons
 

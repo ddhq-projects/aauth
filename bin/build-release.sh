@@ -59,13 +59,13 @@ rm -rf "$STAGING_ROOT"
 mkdir -p "$STAGING" "$DIST"
 
 # Runtime allowlist. New runtime paths must be added here explicitly.
-for item in aauth.php src assets languages; do
+for item in aauth.php readme.txt src assets languages; do
   if [ -e "$ROOT/$item" ]; then
     cp -R "$ROOT/$item" "$STAGING/$item"
   fi
 done
 
-for required in aauth.php src assets languages; do
+for required in aauth.php readme.txt src assets languages; do
   [ -e "$STAGING/$required" ] || release_die "required runtime path missing: $required"
 done
 

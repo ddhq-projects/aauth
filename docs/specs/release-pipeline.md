@@ -32,7 +32,7 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   full core PHPUnit/lint checks remain PR-only.
 - **Production build.** `bin/build-release.sh [expected-version]` is the only
   build path for local use and CI. It refuses a dirty Git working tree, checks
-  the plugin version, copies only the plugin runtime allowlist (`aauth.php`,
+  the plugin version, copies only the plugin runtime/metadata allowlist (`aauth.php`, `readme.txt`,
   `src/`, `assets/`, `languages/`) into `tmp/release/aauth`, installs
   production dependencies from `composer.lock` with `composer install --no-dev
   --prefer-dist --no-interaction --no-progress --optimize-autoloader`, removes

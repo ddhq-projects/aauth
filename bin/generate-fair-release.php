@@ -68,6 +68,7 @@ try {
     $archive = new ZipArchive();
     fairRequire($archive->open($zipFile) === true, 'Cannot open production ZIP.');
     $header = $archive->getFromName('aauth/aauth.php');
+    $readme = $archive->getFromName('aauth/readme.txt');
     $archive->close();
     fairRequire(is_string($header), 'Production ZIP has no aauth/aauth.php.');
     // Parse only the packaged header; do not execute the plugin or extract arbitrary paths.
@@ -85,11 +86,15 @@ try {
     fairRequire(mkdir($temp . '/aauth', 0700, true), 'Cannot create metadata workspace.');
     try {
         file_put_contents($temp . '/aauth/aauth.php', $header);
+        if (is_string($readme)) {
+            file_put_contents($temp . '/aauth/readme.txt', $readme);
+        }
         $signed = (new ArtifactSigningService())->sign($private, $zipFile);
         $metadata = (new MetadataGenerationService())->generate(
             $did, $version, $signed->checksum, $signed->signature, $zipFile, $repo, $temp . '/aauth'
         );
     } finally {
+        @unlink($temp . '/aauth/readme.txt');
         @unlink($temp . '/aauth/aauth.php');
         @rmdir($temp . '/aauth');
         @rmdir($temp);
