@@ -36,7 +36,9 @@ only the currently prepared plugin behavior and checks.
   is refused. Format validation does not prove DID ownership. DID assignment is
   committed before building/tagging, never patched into a published ZIP. No fake
   `Plugin ID` is shipped before the publisher issues it.
-- The next package version is `0.3.3`. It is prepared locally, not yet published.
+- The next package version is `0.3.4`. Version `0.3.3` was published as an empty
+  public GitHub Release and is left unchanged; the first complete FAIR release
+  uses a fresh tag whose draft and assets are managed entirely by Actions.
   A package without a DID remains manually installable/updateable from its
   production ZIP. Automatic FAIR updates require a real publisher and DID.
 - Settings → AAuth → Overview explains manual installation, FAIR updates and

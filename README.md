@@ -38,7 +38,12 @@ Releases are triggered by pushing a `X.Y.Z` (or `X.Y.Z-prerelease`) tag.
 
 1. Set `Version:` and `AAUTH_VERSION` in `aauth.php` to the release version and commit the change.
 2. Create and push the tag: `git tag X.Y.Z && git push origin X.Y.Z`.
-3. `.github/workflows/release.yml` builds the plugin archive with `bin/build-release.sh` (plugin files plus Composer production `vendor/`, no extra docs/tests) and creates or updates the GitHub Release with the ZIP and `.sha256`. Re-running the pipeline for the same tag replaces only those two assets and keeps the existing release. Code quality checks run separately on pull requests.
+3. Actions builds and verifies the production ZIP, signs it with Pulse, then creates a draft and uploads ZIP, `.sha256` and `fair-metadata.json`. It verifies the uploaded bytes before publishing the complete release. Identical retries are a no-op; published assets are immutable. Code quality checks run separately on pull requests.
+
+Start the release by pushing its tag; Actions owns creation and publication of
+the GitHub Release. If a public release already exists without the full FAIR
+asset set, bump the version and push a fresh tag. An existing compatible draft
+can resume; an incomplete public version remains unchanged.
 
 Local build and verification from a clean Git checkout:
 

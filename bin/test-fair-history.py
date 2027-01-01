@@ -74,8 +74,17 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(self.previous, {'snapshot': '0.3.3'})
 
     def test_public_release_without_metadata_requires_a_new_version(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r'Release 0\.3\.4 is already public without FAIR metadata.*Push a new version tag'):
             self.prepare([release('0.3.4')])
+
+    def test_empty_public_current_release_reports_the_specific_recovery(self):
+        with self.assertRaisesRegex(ValueError, r'Release 0\.3\.3 is already public without FAIR metadata'):
+            self.prepare([release('0.3.2'), release('0.3.3')], '0.3.3')
+
+    def test_first_complete_fair_release_can_follow_an_empty_public_version(self):
+        self.prepare([release('0.3.2'), release('0.3.3')], '0.3.4')
+        self.assertIsNone(self.previous)
+        self.assertIsNone(self.replay)
 
     def test_new_release_cannot_regress_the_stable_version(self):
         with self.assertRaises(ValueError):

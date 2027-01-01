@@ -46,10 +46,11 @@ def prepare(version, repo, dist):
     replay_available = current is not None and has_metadata(current)
     target = tuple(map(int, version.split('-', 1)[0].split('.')))
     stable = [r for r in releases if not r['draft'] and not r['prerelease'] and stable_version(r['tag_name'])]
+    if current and not current['draft'] and not replay_available:
+        raise ValueError(f'Release {version} is already public without FAIR metadata. '
+                         'Push a new version tag; Actions must create and publish its own draft.')
     if not replay_available and any(stable_version(r['tag_name']) >= target for r in stable):
         raise ValueError('A new release must follow the published stable versions.')
-    if current and not current['draft'] and not replay_available:
-        raise ValueError('Published release has no FAIR snapshot; use a new version.')
     predecessors = [r for r in stable if stable_version(r['tag_name']) < target and has_metadata(r)]
     previous = max(predecessors, key=lambda r: stable_version(r['tag_name'])) if predecessors else None
     # Once a FAIR channel exists, do not silently skip a newer incomplete stable release.

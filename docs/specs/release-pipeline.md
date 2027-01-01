@@ -68,6 +68,8 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   `--clobber`, asset deletion or changes to published notes occur. Stable
   versions become latest; prereleases are marked prerelease and not latest.
   All three files are downloaded and compared again before a draft is made public.
+  A public release without FAIR metadata, even one with no assets, is rejected
+  with instructions to push a new version tag and let Actions own the draft.
 - **Build sources.** Composer source fallback can differ from a dist export;
   a non-dist dependency installation stops the build and asks for a retry.
   VCS metadata is also explicitly pruned. This keeps production archives

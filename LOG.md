@@ -8,6 +8,7 @@ Changelog by day. Format and rules are in the [aauth-meta AGENTS.md](../../AGENT
 - Removed the pinned version from the core README and moved addon descriptions into a separate Addons section with links to the published addon repositories.
 - Assigned the official AAuth PLC DID in the plugin header and configured its GitHub Actions variable and verification-key secrets. Release builds now reject a missing or mismatched DID; signing and FAIR metadata publication remain pending.
 - Connected pinned Pulse signing to the verified production ZIP, deterministic FAIR metadata with preserved stable history, DID/key/endpoint checks and immutable three-asset publication. Added read-only Actions verification and offline tests against the actual Connect 1.5.0 download hook and WordPress 6.4 signature verifier; live installation/update acceptance remains separate.
+- Prepared 0.3.4 after 0.3.3 was published as an empty public release. The publisher preserves that version; preparation now reports the specific recovery (a new tag owned by Actions) before the generic version-order check. Added coverage for both rejection and the first complete FAIR release after an empty predecessor.
 
 ## 2026-12-30
 
