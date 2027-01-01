@@ -17,9 +17,9 @@ prepare_fair = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prepare_fair)
 
 
-def release(version, metadata=False, draft=False, prerelease=False):
-    return {'tag_name': version, 'draft': draft, 'prerelease': prerelease,
-            'assets': [{'name': 'fair-metadata.json'}] if metadata else []}
+def release(version, metadata=False, draft=False, prerelease=False, assets=()):
+    names = ([{'name': 'fair-metadata.json'}] if metadata else []) + [{'name': name} for name in assets]
+    return {'tag_name': version, 'draft': draft, 'prerelease': prerelease, 'assets': names}
 
 
 class HistoryTest(unittest.TestCase):
@@ -73,13 +73,15 @@ class HistoryTest(unittest.TestCase):
         self.prepare([release('0.3.3', True)], '0.3.4-beta.1')
         self.assertEqual(self.previous, {'snapshot': '0.3.3'})
 
-    def test_public_release_without_metadata_requires_a_new_version(self):
-        with self.assertRaisesRegex(ValueError, r'Release 0\.3\.4 is already public without FAIR metadata.*Push a new version tag'):
-            self.prepare([release('0.3.4')])
+    def test_manually_published_current_release_is_completed_from_history(self):
+        self.prepare([release('0.3.3', True), release('0.3.4')], '0.3.4')
+        self.assertEqual(self.previous, {'snapshot': '0.3.3'})
+        self.assertIsNone(self.replay)
 
-    def test_empty_public_current_release_reports_the_specific_recovery(self):
-        with self.assertRaisesRegex(ValueError, r'Release 0\.3\.3 is already public without FAIR metadata'):
-            self.prepare([release('0.3.2'), release('0.3.3')], '0.3.3')
+    def test_manual_release_follows_an_empty_public_version(self):
+        self.prepare([release('0.3.4', True), release('0.3.5'), release('0.3.6')], '0.3.6')
+        self.assertEqual(self.previous, {'snapshot': '0.3.4'})
+        self.assertIsNone(self.replay)
 
     def test_first_complete_fair_release_can_follow_an_empty_public_version(self):
         self.prepare([release('0.3.2'), release('0.3.3')], '0.3.4')
@@ -92,7 +94,7 @@ class HistoryTest(unittest.TestCase):
 
     def test_missing_snapshot_in_an_existing_fair_channel_is_rejected(self):
         with self.assertRaises(ValueError):
-            self.prepare([release('0.3.3', True), release('0.3.4')], '0.3.5')
+            self.prepare([release('0.3.3', True), release('0.3.4', assets=('aauth-0.3.4.zip',))], '0.3.5')
 
     def test_api_failure_is_not_an_empty_release_history(self):
         with self.assertRaises(subprocess.CalledProcessError):

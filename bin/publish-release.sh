@@ -37,8 +37,7 @@ if [ -n "$existing" ]; then
       missing+=("$DIST/$asset")
     fi
   done
-  if [ "$draft" != true ]; then
-    [ "${#missing[@]}" -eq 0 ] || release_die "published release is incomplete; release a new version"
+  if [ "$draft" != true ] && [ "${#missing[@]}" -eq 0 ]; then
     printf 'Release %s already published with identical assets; unchanged.\n' "$VERSION"
     exit 0
   fi

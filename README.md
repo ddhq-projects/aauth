@@ -66,13 +66,8 @@ For catalogue work, `bin/i18n.sh core` extracts core-only strings into `tmp/aaut
 Releases are triggered by pushing a `X.Y.Z` (or `X.Y.Z-prerelease`) tag.
 
 1. Set `Version:` and `AAUTH_VERSION` in `aauth.php` to the release version and commit the change.
-2. Create and push the tag: `git tag X.Y.Z && git push origin X.Y.Z`.
-3. Actions builds and verifies the production ZIP, signs it with Pulse, then creates a draft and uploads ZIP, `.sha256` and `fair-metadata.json`. It verifies the uploaded bytes before publishing the complete release. Identical retries are a no-op; published assets are immutable. Code quality checks run separately on pull requests.
-
-Start the release by pushing its tag; Actions owns creation and publication of
-the GitHub Release. If a public release already exists without the full FAIR
-asset set, bump the version and push a fresh tag. An existing compatible draft
-can resume; an incomplete public version remains unchanged.
+2. Create and publish the GitHub Release for the `X.Y.Z` (or `X.Y.Z-prerelease`) tag; the tag must point to a commit on `main`.
+3. Publishing the release pushes its tag, which triggers Actions: it builds and verifies the production ZIP, signs it with Pulse, then uploads the missing ZIP, `.sha256` and `fair-metadata.json` into that release. It verifies the uploaded bytes and marks stable versions latest. Existing assets are compared byte for byte and never overwritten; identical retries are a no-op. A release published manually before the build (including an empty public release) is completed this way. Code quality checks run separately on pull requests.
 
 Local build and verification from a clean Git checkout:
 

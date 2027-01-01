@@ -49,7 +49,11 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
   Clean-WordPress and FAIR integration remain separate acceptance checks.
 - **Signing and metadata.** `bin/prepare-fair-release.py` validates the archive,
   downloads the most recent preceding stable FAIR snapshot and any canonical
-  snapshot for the current version, and resolves the real DID. The PHP adapter
+  snapshot for the current version, and resolves the real DID. A published
+  release without metadata is the expected manual-release target and gets its
+  initial metadata; an empty intermediate stable release with no assets does
+  not block history, while an intermediate release carrying assets without
+  metadata is rejected as a skipped package. The PHP adapter
   uses Pulse commit `1afe42cbd3df2e6c171e388cba77ec74f40f9f6e` and its lockfile.
   It checks the key pair, DID verification method and endpoint, signs the exact
   ZIP, verifies the signature with Sodium, and normalizes metadata from the
@@ -59,17 +63,19 @@ rfc: ../../../../docs/rfc/archive/2612/261230-aauth-release-pipeline.md
 - **Publishing and immutability.** `bin/publish-release.sh <version>
   <owner/repository> [dist]` requires the local ZIP/checksum/metadata set and
   validates its metadata contract using `FAIR_DID`. It fails on
-  GitHub API errors instead of treating them as an absent release. A new draft
-  is created only when necessary; ZIP uploads before SHA and metadata, sequentially, for Git
-  Updater's slug-prefix selection. Existing assets are downloaded and compared
-  byte for byte before any mutation. Identical published assets are a no-op.
-  A mismatch, including in a draft, stops publication. Missing draft assets can
-  resume, while an incomplete public release requires a new version. No
-  `--clobber`, asset deletion or changes to published notes occur. Stable
-  versions become latest; prereleases are marked prerelease and not latest.
-  All three files are downloaded and compared again before a draft is made public.
-  A public release without FAIR metadata, even one with no assets, is rejected
-  with instructions to push a new version tag and let Actions own the draft.
+  GitHub API errors instead of treating them as an absent release. Missing
+  assets are added to the existing release, whether draft or already published,
+  so a release created manually before the build is completed by Actions; a
+  draft is created only when no release exists yet. ZIP uploads before SHA and
+  metadata, sequentially, for Git Updater's slug-prefix selection. Existing
+  assets are downloaded and compared byte for byte before any mutation.
+  Identical published assets are a no-op. A mismatch, including in a draft,
+  stops publication. No `--clobber`, asset deletion or changes to published
+  notes occur. Stable versions become latest; prereleases are marked prerelease
+  and not latest. All three files are downloaded and compared again before a
+  draft is made public. An empty public release without FAIR metadata is a
+  normal manual-release starting point; a public release that already carries
+  package assets is also completed by adding only the missing assets.
 - **Build sources.** Composer source fallback can differ from a dist export;
   a non-dist dependency installation stops the build and asks for a retry.
   VCS metadata is also explicitly pruned. This keeps production archives

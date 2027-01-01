@@ -38,10 +38,14 @@ only the currently prepared plugin behavior and checks.
   `Plugin ID` is shipped before the publisher issues it.
 - The first complete public FAIR package is `0.3.4`, published by Actions with
   ZIP, checksum and signed metadata. Version `0.3.3` was published as an empty
-  public GitHub Release and is left unchanged; the first complete FAIR release
-  uses a fresh tag whose draft and assets are managed entirely by Actions.
-  A package without a DID remains manually installable/updateable from its
-  production ZIP. Automatic FAIR updates require a real publisher and DID.
+  public GitHub Release and is left unchanged. Releases are created manually
+  first; publishing the release pushes its tag, and the Actions workflow
+  completes the existing release with the production ZIP, checksum and signed
+  metadata without overwriting existing assets. Empty releases such as `0.3.5`
+  carry no package and are skipped by FAIR history; releases with assets but
+  missing metadata still block a newer version. A package without a DID remains
+  manually installable/updateable from its production ZIP. Automatic FAIR
+  updates require a real publisher and DID.
 - Settings → AAuth → Overview explains manual installation, FAIR updates and
   the effects of FAIR Connect, links to its documentation and GitHub Releases,
   and shows the DID only when a valid PLC identifier exists in the package.

@@ -12,6 +12,7 @@ Changelog by day. Format and rules are in the [aauth-meta AGENTS.md](../../AGENT
 - Published the first complete FAIR release, 0.3.4, through the tag-triggered Actions workflow. Its production ZIP, checksum and signed metadata are public, and the permanent latest-metadata URL resolves successfully. Live WordPress installation/update acceptance remains pending.
 - Added the global `aauth()` entry point for the shared core instance and documented typed service access and the existing early-boot behavior.
 - Updated plugin metadata (author and header order) and bumped the version to 0.3.6.
+- Release pipeline now completes a manually published release by adding missing assets (existing assets remain byte-identical), allows initial FAIR metadata on a published release, and skips empty public releases in FAIR history while still rejecting asset-bearing releases without metadata.
 
 ## 2026-12-30
 

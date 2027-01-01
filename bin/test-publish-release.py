@@ -31,7 +31,7 @@ elif args[1] == 'create':
     assert state == 'absent'
     (root / 'state').write_text('draft')
 elif args[1] == 'upload':
-    assert state == 'draft'
+    assert state in ('draft', 'published')
     assert '--clobber' not in args
     source = pathlib.Path(args[3])
     if (root / 'fail_upload').exists() and source.name == 'fair-metadata.json': sys.exit(1)
@@ -39,7 +39,7 @@ elif args[1] == 'upload':
     assert not target.exists()
     shutil.copyfile(source, target)
 elif args[1] == 'edit':
-    assert state == 'draft'
+    assert state in ('draft', 'published')
     (root / 'state').write_text('published')
 else:
     raise AssertionError(args)
@@ -107,10 +107,13 @@ class PublisherTest(unittest.TestCase):
         self.run_publisher(False)
         self.assert_no_mutations()
 
-    def test_incomplete_public_release_is_rejected(self):
+    def test_manually_published_empty_release_is_completed(self):
         self.remote('published', 0)
-        self.run_publisher(False)
-        self.assert_no_mutations()
+        self.run_publisher()
+        import json
+        uploads = [json.loads(line)[3] for line in (self.root / 'calls').read_text().splitlines() if json.loads(line)[1] == 'upload']
+        self.assertEqual([Path(p).name for p in uploads], self.assets)
+        self.assertEqual((self.root / 'state').read_text(), 'published')
 
     def test_interrupted_draft_resumes(self):
         self.remote('draft', 1)
@@ -133,10 +136,15 @@ class PublisherTest(unittest.TestCase):
         self.run_publisher(False)
         self.assert_no_mutations()
 
-    def test_zip_only_public_release_is_rejected(self):
+    def test_public_release_missing_metadata_is_completed(self):
         self.remote('published', 2)
-        self.run_publisher(False)
-        self.assert_no_mutations()
+        before = (self.root / 'remote' / self.assets[0]).read_bytes()
+        self.run_publisher()
+        import json
+        uploads = [json.loads(line)[3] for line in (self.root / 'calls').read_text().splitlines() if json.loads(line)[1] == 'upload']
+        self.assertEqual([Path(p).name for p in uploads], [self.assets[2]])
+        self.assertEqual((self.root / 'remote' / self.assets[0]).read_bytes(), before)
+        self.assertEqual((self.root / 'state').read_text(), 'published')
 
     def test_changed_metadata_is_rejected_before_upload(self):
         self.remote('draft', 3)
