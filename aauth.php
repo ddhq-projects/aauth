@@ -2,8 +2,8 @@
 
 /**
  * Plugin Name: AAuth
- * Plugin ID: did:plc:za2truzcfsikfjstwighghky
  * Description: Social login and magic-link sign-in using your existing WordPress users. Server authentication is available through addons.
+ * Plugin ID: did:plc:za2truzcfsikfjstwighghky
  * Plugin URI: https://github.com/ddhq-projects/aauth
  * Update URI: https://github.com/ddhq-projects/aauth
  * GitHub Plugin URI: https://github.com/ddhq-projects/aauth
@@ -11,11 +11,12 @@
  * Release Asset: true
  * Requires at least: 6.4
  * Requires PHP: 8.2
- * Author: aauth contributors
+ * Author: Delta Development
+ * Author URI: https://ddhq.site
  * License: GPL-2.0-or-later
  * Text Domain: aauth
  * Domain Path: /languages
- * Version: 0.3.4
+ * Version: 0.3.6
  */
 
 declare(strict_types=1);
@@ -24,7 +25,7 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-define('AAUTH_VERSION', '0.3.4');
+define('AAUTH_VERSION', '0.3.6');
 define('AAUTH_FILE', __FILE__);
 define('AAUTH_PATH', plugin_dir_path(__FILE__));
 define('AAUTH_URL', plugin_dir_url(__FILE__));
